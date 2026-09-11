@@ -7,5 +7,6 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         imagesLoaded: true,
         prevNextButtons: false,
         pageDots: false,
+        wrapAround: true
     });
 });
