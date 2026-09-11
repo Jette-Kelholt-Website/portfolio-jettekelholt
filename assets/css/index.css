@@ -1,0 +1,138 @@
+:root {
+    --base-space: 6px;
+
+    --color-background: #FFF8E7;
+    --color-black: #2E1E13;
+    --color-white: #FFFFFF;
+    --color-dark: rgba(0, 0, 0, 0.3);
+    --color-light: rgba(255, 255, 255, 0.3);
+    --color-primary: #BF0000;
+    --color-secondary: #D8D694;
+
+    /* --margin-sm: calc(var(--base-space) * 1);
+    --margin-md: calc(var(--base-space) * 2);
+    --margin-lg: calc(var(--base-space) * 4);
+    --margin-xl: calc(var(--base-space) * 8);
+    --margin-xxl: calc(var(--base-space) * 16) */
+}
+
+@media screen and (min-width: 0px) {
+    :root {
+        --fs-main: 14px;
+        --lh-main: 16px;
+
+        --fs-big: 20px;
+        --fs-big: 22px;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    :root {
+        --fs-main: 14px;
+        --lh-main: 16px;
+
+        --fs-big: 20px;
+        --fs-big: 22px;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--fs-main);
+    line-height: var(--lh-main);
+    -webkit-tap-highlight-color: transparent;
+    height: -webkit-fit-content;
+    height: -moz-fit-content;
+    height: fit-content;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background-color: var(--color-background);
+}
+
+nav {
+    display: flex;
+    gap: calc(2*var(--base-space));
+    font-size: var(--fs-big);
+    line-height: var(--lh-big);
+
+    width: fit-content;
+    height: fit-content;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    transform: rotate(180deg);
+    writing-mode: vertical-lr;
+
+    z-index: 999;
+}
+
+a {
+    color: var(--color-black);
+    text-decoration: none;
+    font-family: 'Anthony', Arial, Helvetica, sans-serif;
+}
+
+/* MISC */
+.hidden {
+    opacity: 1;
+}
+
+/* WORKS */
+#works {
+    display: flex;
+    flex-direction: column;
+    gap: 15vh;
+    padding-top: 10vh;
+}
+
+.project {
+    height: 60vh;
+    width: 100vw;
+    display: flex;
+    gap: var(--base-space);
+}
+
+.main-carousel {
+    height: 100%;
+    width: 100%;
+}
+
+.carousel-cell {
+    width: auto;
+    height: 100%;
+    margin-right: var(--base-space);
+}
+
+.carousel-cell img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+
+/* 
+.carousel-cell {
+    height: 100%;
+} */
+
+
+.project-info {
+    display: none;
+}
+
+/* ABOUT */
+#about {
+    margin-top: 20vh;
+    height: 100vh;
+    background-color: var(--color-secondary);
+}
+
+
+#about img {
+    height: 40vh;
+}
