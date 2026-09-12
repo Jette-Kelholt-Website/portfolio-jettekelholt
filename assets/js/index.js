@@ -14,7 +14,8 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         prevNextButtons: false,
         pageDots: false,
         wrapAround: true,
-        draggable: false
+        draggable: false,
+        setGallerySize: false
     });
 
     elem.addEventListener('click', function (e) {
@@ -35,17 +36,52 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
     elem.addEventListener('mouseleave', function () {
         customCursor.classList.remove('is-visible');
     });
+
+    // .main-carousel's height (and therefore each cell's shrink-to-fit width,
+    // since cells are width:auto against a height:100% image) changes when a
+    // project opens/closes. Flickity doesn't watch for that on its own, so its
+    // cached cell positions go stale. Resizing once on transitionend fixes the
+    // final position but snaps abruptly, so instead we resize every frame for
+    // the duration of the transition to keep it in sync with the animation.
+    var resizeRaf = null;
+
+    function stopResizeLoop() {
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = null;
+        flkty.resize();
+    }
+
+    elem.addEventListener('transitionrun', function (e) {
+        if (e.propertyName !== 'height') return;
+
+        cancelAnimationFrame(resizeRaf);
+
+        (function tick() {
+            flkty.resize();
+            resizeRaf = requestAnimationFrame(tick);
+        })();
+    });
+
+    elem.addEventListener('transitionend', function (e) {
+        if (e.propertyName === 'height') stopResizeLoop();
+    });
+
+    elem.addEventListener('transitioncancel', function (e) {
+        if (e.propertyName === 'height') stopResizeLoop();
+    });
 });
 
 
 // CAROUSEL CELL IMAGE HOVER
-document.querySelectorAll('.carousel-cell img').forEach(function (img) {
+// .hover-reveal images are a closed-state-only decoration (see CSS) and take
+// no part in the open carousel's reveal state, so they're excluded here.
+document.querySelectorAll('.carousel-cell img:not(.hover-reveal)').forEach(function (img) {
     img.addEventListener('mouseenter', function () {
         var project = img.closest('.project');
         if (!project.classList.contains('is-open')) return;
 
         var carousel = img.closest('.main-carousel');
-        var current = carousel.querySelector('.carousel-cell img:not(.hidden)');
+        var current = carousel.querySelector('.carousel-cell img:not(.hidden):not(.hover-reveal)');
         if (current && current !== img) current.classList.add('hidden');
 
         img.classList.remove('hidden');
@@ -95,7 +131,7 @@ function closeProject() {
         closedProject = openProject;
         openProject.classList.remove('is-open');
 
-        var revealed = openProject.querySelector('.carousel-cell img:not(.hidden)');
+        var revealed = openProject.querySelector('.carousel-cell img:not(.hidden):not(.hover-reveal)');
         var currentLauncher = openProject.querySelector('.launcher');
         if (revealed && revealed !== currentLauncher) {
             if (currentLauncher) currentLauncher.classList.remove('launcher');

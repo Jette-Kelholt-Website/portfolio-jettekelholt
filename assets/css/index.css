@@ -1,3 +1,29 @@
+.beta {
+    position: fixed;
+    height: 80px;
+    background-color: yellow;
+    top: 20px;
+    left: 20px;
+    aspect-ratio: 1;
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+
+    animation: rotate 2s infinite;
+}
+
+@keyframes rotate {
+
+    0% {
+        transform: rotate(0);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
 :root {
     --base-space: 6px;
 
@@ -71,6 +97,11 @@ nav {
     z-index: 999;
 }
 
+#btnJK {
+    transform: rotate(90deg);
+
+}
+
 nav a {
     color: var(--color-black);
     text-decoration: none;
@@ -84,7 +115,6 @@ nav a {
 nav a:hover {
     /* background-color: var(--color-primary); */
     transition: all .3s cubic-bezier(0.84, 0, 0.4, 1);
-
     transform: rotate(90deg);
 }
 
@@ -130,9 +160,12 @@ body.scroll-locked {
 .main-carousel {
     height: 50vh;
     width: 100%;
+
+    transition: height .8s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 .carousel-cell {
+    position: relative;
     width: auto;
     height: 100%;
     margin-right: var(--base-space);
@@ -144,11 +177,24 @@ body.scroll-locked {
     object-fit: cover;
 }
 
+.hover-reveal {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+}
+
+.launcher:hover+.hover-reveal {
+    opacity: 1;
+}
+
 .main-carousel .launcher:hover {
     cursor: none !important;
 }
 
 .project.is-open .main-carousel {
+    height: 60vh;
     cursor: none !important;
 }
 
@@ -213,12 +259,11 @@ body.scroll-locked {
     pointer-events: none;
     opacity: 0;
 
-    transition: all .8s cubic-bezier(0.84, 0, 0.4, 1);
+    transition: all .6s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 .project.is-open {
     height: 100vh;
-
     transition: all .8s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
@@ -226,7 +271,7 @@ body.scroll-locked {
     opacity: 1;
     pointer-events: all;
 
-    transition: all .6s cubic-bezier(0.84, 0, 0.4, 1);
+    transition: all 1.3s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 .col-Left {
