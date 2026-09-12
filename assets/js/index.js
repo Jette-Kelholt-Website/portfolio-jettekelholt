@@ -1,9 +1,6 @@
 console.log('working good...')
 
 var customCursor = document.getElementById('cursor');
-var customCursorImg = customCursor.querySelector('img');
-var moreCursorSrc = 'assets/icons/more.svg';
-var arrowCursorSrc = 'assets/icons/arrow.svg';
 
 document.addEventListener('mousemove', function (e) {
     customCursor.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px) translate(-50%, -50%)';
@@ -69,7 +66,6 @@ document.addEventListener('click', function (e) {
         if (openProject !== project) openProject.classList.remove('is-open');
     });
 
-    customCursorImg.src = arrowCursorSrc;
     project.classList.add('is-open');
     document.body.classList.add('scroll-locked');
     location.hash = project.id;
@@ -78,15 +74,11 @@ document.addEventListener('click', function (e) {
 document.addEventListener('mouseover', function (e) {
     if (!e.target.classList.contains('launcher')) return;
 
-    var project = e.target.closest('.project');
-    customCursorImg.src = project.classList.contains('is-open') ? arrowCursorSrc : moreCursorSrc;
     customCursor.classList.add('is-visible');
 });
 
 document.addEventListener('mouseout', function (e) {
     if (!e.target.classList.contains('launcher')) return;
-
-    customCursorImg.src = arrowCursorSrc;
 
     var project = e.target.closest('.project');
     if (!project.classList.contains('is-open')) {
