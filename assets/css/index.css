@@ -77,24 +77,53 @@ nav a {
     font-family: 'Anthony', Arial, Helvetica, sans-serif;
     padding: 10px 4px 10px 6px;
     border-radius: 999px;
+
+    transition: all .3s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 nav a:hover {
-    background-color: var(--color-secondary);
+    background-color: var(--color-primary);
+    transition: all .3s cubic-bezier(0.84, 0, 0.4, 1);
+
+    transform: rotate(90deg);
 }
 
 .nav-active {
     opacity: .4;
 }
 
+.nav-close {
+    display: none;
+    background-color: var(--color-secondary);
+}
+
+body.scroll-locked #btnWorks {
+    display: none;
+}
+
+body.scroll-locked .nav-close {
+    display: inline;
+}
+
+body.scroll-locked {
+    overflow: hidden;
+}
+
+
+
 /* MISC */
 .hidden {
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.project.is-open .hidden {
     opacity: 1;
 }
 
-/* flicklity */
+/* FLICKTY */
 .main-carousel {
-    height: fit-content;
+    height: 50vh;
     width: 100%;
 }
 
@@ -110,29 +139,39 @@ nav a:hover {
     object-fit: cover;
 }
 
-.project.is-open .main-carousel {
-    cursor: none !important
+.main-carousel .launcher:hover {
+    cursor: none !important;
 }
 
-.custom-cursor {
+.project.is-open .main-carousel {
+    cursor: none !important;
+}
+
+#cursor {
     position: fixed;
     top: 0;
     left: 0;
-    width: 35px;
-    height: 35px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-black);
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
     z-index: 9999;
     opacity: 0;
-    transition: opacity .15s ease;
+    padding: calc(1.5*var(--base-space));
+    /* transition: all .15s ease; */
 }
 
-.custom-cursor.is-visible {
+#cursor img {
+    height: 100%;
+    aspect-ratio: 1;
+}
+
+#cursor.is-visible {
     opacity: 1;
 }
 
@@ -144,10 +183,6 @@ nav a:hover {
     padding-top: 10vh;
 }
 
-
-.launcher {}
-
-
 .project {
     height: 50vh;
     width: 100vw;
@@ -155,7 +190,16 @@ nav a:hover {
     position: relative;
     gap: var(--base-space);
 
-    transition: opacity 1s ease;
+    transition: all .8s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+.launcher {
+    position: relative;
+}
+
+.launcher .secondary {
+    opacity: 0;
+    position: absolute;
 }
 
 .project-text {
@@ -167,40 +211,23 @@ nav a:hover {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     padding: 20px 0;
-
     pointer-events: none;
-
     opacity: 0;
-    transition: opacity .0s ease;
+
+    transition: all .8s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 .project.is-open {
     height: 100vh;
-    transition: opacity 1s ease;
 
+    transition: all .8s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 .project.is-open .project-text {
     opacity: 1;
     pointer-events: all;
-    transition: opacity 1s ease;
-}
 
-body.scroll-locked {
-    overflow: hidden;
-}
-
-.nav-close {
-    display: none;
-    background-color: #D8D694;
-}
-
-body.scroll-locked #btnWorks {
-    display: none;
-}
-
-body.scroll-locked .nav-close {
-    display: inline;
+    transition: all .6s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 .col-Left {
