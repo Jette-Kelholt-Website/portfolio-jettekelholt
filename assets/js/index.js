@@ -15,7 +15,7 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         contain: true,
         imagesLoaded: true,
         prevNextButtons: false,
-        pageDots: false, º
+        pageDots: false,
         wrapAround: true,
         draggable: false
     });
