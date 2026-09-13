@@ -133,9 +133,11 @@ function closeProject() {
 
         var revealed = openProject.querySelector('.carousel-cell img:not(.hidden):not(.hover-reveal)');
         var currentLauncher = openProject.querySelector('.launcher');
+        var titleDiv = openProject.querySelector('.project-title');
         if (revealed && revealed !== currentLauncher) {
             if (currentLauncher) currentLauncher.classList.remove('launcher');
             revealed.classList.add('launcher');
+            if (titleDiv) revealed.closest('figure').appendChild(titleDiv);
         }
     });
     document.body.classList.remove('scroll-locked');

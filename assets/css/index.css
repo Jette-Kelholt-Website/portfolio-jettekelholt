@@ -31,7 +31,7 @@
     --color-black: #2E1E13;
     --color-white: #FFFFFF;
     --color-dark: rgba(0, 0, 0, 0.3);
-    --color-light: rgba(255, 255, 255, 0.3);
+    --color-light: rgba(255, 255, 255, 0.4);
     --color-primary: #BF0000;
     --color-secondary: #D8D694;
 
@@ -44,21 +44,27 @@
 
 @media screen and (min-width: 0px) {
     :root {
-        --fs-main: 14px;
-        --lh-main: 16px;
-
         --fs-big: 20px;
-        --lh-big: 22px;
+        --lh-big: 24px;
+
+        --fs-main: 14px;
+        --lh-main: 18px;
+
+        --fs-md: 16px;
+        --lh-md: 19px;
     }
 }
 
 @media screen and (min-width: 768px) {
     :root {
-        --fs-main: 14px;
-        --lh-main: 16px;
-
         --fs-big: 20px;
-        --lh-big: 22px;
+        --lh-big: 24px;
+
+        --fs-main: 14px;
+        --lh-main: 18px;
+
+        --fs-md: 16px;
+        --lh-md: 19px;
     }
 }
 
@@ -90,16 +96,16 @@ nav {
     height: fit-content;
     position: fixed;
     bottom: 20px;
-    left: 20px;
+    left: 26px;
     transform: rotate(180deg);
     writing-mode: vertical-lr;
 
     z-index: 999;
+
 }
 
 #btnJK {
     transform: rotate(90deg);
-
 }
 
 nav a {
@@ -107,19 +113,26 @@ nav a {
     text-decoration: none;
     font-family: 'Anthony', Arial, Helvetica, sans-serif;
     padding: 10px 6px 10px 12px;
-    border-radius: 999px;
+    /* border-radius: 999px; */
 
     transition: all .3s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 nav a:hover {
-    /* background-color: var(--color-primary); */
     transition: all .3s cubic-bezier(0.84, 0, 0.4, 1);
     transform: rotate(90deg);
+    /* background-color: var(--color-secondary); */
 }
 
 .nav-active {
-    opacity: .4;
+    transform: rotate(90deg);
+    /* background-color: var(--color-secondary); */
+}
+
+
+nav:has(a:not(.nav-active):hover) .nav-active {
+    transform: rotate(0) !important;
+    background-color: transparent;
 }
 
 .nav-close {
@@ -157,6 +170,11 @@ body.scroll-locked {
 }
 
 /* FLICKTY */
+.flickity-viewport {
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
 .main-carousel {
     height: 50vh;
     width: 100%;
@@ -171,10 +189,33 @@ body.scroll-locked {
     margin-right: var(--base-space);
 }
 
+.carousel-cell figure {
+    position: relative;
+    margin: 0;
+    height: 100%;
+    width: auto;
+}
+
 .carousel-cell img {
     height: 100%;
     width: 100%;
     object-fit: cover;
+}
+
+figcaption {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--base-space) calc(2 * var(--base-space));
+    color: var(--color-dark);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+}
+
+.project.is-open figure:hover figcaption {
+    opacity: 1;
 }
 
 .hover-reveal {
@@ -247,6 +288,31 @@ body.scroll-locked {
     position: absolute;
 }
 
+.project-title {
+    position: absolute;
+    padding: 0 calc(2 * var(--base-space));
+    opacity: 0;
+    pointer-events: none;
+    bottom: 0;
+    display: flex;
+    align-items: baseline;
+    gap: var(--base-space);
+    transform: translateY(100%);
+    transition: opacity .3s ease;
+}
+
+.project-title h3 {
+    color: var(--color-black);
+}
+
+.project-title span {
+    color: var(--color-dark);
+}
+
+.project:not(.is-open) .launcher:hover~.project-title {
+    opacity: 1;
+}
+
 .project-text {
     position: absolute;
     bottom: 0;
@@ -303,11 +369,53 @@ h3 {
 #about {
     margin-top: 20vh;
     height: 100vh;
+    position: relative;
     background: #FFF8E7;
     background: linear-gradient(180deg, rgba(255, 248, 231, 1) 0%, rgba(216, 214, 148, 1) 100%);
 }
 
 
 #about img {
-    height: 40vh;
+    height: 50vh;
+}
+
+.about-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: fit-content;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding: 20px 0;
+}
+
+.col-Single {
+    grid-column: 7/12;
+    padding: 0 calc(2*var(--base-space));
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--base-space)*4);
+    justify-content: end;
+}
+
+.col-Single {
+    color: var(--color-dark);
+    font-size: var(--fs-md);
+    line-height: var(--lh-md);
+}
+
+.about-credits {
+    padding-top: var(--base-space)
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--base-space);
+}
+
+.contact a {
+    color: var(--color-dark);
+    text-decoration: none;
 }
