@@ -177,3 +177,17 @@ var navSectionObserver = new IntersectionObserver(function (entries) {
 }, { rootMargin: '-25% 0px -75% 0px', threshold: 0 });
 
 navSectionObserver.observe(document.getElementById('about'));
+
+
+// ABOUT IMAGE REVEAL
+// #about is the last, full-viewport-height section, so it's only ever fully
+// (threshold 1) in view once the user has scrolled all the way to the bottom.
+var aboutSection = document.getElementById('about');
+
+var aboutRevealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        aboutSection.classList.toggle('is-visible', entry.intersectionRatio >= 1);
+    });
+}, { threshold: 1 });
+
+aboutRevealObserver.observe(aboutSection);

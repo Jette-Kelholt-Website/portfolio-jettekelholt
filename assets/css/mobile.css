@@ -1,0 +1,48 @@
+@media (max-width: 768px) {
+
+    /* NAV */
+    nav {
+        left: 86%;
+    }
+
+    /* PROJECT */
+    .project {
+        height: 30vh;
+    }
+
+    .project.is-open .main-carousel {
+        height: 50vh;
+    }
+
+    .project-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .col-Left {
+        padding: 0 70px 0 calc(2*var(--base-space));
+    }
+
+    .col-Right {
+        padding: 0 70px 0 calc(2*var(--base-space));
+    }
+
+    /* ABOUT */
+    #about img {
+        height: 25vh;
+        position: 50vh;
+        left: 50vw;
+        position: absolute;
+    }
+
+    .about-text {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .col-Single {
+        color: var(--color-dark);
+        font-size: var(--fs-main);
+        line-height: var(--lh-main);
+        padding: 0 70px 0 calc(2*var(--base-space));
+    }
+}
