@@ -118,14 +118,14 @@
         transition: all var(--transition-fast);
         padding: 16px 0;
 
-        max-height: 34vh;
+        /* max-height: 34vh; */
 
     }
 
 
     .col-Right {
-        max-height: inherit;
-        overflow: inherit;
+        max-height: none;
+        overflow: visible;
     }
 
 
