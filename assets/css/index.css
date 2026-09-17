@@ -35,6 +35,10 @@
     --color-primary: #c52955;
     --color-secondary: #D8D694;
 
+
+    --transition-slow: .8s cubic-bezier(0.84, 0, 0.4, 1);
+    --transition-fast: .3s cubic-bezier(0.84, 0, 0.4, 1);
+
     /* --margin-sm: calc(var(--base-space) * 1);
     --margin-md: calc(var(--base-space) * 2);
     --margin-lg: calc(var(--base-space) * 4);
@@ -115,16 +119,16 @@ nav a {
     font-family: 'Anthony', Arial, Helvetica, sans-serif;
     padding: 10px 4px 10px 8px;
     border-radius: 999px;
-    /* background-color: var(--color-black); */
     color: var(--color-black);
-    transition: all .3s cubic-bezier(0.84, 0, 0.4, 1);
+    transition: all var(--transition-fast);
+    background-color: var(--color-dark);
 }
 
 nav a:hover {
     /* transform: rotate(90deg); */
     background-color: var(--color-black);
     color: var(--color-white);
-    transition: all .3s cubic-bezier(0.84, 0, 0.4, 1);
+    transition: all var(--transition-fast);
 }
 
 .nav-active {
@@ -166,7 +170,7 @@ body.scroll-locked {
 /* MISC */
 .hidden {
     opacity: 0;
-    transition: opacity .3s ease;
+    transition: opacity var(--transition-fast);
 }
 
 .project.is-open .hidden {
@@ -189,19 +193,7 @@ body.scroll-locked {
     width: 100%;
     box-sizing: border-box;
 
-    transition: height .8s cubic-bezier(0.84, 0, 0.4, 1), padding-left .8s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-#project-1 .main-carousel {
-    padding-left: 15vw;
-}
-
-#project-2 .main-carousel {
-    padding-left: 6vw;
-}
-
-#project-3 .main-carousel {
-    padding-left: 22vw;
+    transition: height var(--transition-slow), padding-left var(--transition-slow);
 }
 
 .carousel-cell {
@@ -233,7 +225,7 @@ figcaption {
     color: var(--color-dark);
     opacity: 0;
     pointer-events: none;
-    transition: opacity .3s ease;
+    transition: opacity var(--transition-fast);
 }
 
 .project.is-open figure:hover figcaption {
@@ -245,7 +237,7 @@ figcaption {
     inset: 0;
     opacity: 0;
     pointer-events: none;
-    transition: opacity .3s ease;
+    transition: opacity var(--transition-fast);
 }
 
 .launcher:hover+.hover-reveal {
@@ -253,7 +245,7 @@ figcaption {
 }
 
 .main-carousel .launcher:hover {
-    cursor: crosshair !important;
+    cursor: pointer !important;
 }
 
 .project.is-open .main-carousel {
@@ -263,9 +255,9 @@ figcaption {
 
 /* Beats the #project-N .main-carousel specificity above so the
    deconstructed-grid padding collapses once a project is open. */
-#project-1.is-open .main-carousel,
-#project-2.is-open .main-carousel,
-#project-3.is-open .main-carousel {
+#deklination-der-substantiva.is-open .main-carousel,
+#graduation-rietveld.is-open .main-carousel,
+#two-lovers.is-open .main-carousel {
     padding-left: 0;
 }
 
@@ -329,7 +321,7 @@ figcaption {
     align-items: baseline;
     gap: var(--base-space);
     transform: translateY(100%);
-    transition: opacity .3s ease;
+    transition: opacity var(--transition-fast);
 
     opacity: 0;
 }
@@ -422,15 +414,15 @@ h3 {
 #about img {
     height: 60vh;
     width: auto;
-    opacity: 0;
-    transition: all .8s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-#about.is-visible img {
     opacity: 1;
+    transition: all var(--transition-slow);
 }
 
-#about.is-visible figure:hover figcaption {
+/* #about.is-visible img {
+    opacity: 1;
+} */
+
+#about figure:hover figcaption {
     opacity: 1;
 }
 
@@ -479,6 +471,20 @@ h3 {
 .contact a {
     color: var(--color-dark);
     text-decoration: none;
+    padding: 6px 12px 4px 12px;
+    background-color: var(--color-dark);
+    width: fit-content;
+    border-radius: 999px;
+
+    transition: all var(--transition-fast);
+}
+
+.contact a:hover {
+    background-color: var(--color-black);
+    color: var(--color-white);
+
+    transition: all var(--transition-fast);
+
 }
 
 /* DRAWINGS */
@@ -495,7 +501,7 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: height .8s cubic-bezier(0.84, 0, 0.4, 1)
+    transition: height var(--transition-slow);
 }
 
 .drawing img {
@@ -506,5 +512,5 @@ h3 {
 
 .no-draw {
     opacity: 0;
-    transition: height .8s cubic-bezier(0.84, 0, 0.4, 1)
+    transition: height var(--transition-slow);
 }

@@ -3,18 +3,12 @@ console.log('working good...')
 var customCursor = document.getElementById('cursor');
 var drawing = document.querySelector('.drawing');
 
-
-
 document.addEventListener('mousemove', function (e) {
     customCursor.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px) translate(-50%, -50%)';
 });
 
 
 // IMAGE ORIENTATION CLASSIFICATION
-// CSS can't inspect an image's own intrinsic ratio, so tag each one here once
-// its real dimensions are known. mobile.css then forces every image into one
-// of two fixed ratios (1.5) via aspect-ratio + object-fit:cover, instead of
-// each image keeping its own raw proportions.
 function classifyOrientation(img) {
     function apply() {
         var isPortrait = img.naturalHeight > img.naturalWidth;
@@ -52,7 +46,7 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         imagesLoaded: true,
         prevNextButtons: false,
         pageDots: true,
-        wrapAround: true,
+        wrapAround: false,
         draggable: false,
         setGallerySize: isMobile,
         adaptiveHeight: isMobile
@@ -78,43 +72,6 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         customCursor.classList.remove('is-visible');
     });
 
-    // .main-carousel's height (and therefore each cell's shrink-to-fit width,
-    // since cells are width:auto against a height:100% image) changes when a
-    // project opens/closes, and its padding-left (the deconstructed-grid
-    // offset, see index.css) also animates on open/close, changing the
-    // carousel's usable width - as does the launcher cell's own width on
-    // mobile (65% closed -> 100% open, see mobile.css). Flickity doesn't
-    // watch for any of these on its own, so its cached cell positions go
-    // stale. Resizing once on transitionend fixes the final position but
-    // snaps abruptly, so instead we resize every frame for the duration of
-    // the transition to keep it in sync.
-    var watchedProps = ['height', 'padding-left', 'width'];
-    var resizeRaf = null;
-
-    function stopResizeLoop() {
-        cancelAnimationFrame(resizeRaf);
-        resizeRaf = null;
-        flkty.resize();
-    }
-
-    elem.addEventListener('transitionrun', function (e) {
-        if (watchedProps.indexOf(e.propertyName) === -1) return;
-
-        cancelAnimationFrame(resizeRaf);
-
-        (function tick() {
-            flkty.resize();
-            resizeRaf = requestAnimationFrame(tick);
-        })();
-    });
-
-    elem.addEventListener('transitionend', function (e) {
-        if (watchedProps.indexOf(e.propertyName) !== -1) stopResizeLoop();
-    });
-
-    elem.addEventListener('transitioncancel', function (e) {
-        if (watchedProps.indexOf(e.propertyName) !== -1) stopResizeLoop();
-    });
 });
 
 
@@ -129,7 +86,6 @@ document.querySelectorAll('.carousel-cell img:not(.hover-reveal)').forEach(funct
         var carousel = img.closest('.main-carousel');
         var current = carousel.querySelector('.carousel-cell img:not(.hidden):not(.hover-reveal)');
         if (current && current !== img) current.classList.add('hidden');
-
         img.classList.remove('hidden');
     });
 });
@@ -149,25 +105,37 @@ document.addEventListener('click', function (e) {
     });
 
     project.classList.add('is-open');
-    document.body.classList.add('scroll-locked');
-    drawing.classList.add('no-draw');
-    location.hash = project.id;
-});
+    project.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    history.pushState(null, '', '#' + project.id);
 
-document.addEventListener('mouseover', function (e) {
-    if (!e.target.classList.contains('launcher')) return;
-
-    customCursor.classList.add('is-visible');
-});
-
-document.addEventListener('mouseout', function (e) {
-    if (!e.target.classList.contains('launcher')) return;
-
-    var project = e.target.closest('.project');
-    if (!project.classList.contains('is-open')) {
-        customCursor.classList.remove('is-visible');
+    // Locking scroll (overflow: hidden) mid-animation cuts the smooth
+    // scroll short, so wait for it to actually finish before locking.
+    if ('onscrollend' in window) {
+        window.addEventListener('scrollend', function lock() {
+            document.body.classList.add('scroll-locked');
+        }, { once: true });
+    } else {
+        setTimeout(function () {
+            document.body.classList.add('scroll-locked');
+        }, 600);
     }
 });
+
+// CUSTOM CURSOR
+// document.addEventListener('mouseover', function (e) {
+//     if (!e.target.classList.contains('launcher')) return;
+
+//     customCursor.classList.add('is-visible');
+// });
+
+// document.addEventListener('mouseout', function (e) {
+//     if (!e.target.classList.contains('launcher')) return;
+
+//     var project = e.target.closest('.project');
+//     if (!project.classList.contains('is-open')) {
+//         customCursor.classList.remove('is-visible');
+//     }
+// });
 
 
 // CLOSE PROJECT BUTTON
@@ -247,19 +215,3 @@ var navSectionObserver = new IntersectionObserver(function (entries) {
 
 navSectionObserver.observe(document.getElementById('about'));
 
-
-// ABOUT IMAGE REVEAL
-// threshold:1 on #about itself needed sub-pixel-perfect full visibility (sums
-// of vh-based heights/margins/gaps never quite hit exactly 1), so it never
-// fired. Watching a 0-height sentinel after all content instead only ever
-// intersects once the user has actually scrolled to the true bottom.
-var aboutSection = document.getElementById('about');
-var scrollEndSentinel = document.getElementById('scroll-end');
-
-var aboutRevealObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-        aboutSection.classList.toggle('is-visible', entry.isIntersecting);
-    });
-});
-
-aboutRevealObserver.observe(scrollEndSentinel);

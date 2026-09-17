@@ -40,26 +40,7 @@
         transition: width .8s cubic-bezier(0.84, 0, 0.4, 1);
     }
 
-    /* Closed state only: narrow the launcher's own cell so the
-       #project-N .main-carousel padding-left offset (index.css) has room
-       to actually shift it right, same deconstructed-grid effect as
-       desktop. Goes back to full width with the rest of the cells once
-       the project opens, for normal full-width slide browsing. Width
-       depends on orientation (see .is-portrait/.is-landscape, set in
-       index.js) since a 65%-wide vertical image reads very differently
-       from a 65%-wide horizontal one. */
-    .project:not(.is-open) .carousel-cell:has(.launcher.is-landscape) {
-        width: 85%;
-    }
 
-    .project:not(.is-open) .carousel-cell:has(.launcher.is-portrait) {
-        width: 65%;
-    }
-
-    /* Every image is forced into one of two fixed ratios (1.5) rather than
-       keeping its own raw proportions - see classifyOrientation() in
-       index.js, which tags .is-portrait/.is-landscape once each image's
-       real dimensions are known. object-fit:cover crops to match. */
     .carousel-cell img {
         width: 100%;
         height: auto;
