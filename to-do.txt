@@ -1,0 +1,9 @@
+- mobile version
+- about page
+- visits page
+
+- when url to #hiihh should open the project automatically 
+
+text:
+- add caption images
+- traffic material (netje)??¿
