@@ -399,9 +399,11 @@ figcaption {
 .col-Right {
     grid-column: 10/13;
     padding: 0 calc(2*var(--base-space));
-    align-content: end;
+    align-content: start;
     gap: var(--base-space);
     display: grid;
+    max-height: 45vh;
+    overflow: scroll;
 }
 
 h2,
