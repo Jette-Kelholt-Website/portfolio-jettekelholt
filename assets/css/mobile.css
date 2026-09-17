@@ -102,7 +102,7 @@
         justify-content: space-between;
     }
 
-    .project.is-open figcaption {
+    .project figcaption {
         opacity: 0;
     }
 
@@ -121,6 +121,13 @@
         max-height: 34vh;
 
     }
+
+
+    .col-Right {
+        max-height: inherit;
+        overflow: inherit;
+    }
+
 
     .project.is-open .project-text {
         display: flex;
