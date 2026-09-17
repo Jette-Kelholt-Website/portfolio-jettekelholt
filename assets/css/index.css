@@ -25,6 +25,12 @@
 }
 
 :root {
+    /* 1% of the real viewport height - overwritten in JS with the actual
+       visible height (see index.js), since mobile browsers resize their
+       address bar without firing a matching change to the CSS vh unit.
+       This fallback keeps layout sane before that JS runs / if it can't. */
+    --vh: 1vh;
+
     --base-space: 6px;
 
     --color-background: #FFF8E7;
@@ -48,11 +54,11 @@
 
 @media screen and (min-width: 0px) {
     :root {
-        --fs-big: 18px;
-        --lh-big: 20px;
+        --fs-big: 20px;
+        --lh-big: 24px;
 
-        --fs-main: 14px;
-        --lh-main: 18px;
+        --fs-main: 16px;
+        --lh-main: 20px;
 
         --fs-md: 16px;
         --lh-md: 19px;
@@ -162,7 +168,18 @@ body.scroll-locked .nav-close {
 }
 
 body.scroll-locked {
+    /* overflow:hidden (+ touch-action:none) alone still lets iOS Safari
+       rubber-band/chain-scroll the page underneath an open project. Pinning
+       body out of the document flow entirely is the only reliable cross-
+       browser fix - the JS that toggles this class also sets `top` to
+       minus the scroll position it froze at, so the page doesn't visibly
+       jump, and restores the real scroll position on unlock.
+       .project-text re-enables vertical panning for its own inner scroll. */
+    position: fixed;
+    left: 0;
+    right: 0;
     overflow: hidden;
+    touch-action: none;
 }
 
 
@@ -189,10 +206,10 @@ body.scroll-locked {
 }
 
 .main-carousel {
-    height: 60vh;
+    height: 35vw;
     width: 100%;
     box-sizing: border-box;
-
+    z-index: 2;
     transition: height var(--transition-slow), padding-left var(--transition-slow);
 }
 
@@ -212,8 +229,18 @@ body.scroll-locked {
 
 .carousel-cell img {
     height: 100%;
-    width: 100%;
+    width: auto;
     object-fit: cover;
+}
+
+/* Same 2 stable formats as mobile (see mobile.css) - fixed height here means
+   width is the free axis, so aspect-ratio drives width instead of height. */
+.carousel-cell img.is-portrait {
+    aspect-ratio: 2 / 3;
+}
+
+.carousel-cell img.is-landscape {
+    aspect-ratio: 3 / 2;
 }
 
 figcaption {
@@ -244,21 +271,13 @@ figcaption {
     opacity: 1;
 }
 
-.main-carousel .launcher:hover {
+.project:not(.is-open) .main-carousel .launcher:hover {
     cursor: pointer !important;
 }
 
 .project.is-open .main-carousel {
-    height: 60vh;
+    height: 35vw;
     cursor: e-resize !important;
-}
-
-/* Beats the #project-N .main-carousel specificity above so the
-   deconstructed-grid padding collapses once a project is open. */
-#deklination-der-substantiva.is-open .main-carousel,
-#graduation-rietveld.is-open .main-carousel,
-#two-lovers.is-open .main-carousel {
-    padding-left: 0;
 }
 
 #cursor {
@@ -289,14 +308,14 @@ figcaption {
 #works {
     display: flex;
     flex-direction: column;
-    gap: 15vh;
-    padding-top: 10vh;
+    gap: calc(var(--vh) * 15);
+    padding-top: calc(var(--vh) * 10);
 }
 
 .project {
-    height: 60vh;
+    height: 35vw;
     width: 100vw;
-    display: flex;
+    /* display: flex; */
     position: relative;
     gap: var(--base-space);
 
@@ -331,12 +350,9 @@ figcaption {
 }
 
 
-.project-title h3 {
-    color: var(--color-black);
-}
-
 .project-title span {
     color: var(--color-dark);
+    white-space: nowrap;
 }
 
 .project:not(.is-open) .launcher:hover~.project-title {
@@ -347,6 +363,7 @@ figcaption {
     position: absolute;
     bottom: 0;
     left: 0;
+    z-index: 1;
     width: 100vw;
     height: fit-content;
     display: grid;
@@ -359,7 +376,7 @@ figcaption {
 }
 
 .project.is-open {
-    height: 100vh;
+    height: calc(var(--vh) * 100);
     transition: all 1s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
@@ -382,8 +399,12 @@ figcaption {
 .col-Right {
     grid-column: 10/13;
     padding: 0 calc(2*var(--base-space));
+    align-content: end;
+    gap: var(--base-space);
+    display: grid;
 }
 
+h2,
 h3 {
     font-family: 'Anthony', Arial, Helvetica, sans-serif;
     font-size: var(--fs-big);
@@ -391,28 +412,48 @@ h3 {
     color: var(--color-black);
 }
 
+
+h2 {
+    white-space: nowrap;
+}
+
+
 .project-text p {
     color: var(--color-dark);
 }
 
 /* ABOUT */
 #about {
-    margin-top: 20vh;
-    height: 100vh;
+    margin-top: calc(var(--vh) * 20);
+    height: calc(var(--vh) * 100);
     position: relative;
     /* background: #FFF8E7; */
     background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
+
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
+#about h3 a {
+    color: var(--color-dark);
+    text-decoration: none;
+}
+
+#about figcaption {
+    position: relative;
+}
 
 #about figure {
-    position: absolute;
-    margin: 0;
     width: fit-content;
+    grid-column: 7/12;
+    padding: 0 calc(2*var(--base-space));
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
 }
 
 #about img {
-    height: 60vh;
+    height: 35vw;
     width: auto;
     opacity: 1;
     transition: all var(--transition-slow);
@@ -423,7 +464,7 @@ h3 {
 } */
 
 #about figure:hover figcaption {
-    opacity: 1;
+    opacity: 0;
 }
 
 #scroll-end {
@@ -473,6 +514,7 @@ h3 {
     text-decoration: none;
     padding: 6px 12px 4px 12px;
     background-color: var(--color-dark);
+    color: var(--color-black);
     width: fit-content;
     border-radius: 999px;
 

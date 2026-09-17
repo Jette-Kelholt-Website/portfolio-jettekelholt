@@ -7,6 +7,52 @@ document.addEventListener('mousemove', function (e) {
     customCursor.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px) translate(-50%, -50%)';
 });
 
+var isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+
+// IPHONE HEIGHT
+// Mobile browsers resize their address bar without updating the CSS vh
+// unit to match, so 100vh doesn't track the real visible viewport there -
+// --vh is 1% of the actual innerHeight instead; CSS uses calc(var(--vh) * N)
+// in place of Nvh anywhere that needs to stay accurate on mobile.
+function setViewportHeightUnit() {
+    var vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', vh + 'px');
+}
+setViewportHeightUnit();
+window.addEventListener('resize', setViewportHeightUnit, false);
+window.addEventListener('orientationchange', setViewportHeightUnit, false);
+
+
+// MANUAL LAUNCHER FIGURE
+// Which carousel-cell figure acts as each project's closed-state cover is
+// set by hand via data-number-desktop / data-number-mobile on the .project
+// div (1 = 1st figure, 2 = 2nd, 3 = 3rd, ...), so different figures can be
+// picked per breakpoint. This is the sole source of truth for .launcher/
+// .hidden on load - any launcher/hidden classes already in the markup are
+// overwritten here, so cells can be freely reordered/swapped in the HTML
+// without also having to move those classes by hand.
+document.querySelectorAll('.project').forEach(function (project) {
+    var cells = project.querySelectorAll('.carousel-cell');
+    if (!cells.length) return;
+
+    var number = parseInt(project.dataset[isMobile ? 'numberMobile' : 'numberDesktop'], 10);
+    var index = number - 1;
+    if (!(index >= 0 && index < cells.length)) index = 0;
+
+    var titleDiv = project.querySelector('.project-title');
+    var targetImg = cells[index].querySelector('img');
+
+    cells.forEach(function (cell) {
+        var img = cell.querySelector('img');
+        if (!img) return;
+        img.classList.toggle('launcher', img === targetImg);
+        img.classList.toggle('hidden', img !== targetImg);
+    });
+
+    if (titleDiv && targetImg) targetImg.closest('figure').appendChild(titleDiv);
+});
+
 
 // IMAGE ORIENTATION CLASSIFICATION
 function classifyOrientation(img) {
@@ -37,20 +83,33 @@ document.querySelectorAll('.carousel-cell img').forEach(classifyOrientation);
 // itself is a no-op unless setGallerySize is also enabled. Desktop needs
 // setGallerySize:false (it must NOT force a JS-computed height over the
 // fixed CSS height), so both options have to toggle together per breakpoint.
-var isMobile = window.matchMedia('(max-width: 768px)').matches;
-
 document.querySelectorAll('.main-carousel').forEach(function (elem) {
-    var flkty = new Flickity(elem, {
+    var flickityOptions = {
         cellAlign: 'left',
         contain: true,
         imagesLoaded: true,
         prevNextButtons: false,
         pageDots: true,
-        wrapAround: false,
+        wrapAround: true,
+        // Starts off for everyone: a closed project is just a cover figure,
+        // not a carousel to swipe through yet. Mobile turns this on only for
+        // the currently open project (see setCarouselDraggable) since it has
+        // no hover affordance like desktop's click-to-advance.
         draggable: false,
         setGallerySize: isMobile,
         adaptiveHeight: isMobile
-    });
+    };
+
+    if (isMobile) {
+        // Flickity's slide-to-slide motion is physics-based, not a fixed
+        // duration - these are its own defaults (0.025 / 0.28), raised so
+        // mobile's snap to the next/dragged-to slide feels quicker. Desktop
+        // is left out entirely (not just unset) to keep Flickity's own feel.
+        flickityOptions.selectedAttraction = 0.08;
+        flickityOptions.friction = 0.6;
+    }
+
+    var flkty = new Flickity(elem, flickityOptions);
     elem.flkty = flkty;
 
     elem.addEventListener('click', function (e) {
@@ -91,6 +150,80 @@ document.querySelectorAll('.carousel-cell img:not(.hover-reveal)').forEach(funct
 });
 
 
+// Flickity computes each cell's position (as a transform offset) from the
+// cell widths at init/last resize() call - it has no idea our CSS height
+// transition (.main-carousel / .project) is reshaping cells underneath it
+// (cell width tracks image aspect ratio at the current height), so its
+// cached offsets go stale mid-transition and cells appear to overflow/
+// misalign until something tells Flickity to recompute. Do that once our
+// own height transition actually finishes (with a timeout fallback in case
+// transitionend doesn't fire, e.g. reduced-motion setups with no transition).
+function resizeCarouselAfterTransition(carousel) {
+    if (!carousel || !carousel.flkty) return;
+    var settled = false;
+    var fallback = setTimeout(resize, 850);
+    function resize() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallback);
+        carousel.removeEventListener('transitionend', onTransitionEnd);
+        carousel.flkty.resize();
+    }
+    function onTransitionEnd(e) {
+        if (e.propertyName === 'height') resize();
+    }
+    carousel.addEventListener('transitionend', onTransitionEnd);
+}
+
+
+function setCarouselDraggable(carousel, draggable) {
+    if (!isMobile || !carousel || !carousel.flkty) return;
+    carousel.flkty.options.draggable = draggable;
+    carousel.flkty.updateDraggable();
+}
+
+
+// body.scroll-locked pins <body> with position:fixed (see index.css) rather
+// than relying on overflow:hidden alone, which iOS Safari still lets you
+// scroll/rubber-band past. Fixed positioning needs `top` set to minus the
+// scroll position at lock time so the page doesn't jump, and that position
+// restored on unlock.
+var lockedScrollY = 0;
+
+function lockPageScroll() {
+    lockedScrollY = window.scrollY;
+    document.body.style.top = -lockedScrollY + 'px';
+    document.body.classList.add('scroll-locked');
+}
+
+function unlockPageScroll() {
+    if (!document.body.classList.contains('scroll-locked')) return;
+    document.body.classList.remove('scroll-locked');
+    document.body.style.top = '';
+    // Removing position:fixed drops the real scroll position to wherever
+    // the browser resets it (usually 0), which would otherwise flash before
+    // closeProject's own smooth scroll-to-target runs - jump back instantly
+    // (bypassing the global smooth scroll-behavior) so that never shows.
+    window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+}
+
+// Locking immediately would cancel the open scroll animation below outright
+// (see index.css comment on body.scroll-locked) - wait for it to actually
+// settle first (via 'scrollend', with a timeout fallback for browsers that
+// don't support it).
+function lockScrollAfterScroll() {
+    var settled = false;
+    var fallback = setTimeout(lock, 700);
+    function lock() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallback);
+        window.removeEventListener('scrollend', lock);
+        lockPageScroll();
+    }
+    window.addEventListener('scrollend', lock, { once: true });
+}
+
 // PROJECT OPEN BUTON
 // .launcher moves between images at runtime (see closeProject), so these are
 // delegated from document instead of bound to a fixed set of elements.
@@ -99,26 +232,25 @@ document.addEventListener('click', function (e) {
     if (!launcher) return;
 
     var project = launcher.closest('.project');
+    // .launcher sits on whichever image is currently revealed inside an
+    // already-open carousel too (see closeProject), so without this guard
+    // clicking that image re-runs the whole open sequence - re-scrolling,
+    // re-locking - on top of the separate listener already advancing the
+    // carousel via flkty.next() for that same click.
+    if (project.classList.contains('is-open')) return;
 
     document.querySelectorAll('.project.is-open').forEach(function (openProject) {
-        if (openProject !== project) openProject.classList.remove('is-open');
+        if (openProject === project) return;
+        openProject.classList.remove('is-open');
+        setCarouselDraggable(openProject.querySelector('.main-carousel'), false);
     });
 
     project.classList.add('is-open');
-    project.scrollIntoView({ block: 'start', behavior: 'smooth' });
     history.pushState(null, '', '#' + project.id);
-
-    // Locking scroll (overflow: hidden) mid-animation cuts the smooth
-    // scroll short, so wait for it to actually finish before locking.
-    if ('onscrollend' in window) {
-        window.addEventListener('scrollend', function lock() {
-            document.body.classList.add('scroll-locked');
-        }, { once: true });
-    } else {
-        setTimeout(function () {
-            document.body.classList.add('scroll-locked');
-        }, 600);
-    }
+    project.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    lockScrollAfterScroll();
+    resizeCarouselAfterTransition(project.querySelector('.main-carousel'));
+    setCarouselDraggable(project.querySelector('.main-carousel'), true);
 });
 
 // CUSTOM CURSOR
@@ -140,52 +272,65 @@ document.addEventListener('click', function (e) {
 
 // CLOSE PROJECT BUTTON
 function closeProject() {
-    var closedProject = null;
+    var closedProject = document.querySelector('.project.is-open');
 
-    document.querySelectorAll('.project.is-open').forEach(function (openProject) {
-        closedProject = openProject;
-        openProject.classList.remove('is-open');
-
-        var revealed = openProject.querySelector('.carousel-cell img:not(.hidden):not(.hover-reveal)');
-
-        // The .hidden-toggling hover preview above never fires on touch
-        // devices, so `revealed` is always still the original launcher on
-        // mobile. Use whichever slide Flickity itself is currently showing
-        // instead - the one the user actually swiped/clicked to.
-        if (isMobile) {
-            var carousel = openProject.querySelector('.main-carousel');
-            if (carousel.flkty && carousel.flkty.selectedElement) {
-                revealed = carousel.flkty.selectedElement.querySelector('img');
-            }
-        }
-
-        var currentLauncher = openProject.querySelector('.launcher');
-        var titleDiv = openProject.querySelector('.project-title');
-        if (revealed && revealed !== currentLauncher) {
-            // On desktop `revealed` already lacks .hidden (found via
-            // :not(.hidden)) and `currentLauncher` already has it (added by
-            // the hover preview above), so these are no-ops there - but on
-            // mobile `revealed` still carries its original markup .hidden
-            // and `currentLauncher` never gained one, so both are needed.
-            if (currentLauncher) {
-                currentLauncher.classList.remove('launcher');
-                currentLauncher.classList.add('hidden');
-            }
-            revealed.classList.remove('hidden');
-            revealed.classList.add('launcher');
-            if (titleDiv) revealed.closest('figure').appendChild(titleDiv);
-        }
-    });
-    document.body.classList.remove('scroll-locked');
-    customCursor.classList.remove('is-visible');
-    drawing.classList.remove('no-draw');
-
+    // URL/scroll cleanup happens first and unconditionally, so it can't get
+    // skipped by an error thrown further down while re-picking the launcher
+    // image below.
     if (closedProject) {
         history.replaceState(null, '', location.pathname + location.search);
 
+        // Unlock first: while position:fixed is applied, getBoundingClientRect()
+        // and scrollY reflect the frozen visual state, not real document
+        // coordinates, so the target below has to be measured after restoring
+        // normal flow.
+        unlockPageScroll();
+
         var targetY = closedProject.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.1;
-        window.scrollTo(0, targetY);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
     }
+
+    document.querySelectorAll('.project.is-open').forEach(function (openProject) {
+        openProject.classList.remove('is-open');
+        resizeCarouselAfterTransition(openProject.querySelector('.main-carousel'));
+        setCarouselDraggable(openProject.querySelector('.main-carousel'), false);
+
+        try {
+            var revealed = openProject.querySelector('.carousel-cell img:not(.hidden):not(.hover-reveal)');
+
+            // The .hidden-toggling hover preview above never fires on touch
+            // devices, so `revealed` is always still the original launcher on
+            // mobile. Use whichever slide Flickity itself is currently showing
+            // instead - the one the user actually swiped/clicked to.
+            if (isMobile) {
+                var carousel = openProject.querySelector('.main-carousel');
+                if (carousel.flkty && carousel.flkty.selectedElement) {
+                    revealed = carousel.flkty.selectedElement.querySelector('img');
+                }
+            }
+
+            var currentLauncher = openProject.querySelector('.launcher');
+            var titleDiv = openProject.querySelector('.project-title');
+            if (revealed && revealed !== currentLauncher) {
+                // On desktop `revealed` already lacks .hidden (found via
+                // :not(.hidden)) and `currentLauncher` already has it (added by
+                // the hover preview above), so these are no-ops there - but on
+                // mobile `revealed` still carries its original markup .hidden
+                // and `currentLauncher` never gained one, so both are needed.
+                if (currentLauncher) {
+                    currentLauncher.classList.remove('launcher');
+                    currentLauncher.classList.add('hidden');
+                }
+                revealed.classList.remove('hidden');
+                revealed.classList.add('launcher');
+                if (titleDiv) revealed.closest('figure').appendChild(titleDiv);
+            }
+        } catch (err) {
+            console.error('closeProject: failed to re-pick launcher image', err);
+        }
+    });
+    unlockPageScroll();
+    customCursor.classList.remove('is-visible');
 }
 
 document.getElementById('btnClose').addEventListener('click', function (e) {
