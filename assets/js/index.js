@@ -360,3 +360,14 @@ var navSectionObserver = new IntersectionObserver(function (entries) {
 
 navSectionObserver.observe(document.getElementById('about'));
 
+
+// BODY END OBSERVER
+// Adds .bk-end to <body> once #about is half visible in the viewport.
+var bodyEndObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        document.body.classList.toggle('bk-end', entry.isIntersecting);
+    });
+}, { threshold: 0.7 });
+
+bodyEndObserver.observe(document.getElementById('about'));
+

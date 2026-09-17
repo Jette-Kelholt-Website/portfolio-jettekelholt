@@ -157,26 +157,40 @@
     /* ABOUT */
     #about {
         display: flex;
+        flex-direction: column;
     }
 
     #about figure {
         padding: 0;
     }
 
+    #about figcaption {
+        display: none;
+    }
+
     #about img {
         height: auto;
-        width: 60vw;
+        width: 50vw;
+    }
+
+    #about h3 {
+        padding-left: 20vw;
+    }
+
+    #about p {
+        padding-right: 70px;
     }
 
     .about-text {
         grid-template-columns: repeat(1, minmax(0, 1fr));
+        position: relative;
     }
 
     .col-Single {
         color: var(--color-dark);
         font-size: var(--fs-main);
         line-height: var(--lh-main);
-        padding: 0 70px 0 calc(2*var(--base-space));
+        padding: calc(2*var(--base-space));
     }
 
 
