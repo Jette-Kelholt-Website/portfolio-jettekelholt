@@ -23,6 +23,16 @@ setViewportHeightUnit();
 window.addEventListener('resize', setViewportHeightUnit, false);
 window.addEventListener('orientationchange', setViewportHeightUnit, false);
 
+// Mobile browsers also resize the address bar mid-scroll (not just on an
+// actual window resize), which plain 'resize' can miss - --vh then stays
+// locked to the taller-chrome value, so sections sized off it (e.g. #about)
+// render shorter than the real viewport and can scroll out of view before
+// the page visually reaches bottom. visualViewport's own resize event fires
+// exactly when that chrome changes, without the cost of a 'scroll' listener.
+if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', setViewportHeightUnit);
+}
+
 
 // MANUAL LAUNCHER FIGURE
 // Which carousel-cell figure acts as each project's closed-state cover is
@@ -136,14 +146,25 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
 
 // MOBILE WORKS CAROUSELS
 document.querySelectorAll('.carousel-mob').forEach(function (elem) {
-    new Flickity(elem, {
+    var flkty = new Flickity(elem, {
         wrapAround: true,
-        pageDots: true,
+        pageDots: false,
         contain: true,
         draggable: true,
         imagesLoaded: true,
-        prevNextButtons: false,
+        prevNextButtons: true,
+        // Flickity's default (3px) locks in a horizontal drag almost
+        // immediately, so a mostly-vertical swipe intended as page scroll
+        // still gets read as a carousel drag. Raising this gives Flickity
+        // more room to tell the two gestures apart before committing.
+        dragThreshold: 30,
 
+    });
+
+    // A real drag scrolls its project to the top straight away (see the
+    // click listener below for a plain tap, which never fires this).
+    flkty.on('dragStart', function () {
+        elem.closest('.project-mob').scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
 });
 
@@ -385,13 +406,25 @@ var navSectionObserver = new IntersectionObserver(function (entries) {
 navSectionObserver.observe(document.getElementById('about'));
 
 
-// BODY END OBSERVER
-// Adds .bk-end to <body> once #about is half visible in the viewport.
-var bodyEndObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-        document.body.classList.toggle('bk-end', entry.isIntersecting);
-    });
-}, { threshold: 0.7 });
-
-bodyEndObserver.observe(document.getElementById('about'));
+// BODY END
+// Adds .bk-end to <body> once #about is mostly in view. Was an
+// IntersectionObserver keyed on #about's own visibility, but on iOS the
+// address/tab bar resizing the visual viewport mid-scroll (unreliably, even
+// past the --vh fix above) could shrink #about's rendered height below the
+// real viewport, so its bottom edge scrolled out of view - and isIntersecting
+// dropped to false - just as the page reached its actual bottom, snapping
+// the background off exactly when it should have stayed on. Checking real
+// scroll geometry directly sidesteps that: aboutEntered covers the normal
+// case, and atPageBottom is a backstop that's correct no matter how #about
+// itself ended up sized, since it only compares real scroll measurements.
+function updateBkEnd() {
+    var about = document.getElementById('about');
+    var doc = document.documentElement;
+    var aboutEntered = about.getBoundingClientRect().top <= window.innerHeight * 0.3;
+    var atPageBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+    document.body.classList.toggle('bk-end', aboutEntered || atPageBottom);
+}
+updateBkEnd();
+window.addEventListener('scroll', updateBkEnd, { passive: true });
+window.addEventListener('resize', updateBkEnd, { passive: true });
 

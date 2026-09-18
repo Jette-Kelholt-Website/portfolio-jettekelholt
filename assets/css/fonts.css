@@ -1,6 +1,6 @@
 @font-face {
-    font-family: 'anthony';
+    font-family: 'Anthony';
     src: url('../fonts/anthony-velvetyne/Anthony.eot');
     src: url('../fonts/anthony-velvetyne/Anthony.woff') format('woff'),
-        url('../fonts/anthony-velvetyne/Anthony.woff2') format('woff2'),
+        url('../fonts/anthony-velvetyne/Anthony.woff2') format('woff2');
 }

@@ -1,5 +1,11 @@
-- mobile version
-- when url to #hiihh should open the project automatically 
+-image on OG
+- colors for bk text on projects
+- JK animation
+
 
 text:
 - traffic material (netje)??¿
+
+
+FUTURE
+- when url to #hiihh should open the project automatically 
