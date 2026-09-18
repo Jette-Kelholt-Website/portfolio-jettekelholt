@@ -112,6 +112,10 @@ nav a {
     transition: all var(--transition-fast);
 }
 
+#btnWorks-mob {
+    display: none;
+}
+
 nav a:hover {
     /* transform: rotate(90deg); */
     background-color: var(--color-black);
@@ -288,6 +292,10 @@ figcaption {
 }
 
 /* WORKS */
+#works-mob {
+    display: none;
+}
+
 #works {
     display: flex;
     flex-direction: column;

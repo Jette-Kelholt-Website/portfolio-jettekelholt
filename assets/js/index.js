@@ -69,7 +69,7 @@ function classifyOrientation(img) {
     }
 }
 
-document.querySelectorAll('.carousel-cell img').forEach(classifyOrientation);
+document.querySelectorAll('.carousel-cell img, .carousel-cell-mob img').forEach(classifyOrientation);
 
 
 // Desktop cells are sized by height (fixed container height, auto width per
@@ -131,6 +131,28 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         customCursor.classList.remove('is-visible');
     });
 
+});
+
+
+// MOBILE WORKS CAROUSELS
+document.querySelectorAll('.carousel-mob').forEach(function (elem) {
+    new Flickity(elem, {
+        wrapAround: true,
+        pageDots: true,
+        contain: true,
+        draggable: true,
+        imagesLoaded: true,
+        prevNextButtons: false,
+
+    });
+});
+
+// Clicking anywhere on a mobile project scrolls it to the top of the
+// viewport, like following an anchor link.
+document.querySelectorAll('.project-mob').forEach(function (project) {
+    project.addEventListener('click', function () {
+        project.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
 });
 
 
@@ -349,12 +371,14 @@ document.addEventListener('keydown', function (e) {
 
 // NAV ACTIVE OBERSEVER
 var btnWorks = document.getElementById('btnWorks');
+var btnWorksMob = document.getElementById('btnWorks-mob');
 var btnAbout = document.getElementById('btnAbout');
 
 var navSectionObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
         btnAbout.classList.toggle('nav-active', entry.isIntersecting);
         btnWorks.classList.toggle('nav-active', !entry.isIntersecting);
+        btnWorksMob.classList.toggle('nav-active', !entry.isIntersecting);
     });
 }, { rootMargin: '-25% 0px -75% 0px', threshold: 0 });
 

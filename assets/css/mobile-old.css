@@ -1,0 +1,202 @@
+@media (max-width: 768px) {
+
+    /* NAV */
+    nav {
+        left: calc(100% - 30px - 16px);
+        bottom: 16px;
+    }
+
+    /* PROJECT */
+
+    #works {
+        gap: calc(var(--vh) * 20);
+    }
+
+    .project {
+        height: auto;
+    }
+
+    .main-carousel {
+        height: fit-content;
+    }
+
+    .carousel-cell figure {
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Cycles left / right / center across projects' 1st (cover) figure only,
+       every 3 projects (1st, 4th, 7th... left, etc.) - the rest of each
+       project's figures stay centered via the rule above. */
+    .project:nth-child(3n+1) .carousel-cell:first-child figure {
+        justify-content: flex-start;
+    }
+
+    .project:nth-child(3n+2) .carousel-cell:first-child figure {
+        justify-content: flex-end;
+    }
+
+    /* Match the title's text alignment to its cover figure's side, instead
+       of always centering it regardless of where the image itself sits. */
+    .project:nth-child(3n+1) .project-title {
+        text-align: left;
+    }
+
+    .project:nth-child(3n+2) .project-title {
+        text-align: right;
+    }
+
+    .project.is-open .flickity-page-dots {
+        display: inherit;
+        top: 0;
+        padding: calc(var(--base-space)*2) 0;
+        height: fit-content;
+    }
+
+
+    .flickity-page-dots .dot {
+        background: var(--color-black);
+        width: 8px;
+        height: 8px;
+        margin: 0 6px;
+    }
+
+    .carousel-cell {
+        width: 100%;
+        height: auto;
+        margin-right: 0;
+        transition: width .8s cubic-bezier(0.84, 0, 0.4, 1);
+    }
+
+
+    .carousel-cell img {
+        width: 80%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .project.is-open .carousel-cell img {
+        width: 100%;
+        max-height: calc(var(--vh) * 70);
+    }
+
+    .carousel-cell img.is-portrait {
+        aspect-ratio: 2 / 3;
+    }
+
+    .carousel-cell img.is-landscape {
+        aspect-ratio: 3 / 2;
+    }
+
+    .project.is-open .project-title {
+        opacity: 0;
+    }
+
+    .project.is-open .main-carousel {
+        height: fit-content;
+    }
+
+    .project.is-open {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .project figcaption {
+        opacity: 0;
+    }
+
+
+    .project-text {
+        display: none;
+        flex-direction: column;
+        height: fit-content;
+        overflow: scroll;
+        touch-action: pan-y;
+        gap: calc(var(--base-space)*2);
+        position: relative;
+        transition: all var(--transition-fast);
+        padding: 16px 0;
+
+        /* max-height: 34vh; */
+
+    }
+
+
+    .col-Right {
+        max-height: none;
+        overflow: visible;
+    }
+
+
+    .project.is-open .project-text {
+        display: flex;
+        transition: all var(--transition-fast);
+    }
+
+    .project-title {
+        opacity: 1;
+        padding: var(--base-space) calc(1.5 * var(--base-space));
+        display: grid;
+        gap: calc(0.5 * var(--base-space));
+
+        text-align: center;
+        width: 100%;
+    }
+
+    .col-Left {
+        padding: 0 70px 0 calc(2*var(--base-space));
+    }
+
+    .col-Right {
+        padding: 0 70px 0 calc(2*var(--base-space));
+
+        /* display: none; */
+    }
+
+    /* ABOUT */
+    #about {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #about figure {
+        padding: 0;
+    }
+
+    #about figcaption {
+        display: none;
+    }
+
+    #about img {
+        height: auto;
+        width: 50vw;
+    }
+
+    #about h3 {
+        padding-left: 20vw;
+    }
+
+    #about p {
+        padding-right: 70px;
+    }
+
+    .about-text {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        position: relative;
+    }
+
+    .col-Single {
+        color: var(--color-dark);
+        font-size: var(--fs-main);
+        line-height: var(--lh-main);
+        padding: calc(2*var(--base-space));
+    }
+
+
+    /* DRWaings */
+
+    .drawing img {
+        transform: rotate(90deg);
+    }
+}
