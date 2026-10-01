@@ -15,6 +15,18 @@
     --color-primary: #c52955;
     --color-secondary: #D8D694;
 
+    /* Project colours - pick one with data-color="..." on the project's
+       .index link in index.html (see [data-color] below). index.js copies it
+       onto the matching .project div. */
+    --color-blue: #7BBCCA;
+    --color-grey: #ABABAB;
+    --color-green: #B8CAB4;
+    --color-light-grey: #D6D6D6;
+    --color-olive: #D8D694;
+    --color-lilac: #E0D1F4;
+    --color-pink: #EA90F4;
+    --color-orange: #F6C771;
+
 
     --transition-slow: .8s cubic-bezier(0.84, 0, 0.4, 1);
     --transition-fast: .3s cubic-bezier(0.84, 0, 0.4, 1);
@@ -65,14 +77,9 @@ body {
     transition: all var(--transition-slow);
 }
 
-.bk-end {
-    background-color: var(--color-secondary);
-    transition: all var(--transition-fast);
-}
-
 nav {
     display: flex;
-    gap: 3px;
+    gap: 0;
     font-size: var(--fs-big);
     line-height: 1;
 
@@ -85,8 +92,8 @@ nav {
     height: -moz-fit-content;
     height: fit-content;
     position: fixed;
-    bottom: 20px;
-    left: 26px;
+    bottom: 0;
+    left: 0;
     transform: rotate(180deg);
     -webkit-writing-mode: vertical-lr;
     -ms-writing-mode: tb-lr;
@@ -96,16 +103,13 @@ nav {
 
 }
 
-#btnJK {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 90%;
-    /* transform: rotate(90deg); */
+
+
+#btnClose sup {
+    opacity: .5;
+    font-size: small;
 }
 
-#btnJK:hover {
-    background-color: transparent;
-    color: var(--color-black);
-}
 
 a {
     color: var(--color-secondary);
@@ -115,9 +119,11 @@ nav a {
     text-decoration: none;
     font-family: 'Anthony', Arial, Helvetica, sans-serif;
     padding: 10px 4px 10px 8px;
-    border-radius: 999px;
+    /* border-radius: 999px; */
     color: var(--color-black);
     transition: all var(--transition-fast);
+    background-color: var(--color-black);
+    color: var(--color-white);
 }
 
 #btnWorks-mob {
@@ -126,15 +132,15 @@ nav a {
 
 nav a:hover {
     /* transform: rotate(90deg); */
-    background-color: var(--color-black);
-    color: var(--color-white);
+    background-color: var(--color-secondary);
+    color: var(--color-black);
     transition: all var(--transition-fast);
 }
 
 .nav-active {
-    border-radius: 999px;
+    /* border-radius: 999px; */
     /* transform: rotate(90deg); */
-    background-color: var(--color-secondary);
+    /* background-color: var(--color-secondary); */
 }
 
 
@@ -143,20 +149,38 @@ nav:has(a:not(.nav-active):hover) .nav-active {
     background-color: transparent; */
 }
 
+/* Outside <nav> on purpose: nav's transform would make position:fixed
+   relative to the nav instead of the screen. Fixed (not absolute) so it
+   stays put while body is pinned by .scroll-locked. */
 .nav-close {
     display: none;
-    border-radius: 999px;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    font-family: 'Anthony', Arial, Helvetica, sans-serif;
+    font-size: var(--fs-big);
+    line-height: 1;
+    padding: 8px 10px;
+    text-decoration: none;
+    cursor: pointer;
     background-color: var(--color-primary);
     color: var(--color-white);
-    /* transform: rotate(90deg); */
+    transition: all var(--transition-fast);
 }
 
-.nav-close:hover {}
-
-
-body.scroll-locked #btnWorks {
-    display: none;
+.nav-close span {
+    opacity: .5;
+    font-size: small;
 }
+
+.nav-close:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-black);
+}
+
 
 body.scroll-locked .nav-close {
     display: inline;
@@ -213,6 +237,9 @@ body.scroll-locked {
     width: auto;
     height: 100%;
     margin-right: var(--base-space);
+
+    display: flex;
+    flex-direction: row;
 }
 
 .carousel-cell figure {
@@ -276,6 +303,10 @@ figcaption {
     cursor: e-resize !important;
 }
 
+.project.is-open .main-carousel.is-prev {
+    cursor: w-resize !important;
+}
+
 #cursor {
     opacity: 0;
     position: fixed;
@@ -331,33 +362,88 @@ figcaption {
     position: absolute;
 }
 
-.project-title {
-    position: absolute;
-    padding: 0 calc(2 * var(--base-space));
-    pointer-events: none;
-    bottom: 0;
+.vert-title {
+    transform: rotate(180deg);
+    writing-mode: vertical-lr;
+    background-color: var(--project-color, var(--color-secondary));
     display: flex;
-    align-items: baseline;
     gap: var(--base-space);
-    transform: translateY(100%);
+    overflow: hidden;
+    /* Explicit full cell height instead of relying on flex stretch, which
+       browsers resolve inconsistently for vertical-writing-mode items. */
+    box-sizing: border-box;
+    height: 100%;
+    flex: none;
+    width: auto;
+    padding: calc(var(--base-space)*2) calc(var(--base-space)/2);
+    /* opacity: 0; */
+    pointer-events: none;
     transition: opacity var(--transition-fast);
 
-    opacity: 0;
+    /* margin-right: var(--base-space); */
+
+    position: absolute;
+    z-index: 999;
 }
 
-.project.is-open .project-title {
-    opacity: 0;
-}
-
-
-.project-title span {
+.vert-title span {
     color: var(--color-dark);
     white-space: nowrap;
 }
 
-.project:not(.is-open) .launcher:hover~.project-title {
+/* PROJECT COLOURS - data-color on the .index link (copied to .project by JS) */
+[data-color="blue"] {
+    --project-color: var(--color-blue);
+}
+
+[data-color="grey"] {
+    --project-color: var(--color-grey);
+}
+
+[data-color="green"] {
+    --project-color: var(--color-green);
+}
+
+[data-color="light-grey"] {
+    --project-color: var(--color-light-grey);
+}
+
+[data-color="olive"] {
+    --project-color: var(--color-olive);
+}
+
+[data-color="lilac"] {
+    --project-color: var(--color-lilac);
+}
+
+[data-color="pink"] {
+    --project-color: var(--color-pink);
+}
+
+[data-color="orange"] {
+    --project-color: var(--color-orange);
+}
+
+
+/* .vert-title sits next to the launcher's <figure>, not inside it, so the
+   hover has to be matched from the shared .carousel-cell */
+.project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title {
     opacity: 1;
 }
+
+.vert-title>* {
+    transition: opacity var(--transition-fast);
+}
+
+/* Open project: keep the coloured strip, hide only its text */
+.project.is-open .vert-title {
+    opacity: 1;
+}
+
+.project.is-open .vert-title>* {
+    opacity: 0;
+}
+
 
 .project-text {
     position: absolute;
@@ -370,7 +456,7 @@ figcaption {
     height: fit-content;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    padding: 20px 0;
+    /* padding: 20px 0; */
     pointer-events: none;
     opacity: 0;
 
@@ -391,7 +477,7 @@ figcaption {
 
 .col-Left {
     grid-column: 7/10;
-    padding: 0 calc(2*var(--base-space));
+    padding: 20px calc(2*var(--base-space));
     display: flex;
     flex-direction: column;
     gap: calc(var(--base-space)/2);
@@ -400,11 +486,11 @@ figcaption {
 
 .col-Right {
     grid-column: 10/13;
-    padding: 0 calc(2*var(--base-space));
+    padding: 20px calc(2*var(--base-space));
     align-content: start;
-    gap: var(--base-space);
+    gap: calc(2*var(--base-space));
     display: grid;
-    max-height: calc(100vh - 35vw - 20px - var(--base-space)*2);
+    max-height: calc(100vh - 35vw - 0px - var(--base-space)*0);
     overflow: scroll;
     padding-top: 10vh;
 }
@@ -415,6 +501,7 @@ h3 {
     font-size: var(--fs-big);
     line-height: var(--lh-big);
     color: var(--color-black);
+    font-weight: 400;
 }
 
 
@@ -572,4 +659,28 @@ h2 {
 .no-draw {
     opacity: 0;
     transition: height var(--transition-slow);
+}
+
+
+
+/* INDEX */
+
+/* INDEX - same look as .vert-title, but horizontal, as links to each project */
+.index {
+    margin: 10vh 0;
+}
+
+.index a {
+    background-color: var(--project-color, var(--color-secondary));
+    display: flex;
+    align-items: baseline;
+    gap: var(--base-space);
+    padding: calc(var(--base-space)/2) calc(var(--base-space)*2);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.index a span {
+    color: var(--color-dark);
+    white-space: nowrap;
 }

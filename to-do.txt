@@ -1,10 +1,12 @@
--image on OG
-- colors for bk text on projects
+-image on OG?
+- traffic material (netje)??¿
+- colors for bk text on projects mobile
+- bk on desktop open project
+btn about
 - JK animation
 
 
 text:
-- traffic material (netje)??¿
 
 
 FUTURE
