@@ -15,17 +15,7 @@
     --color-primary: #c52955;
     --color-secondary: #D8D694;
 
-    /* Project colours - pick one with data-color="..." on the project's
-       .index link in index.html (see [data-color] below). index.js copies it
-       onto the matching .project div. */
-    --color-blue: #7BBCCA;
-    --color-grey: #ABABAB;
-    --color-green: #B8CAB4;
-    --color-light-grey: #D6D6D6;
-    --color-olive: #D8D694;
-    --color-lilac: #E0D1F4;
-    --color-pink: #EA90F4;
-    --color-orange: #F6C771;
+    --color-new: #E0CBCB;
 
 
     --transition-slow: .8s cubic-bezier(0.84, 0, 0.4, 1);
@@ -34,38 +24,42 @@
 
 @media screen and (min-width: 0px) {
     :root {
-        --fs-big: 20px;
-        --lh-big: 24px;
+        --fs-big: 24px;
+        --lh-big: 26px;
 
-        --fs-main: 16px;
-        --lh-main: 20px;
+        --fs-main: 20px;
+        --lh-main: 26px;
 
-        --fs-md: 16px;
-        --lh-md: 19px;
+        --fs-small: 14px;
+        --lh-small: 18px;
     }
 }
 
 @media screen and (min-width: 768px) {
     :root {
-        --fs-big: 20px;
-        --lh-big: 24px;
+        --fs-big: 24px;
+        --lh-big: 26px;
 
-        --fs-main: 14px;
-        --lh-main: 18px;
+        --fs-main: 20px;
+        --lh-main: 26px;
 
-        --fs-md: 16px;
-        --lh-md: 19px;
+        --fs-small: 14px;
+        --lh-small: 18px;
     }
 }
 
 html {
     scroll-behavior: smooth;
+    /* No browser scroll anchoring: it shifts the scroll position while a
+       closing project shrinks, which would throw off the scroll back to
+       where the page was (see closeProject in index.js). */
+    overflow-anchor: none;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: var(--fs-main);
-    line-height: var(--lh-main);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
     -webkit-tap-highlight-color: transparent;
     height: -webkit-fit-content;
     height: -moz-fit-content;
@@ -80,7 +74,7 @@ body {
 nav {
     display: flex;
     gap: 0;
-    font-size: var(--fs-big);
+    font-size: var(--fs-main);
     line-height: 1;
 
     width: -webkit-fit-content;
@@ -92,7 +86,7 @@ nav {
     height: -moz-fit-content;
     height: fit-content;
     position: fixed;
-    bottom: 0;
+    top: 0;
     left: 0;
     transform: rotate(180deg);
     -webkit-writing-mode: vertical-lr;
@@ -101,6 +95,14 @@ nav {
 
     z-index: 999;
 
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+}
+
+/* Open project: the nav steps aside, only the Close button stays */
+body:has(.project.is-open) nav {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 
@@ -112,7 +114,16 @@ nav {
 
 
 a {
-    color: var(--color-secondary);
+    color: var(--color-black);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+
+}
+
+a:hover {
+    color: var(--color-new);
+    transition: all var(--transition-fast);
+
 }
 
 nav a {
@@ -123,7 +134,7 @@ nav a {
     color: var(--color-black);
     transition: all var(--transition-fast);
     background-color: var(--color-black);
-    color: var(--color-white);
+    color: var(--color-new);
 }
 
 #btnWorks-mob {
@@ -132,7 +143,7 @@ nav a {
 
 nav a:hover {
     /* transform: rotate(90deg); */
-    background-color: var(--color-secondary);
+    background-color: var(--color-new);
     color: var(--color-black);
     transition: all var(--transition-fast);
 }
@@ -151,23 +162,27 @@ nav:has(a:not(.nav-active):hover) .nav-active {
 
 /* Outside <nav> on purpose: nav's transform would make position:fixed
    relative to the nav instead of the screen. Fixed (not absolute) so it
-   stays put while body is pinned by .scroll-locked. */
+   stays put while body is pinned by .scroll-locked. Vertical like the nav
+   buttons, in the bottom-left corner. */
 .nav-close {
     display: none;
     position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 0;
+    left: 0;
     z-index: 1000;
+    padding: 10px 4px 10px 8px;
+    transform: rotate(180deg);
+    -webkit-writing-mode: vertical-lr;
+    -ms-writing-mode: tb-lr;
+    writing-mode: vertical-lr;
 
     font-family: 'Anthony', Arial, Helvetica, sans-serif;
-    font-size: var(--fs-big);
+    font-size: var(--fs-main);
     line-height: 1;
-    padding: 8px 10px;
     text-decoration: none;
     cursor: pointer;
-    background-color: var(--color-primary);
-    color: var(--color-white);
+    background-color: var(--color-new);
+    color: var(--color-black);
     transition: all var(--transition-fast);
 }
 
@@ -177,13 +192,13 @@ nav:has(a:not(.nav-active):hover) .nav-active {
 }
 
 .nav-close:hover {
-    background-color: var(--color-secondary);
-    color: var(--color-black);
+    background-color: var(--color-black);
+    color: var(--color-new);
 }
 
 
-body.scroll-locked .nav-close {
-    display: inline;
+body:has(.project.is-open) .nav-close {
+    display: block;
 }
 
 body.scroll-locked {
@@ -209,7 +224,8 @@ body.scroll-locked {
     transition: opacity var(--transition-fast);
 }
 
-.project.is-open .hidden {
+.project.is-open .hidden,
+.project.is-closing .hidden {
     opacity: 1;
 }
 
@@ -307,6 +323,11 @@ figcaption {
     cursor: w-resize !important;
 }
 
+/* All images already fit on screen - nothing to slide to (see index.js) */
+.project.is-open .main-carousel.is-static {
+    cursor: default !important;
+}
+
 #cursor {
     opacity: 0;
     position: fixed;
@@ -365,12 +386,13 @@ figcaption {
 .vert-title {
     transform: rotate(180deg);
     writing-mode: vertical-lr;
-    background-color: var(--project-color, var(--color-secondary));
+    font-size: var(--fs-main);
+    line-height: var(--lh-main);
     display: flex;
     gap: var(--base-space);
     overflow: hidden;
     /* Explicit full cell height instead of relying on flex stretch, which
-       browsers resolve inconsistently for vertical-writing-mode items. */
+    browsers resolve inconsistently for vertical-writing-mode items. */
     box-sizing: border-box;
     height: 100%;
     flex: none;
@@ -378,69 +400,44 @@ figcaption {
     padding: calc(var(--base-space)*2) calc(var(--base-space)/2);
     /* opacity: 0; */
     pointer-events: none;
-    transition: opacity var(--transition-fast);
+    transition: opacity var(--transition-fast), background-color var(--transition-fast);
 
     /* margin-right: var(--base-space); */
 
     position: absolute;
     z-index: 999;
+
+    background-color: var(--color-new);
+    color: var(--color-black);
 }
 
-.vert-title span {
-    color: var(--color-dark);
+
+.vert-title h3 {
     white-space: nowrap;
+    overflow: hidden;
+    min-height: 0;
+    transition: color var(--transition-fast);
 }
 
-/* PROJECT COLOURS - data-color on the .index link (copied to .project by JS) */
-[data-color="blue"] {
-    --project-color: var(--color-blue);
-}
-
-[data-color="grey"] {
-    --project-color: var(--color-grey);
-}
-
-[data-color="green"] {
-    --project-color: var(--color-green);
-}
-
-[data-color="light-grey"] {
-    --project-color: var(--color-light-grey);
-}
-
-[data-color="olive"] {
-    --project-color: var(--color-olive);
-}
-
-[data-color="lilac"] {
-    --project-color: var(--color-lilac);
-}
-
-[data-color="pink"] {
-    --project-color: var(--color-pink);
-}
-
-[data-color="orange"] {
-    --project-color: var(--color-orange);
-}
 
 
 /* .vert-title sits next to the launcher's <figure>, not inside it, so the
    hover has to be matched from the shared .carousel-cell */
 .project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title {
     opacity: 1;
+    background-color: var(--color-black);
+}
+
+.project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title h3 {
+    color: var(--color-new);
 }
 
 .vert-title>* {
-    transition: opacity var(--transition-fast);
+    transition: opacity var(--transition-fast), color var(--transition-fast);
 }
 
-/* Open project: keep the coloured strip, hide only its text */
+/* Open project: hide the whole strip */
 .project.is-open .vert-title {
-    opacity: 1;
-}
-
-.project.is-open .vert-title>* {
     opacity: 0;
 }
 
@@ -495,20 +492,45 @@ figcaption {
     padding-top: 10vh;
 }
 
+.col-right-about {
+    grid-column: 10/13;
+    padding: 20px calc(2*var(--base-space));
+    align-content: start;
+    gap: calc(2*var(--base-space));
+    display: grid;
+}
+
+.col-right-about p span {
+    /* color: var(--color-secondary); */
+    /* font-size: small; */
+}
+
+
+#about p {
+    color: var(--color-dark);
+}
+
 h2,
 h3 {
     font-family: 'Anthony', Arial, Helvetica, sans-serif;
-    font-size: var(--fs-big);
-    line-height: var(--lh-big);
     color: var(--color-black);
     font-weight: 400;
 }
 
-
 h2 {
-    white-space: nowrap;
+    font-size: var(--fs-big);
+    line-height: var(--lh-big);
 }
 
+h3 {
+    font-size: var(--fs-main);
+    line-height: var(--lh-main);
+}
+
+#about h3 {
+    font-size: 16px;
+    line-height: 150%;
+}
 
 .project-text p {
     color: var(--color-dark);
@@ -524,6 +546,10 @@ h2 {
 
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+#about .col-Left {
+    gap: calc(var(--base-space)*6);
 }
 
 #about h3 a {
@@ -545,8 +571,8 @@ h2 {
     width: -webkit-fit-content;
     width: -moz-fit-content;
     width: fit-content;
-    grid-column: 2/4;
-    padding: 0 calc(2*var(--base-space));
+    grid-column: 1/4;
+    padding: 0 32px;
     display: flex;
     flex-direction: column;
     height: -webkit-fit-content;
@@ -581,7 +607,7 @@ h2 {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     padding: 20px 0;
-    pointer-events: none;
+
 }
 
 .col-Single {
@@ -596,8 +622,8 @@ h2 {
 
 .col-Single {
     color: var(--color-dark);
-    font-size: var(--fs-md);
-    line-height: var(--lh-md);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
 }
 
 /* .about-credits {
@@ -607,30 +633,8 @@ h2 {
 .contact {
     display: flex;
     flex-direction: column;
-    gap: var(--base-space);
 }
 
-.contact a {
-    color: var(--color-dark);
-    text-decoration: none;
-    padding: 6px 12px 4px 12px;
-    background-color: var(--color-light);
-    color: var(--color-black);
-    width: -webkit-fit-content;
-    width: -moz-fit-content;
-    width: fit-content;
-    border-radius: 999px;
-
-    transition: all var(--transition-fast);
-}
-
-.contact a:hover {
-    background-color: var(--color-primary);
-    color: var(--color-white);
-
-    transition: all var(--transition-fast);
-
-}
 
 /* DRAWINGS */
 
@@ -667,20 +671,73 @@ h2 {
 
 /* INDEX - same look as .vert-title, but horizontal, as links to each project */
 .index {
-    margin: 10vh 0;
+    font-size: var(--fs-main);
+    line-height: var(--lh-main);
+    position: fixed;
+    top: 0;
+    z-index: 999;
+    left: 32px;
+
+    /* Hidden until the Works button toggles .is-open (see index.js) */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+}
+
+.index.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
 }
 
 .index a {
-    background-color: var(--project-color, var(--color-secondary));
+    background-color: var(--color-new);
     display: flex;
     align-items: baseline;
     gap: var(--base-space);
     padding: calc(var(--base-space)/2) calc(var(--base-space)*2);
     text-decoration: none;
     cursor: pointer;
+    width: fit-content;
 }
 
-.index a span {
-    color: var(--color-dark);
-    white-space: nowrap;
+.index a h2 {
+    font-size: inherit;
+    line-height: inherit;
+    color: var(--color-black);
+    transition: color var(--transition-fast);
+}
+
+.index a:hover {
+    background-color: var(--color-black);
+}
+
+.index a:hover h2 {
+    color: var(--color-new);
+}
+
+
+/* BLINK - slow fade in and out, e.g. the "Currently" heading in #about */
+.blink {
+    /* animation: blink 2.4s ease-in-out infinite; */
+    text-decoration: underline;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blink {
+        animation: none;
+    }
 }

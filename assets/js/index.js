@@ -42,6 +42,16 @@ function moveTitleTo(titleDiv, img) {
 }
 
 
+// STATIC CAROUSEL
+// A project with only a few images can fit them all on screen at once -
+// then there's nothing to slide to, so clicks and arrow keys leave it put
+// (and .is-static drops the arrow cursor, see CSS). Checked on use rather
+// than once, since cell widths only settle after the images load.
+function isCarouselStatic(flkty) {
+    return flkty.slideableWidth <= flkty.size.innerWidth;
+}
+
+
 // MANUAL LAUNCHER FIGURE
 // Which carousel-cell figure acts as each project's closed-state cover is
 // set by hand via data-number-desktop on the .project div (1 = 1st figure,
@@ -49,8 +59,9 @@ function moveTitleTo(titleDiv, img) {
 // is the only breakpoint this applies to. This is the sole source of truth for .launcher/
 // .hidden on load - any launcher/hidden classes already in the markup are
 // overwritten here, so cells can be freely reordered/swapped in the HTML
-// without also having to move those classes by hand.
-document.querySelectorAll('.project').forEach(function (project) {
+// without also having to move those classes by hand. Also re-run on close
+// (see closeProject) to put the project back exactly as it started.
+function setStartingLauncher(project) {
     var cells = project.querySelectorAll('.carousel-cell');
     if (!cells.length) return;
 
@@ -69,7 +80,9 @@ document.querySelectorAll('.project').forEach(function (project) {
     });
 
     if (titleDiv && targetImg) moveTitleTo(titleDiv, targetImg);
-});
+}
+
+document.querySelectorAll('.project').forEach(setStartingLauncher);
 
 
 // IMAGE ORIENTATION CLASSIFICATION
@@ -114,6 +127,9 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         // the currently open project (see setCarouselDraggable) since it has
         // no hover affordance like desktop's click-to-advance.
         draggable: false,
+        // Arrow keys are handled page-wide for the open project instead (see
+        // KEYBOARD below) - Flickity's own only work while it has focus.
+        accessibility: false,
         setGallerySize: isMobile,
         adaptiveHeight: isMobile
     };
@@ -141,6 +157,7 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         if (!project.classList.contains('is-open')) return;
 
         e.preventDefault();
+        if (isCarouselStatic(flkty)) return;
         if (isLeftHalf(e)) {
             flkty.previous();
         } else {
@@ -150,6 +167,7 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
 
     elem.addEventListener('mousemove', function (e) {
         elem.classList.toggle('is-prev', isLeftHalf(e));
+        elem.classList.toggle('is-static', isCarouselStatic(flkty));
     });
 
     elem.addEventListener('mouseenter', function () {
@@ -276,20 +294,44 @@ function unlockPageScroll() {
 // (see index.css comment on body.scroll-locked) - wait for it to actually
 // settle first (via 'scrollend', with a timeout fallback for browsers that
 // don't support it).
-function lockScrollAfterScroll() {
+// Only a scroll that actually brought the project to the top counts: when
+// switching projects, unlockPageScroll's instant jump fires its own
+// 'scrollend' right after this starts listening, which would otherwise lock
+// the page and cancel the smooth scroll before it even begins.
+function lockScrollAfterScroll(project) {
     var settled = false;
-    var fallback = setTimeout(lock, 700);
+    var started = Date.now();
+    var fallback = setTimeout(check, 700);
+    function arrived() {
+        return Math.abs(project.getBoundingClientRect().top) <= 1;
+    }
+    // Fallback: keep waiting while the scroll is still on its way, but give
+    // up after 2s (e.g. a project near the bottom that can't reach the top).
+    function check() {
+        if (arrived() || Date.now() - started > 2000) {
+            lock();
+        } else {
+            fallback = setTimeout(check, 100);
+        }
+    }
+    function onScrollEnd() {
+        if (arrived()) lock();
+    }
     function lock() {
         if (settled) return;
         settled = true;
         clearTimeout(fallback);
-        window.removeEventListener('scrollend', lock);
+        window.removeEventListener('scrollend', onScrollEnd);
         // Closed again (e.g. browser Back) before the scroll settled.
         if (!document.querySelector('.project.is-open')) return;
         lockPageScroll();
     }
-    window.addEventListener('scrollend', lock, { once: true });
+    window.addEventListener('scrollend', onScrollEnd);
 }
+
+// Page scroll position from just before a project opened (see openProject),
+// restored on close.
+var scrollBeforeOpen = null;
 
 // PROJECT OPEN BUTON
 // opts.fromHistory: the URL already says #id (browser Back/Forward or a
@@ -297,17 +339,23 @@ function lockScrollAfterScroll() {
 // opts.instant: jump straight there instead of the smooth scroll.
 function openProject(project, opts) {
     opts = opts || {};
-    // .launcher sits on whichever image is currently revealed inside an
-    // already-open carousel too (see closeProject), so without this guard
+    // .launcher stays on the cover image inside an already-open carousel
+    // too, so without this guard
     // clicking that image re-runs the whole open sequence - re-scrolling,
     // re-locking - on top of the separate listener already advancing the
     // carousel via flkty.next() for that same click.
     if (project.classList.contains('is-open')) return;
 
     // Another project open (e.g. via the index) - close it properly first,
-    // which also unlocks the page so the scroll below can happen.
+    // which also unlocks the page so the scroll below can happen. Instantly,
+    // so its height is already back to closed when scrollIntoView measures
+    // where this project is - otherwise a project above this one would still
+    // be shrinking and the scroll would overshoot.
     var switching = !!document.querySelector('.project.is-open');
-    if (switching) closeProject({ fromHistory: true });
+    // Remember where the page was, so closing can scroll back there. When
+    // switching, keep the position from before the first project opened.
+    if (!switching) scrollBeforeOpen = window.scrollY;
+    if (switching) closeProject({ fromHistory: true, instant: true });
 
     project.classList.add('is-open');
     // { project } marks entries this script pushed, so closing can step
@@ -322,12 +370,12 @@ function openProject(project, opts) {
         }
     }
     project.scrollIntoView({ block: 'start', behavior: opts.instant ? 'instant' : 'smooth' });
-    lockScrollAfterScroll();
+    lockScrollAfterScroll(project);
     resizeCarouselAfterTransition(project.querySelector('.main-carousel'));
     setCarouselDraggable(project.querySelector('.main-carousel'), true);
 }
 
-// .launcher moves between images at runtime (see closeProject), so these are
+// .launcher is re-assigned on close (see setStartingLauncher), so these are
 // delegated from document instead of bound to a fixed set of elements.
 document.addEventListener('click', function (e) {
     var launcher = e.target.closest('.launcher');
@@ -335,18 +383,12 @@ document.addEventListener('click', function (e) {
     openProject(launcher.closest('.project'));
 });
 
-// INDEX COLOURS - data-color is only set on the .index links; copy it onto
-// each matching .project so its own .vert-title gets the same colour.
-document.querySelectorAll('.index a').forEach(function (link) {
-    var project = document.getElementById(link.getAttribute('href').slice(1));
-    if (project && link.dataset.color) project.dataset.color = link.dataset.color;
-});
-
 // INDEX - each link's href is its project's #id. Mobile has its own markup
 // (#works-mob, no open state), so there it just scrolls to the -mob copy.
 document.querySelectorAll('.index a').forEach(function (link) {
     link.addEventListener('click', function (e) {
         e.preventDefault();
+        toggleIndex(false);
         var id = link.getAttribute('href').slice(1);
         if (isMobile) {
             var projectMob = document.getElementById(id + '-mob');
@@ -378,13 +420,15 @@ document.querySelectorAll('.index a').forEach(function (link) {
 // CLOSE PROJECT BUTTON
 // opts.fromHistory: the URL has already changed (browser Back/Forward), so
 // leave history alone.
+// opts.instant: collapse without the height transition and skip the scroll
+// back to it (used when switching straight to another project).
 function closeProject(opts) {
     opts = opts || {};
     var closedProject = document.querySelector('.project.is-open');
 
     // URL/scroll cleanup happens first and unconditionally, so it can't get
-    // skipped by an error thrown further down while re-picking the launcher
-    // image below.
+    // skipped by an error thrown further down while resetting the carousel
+    // below.
     if (closedProject) {
         if (!opts.fromHistory) history.replaceState(null, '', location.pathname + location.search);
 
@@ -394,47 +438,54 @@ function closeProject(opts) {
         // normal flow.
         unlockPageScroll();
 
-        var targetY = closedProject.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.1;
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
+        // Back to where the page was before the project opened. Nothing saved
+        // (opened straight from a shared link) - stay put.
+        if (!opts.instant && scrollBeforeOpen !== null) {
+            window.scrollTo({ top: scrollBeforeOpen, behavior: 'smooth' });
+            scrollBeforeOpen = null;
+        }
     }
 
     document.querySelectorAll('.project.is-open').forEach(function (openProject) {
-        openProject.classList.remove('is-open');
+        if (opts.instant) {
+            openProject.style.transition = 'none';
+            openProject.classList.remove('is-open');
+            openProject.offsetHeight; // force the closed height to apply now
+            openProject.style.transition = '';
+        } else {
+            openProject.classList.remove('is-open');
+        }
         resizeCarouselAfterTransition(openProject.querySelector('.main-carousel'));
         setCarouselDraggable(openProject.querySelector('.main-carousel'), false);
 
+        // Back to the starting state: the carousel visibly slides back to its
+        // first slide while the project collapses, and only once it has
+        // settled are the other images hidden again (cover image and title
+        // as on page load) - hiding them straight away would fade them out
+        // mid-slide, so the slide back would barely show.
         try {
-            var revealed = openProject.querySelector('.carousel-cell img:not(.hidden):not(.hover-reveal)');
-
-            // The .hidden-toggling hover preview above never fires on touch
-            // devices, so `revealed` is always still the original launcher on
-            // mobile. Use whichever slide Flickity itself is currently showing
-            // instead - the one the user actually swiped/clicked to.
-            if (isMobile) {
-                var carousel = openProject.querySelector('.main-carousel');
-                if (carousel.flkty && carousel.flkty.selectedElement) {
-                    revealed = carousel.flkty.selectedElement.querySelector('img');
-                }
-            }
-
-            var currentLauncher = openProject.querySelector('.launcher');
-            var titleDiv = openProject.querySelector('.vert-title');
-            if (revealed && revealed !== currentLauncher) {
-                // On desktop `revealed` already lacks .hidden (found via
-                // :not(.hidden)) and `currentLauncher` already has it (added by
-                // the hover preview above), so these are no-ops there - but on
-                // mobile `revealed` still carries its original markup .hidden
-                // and `currentLauncher` never gained one, so both are needed.
-                if (currentLauncher) {
-                    currentLauncher.classList.remove('launcher');
-                    currentLauncher.classList.add('hidden');
-                }
-                revealed.classList.remove('hidden');
-                revealed.classList.add('launcher');
-                if (titleDiv) moveTitleTo(titleDiv, revealed);
+            var carousel = openProject.querySelector('.main-carousel');
+            var flkty = carousel.flkty;
+            if (flkty && flkty.selectedIndex !== 0) {
+                // .is-closing keeps every image visible during the slide
+                // (see CSS), so the first one doesn't blink out on the way.
+                openProject.classList.add('is-closing');
+                var closingProject = openProject;
+                var reset = function () {
+                    clearTimeout(fallback);
+                    flkty.off('settle', reset);
+                    setStartingLauncher(closingProject);
+                    closingProject.classList.remove('is-closing');
+                };
+                // 'settle' can be skipped if another select interrupts it.
+                var fallback = setTimeout(reset, 400);
+                // flkty.on('settle', reset);
+                flkty.select(0);
+            } else {
+                setStartingLauncher(openProject);
             }
         } catch (err) {
-            console.error('closeProject: failed to re-pick launcher image', err);
+            console.error('closeProject: failed to reset carousel', err);
         }
     });
     unlockPageScroll();
@@ -459,16 +510,59 @@ document.getElementById('btnClose').addEventListener('click', function (e) {
     requestClose();
 });
 document.getElementById('btnAbout').addEventListener('click', function () {
+    toggleIndex(false);
     closeProject();
 });
-// Works stays visible while a project is open - close it first so the page
-// is unlocked and the #index link can actually scroll there.
-document.getElementById('btnWorks').addEventListener('click', function () {
-    closeProject();
+// JK - back to the top of the page without adding a #hash to the URL
+// (href="/" is just the no-JS fallback).
+document.getElementById('btnJK').addEventListener('click', function (e) {
+    e.preventDefault();
+    toggleIndex(false);
+    closeProject({ instant: true });
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+// INDEX OVERLAY
+// The index is a fixed overlay (see index.css), shown/hidden with .is-open.
+// show: true/false forces a state, omitted toggles it.
+function toggleIndex(show) {
+    var index = document.getElementById('index');
+    if (!index) return;
+    index.classList.toggle('is-open', show);
+}
+
+// Works (desktop + mobile) - opens the index, or closes it if already open.
+document.querySelectorAll('#btnWorks, #btnWorks-mob').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        toggleIndex();
+    });
+});
+
+// KEYBOARD - left/right arrows move the open project's carousel wherever
+// focus is, so they work straight away however the project was opened.
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var carousel = document.querySelector('.project.is-open .main-carousel');
+    if (!carousel || !carousel.flkty) return;
+    if (isCarouselStatic(carousel.flkty)) return;
+
+    e.preventDefault();
+    if (e.key === 'ArrowLeft') {
+        carousel.flkty.previous();
+    } else {
+        carousel.flkty.next();
+    }
 });
 
 document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    var index = document.getElementById('index');
+    if (index && index.classList.contains('is-open')) {
+        toggleIndex(false);
+        return;
+    }
     if (!document.querySelector('.project.is-open')) return;
 
     requestClose();
@@ -478,8 +572,9 @@ document.addEventListener('keydown', function (e) {
 // URL <-> OPEN PROJECT
 // The hash is the source of truth: #project-id means that project is open,
 // anything else means none is. Runs on browser Back/Forward and once on load
-// so a shared link (e.g. index.html#traffic) scrolls to and opens it. Other
-// hashes (#index, #about) are left to the browser's own scrolling.
+// so a shared link (e.g. index.html#traffic) scrolls to and opens it. On load
+// #index opens the index overlay; #about is left to the browser's own
+// scrolling.
 function syncWithUrl(isPageLoad) {
     var id = decodeURIComponent(location.hash.slice(1));
     var target = id ? document.getElementById(id) : null;
@@ -503,6 +598,7 @@ window.addEventListener('popstate', function () {
 });
 // Shared link: jump straight to the project rather than animating there.
 syncWithUrl(true);
+if (location.hash === '#index') toggleIndex(true);
 
 
 // NAV ACTIVE OBERSEVER
