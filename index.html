@@ -1369,6 +1369,52 @@
         <img src="media/drawings/one.jpg" alt="">
     </div> -->
 
+    <!-- Color tweaker (temporary) -->
+    <div id="color-tweaker">
+        <label title="--color-black"><input type="color" data-var="--color-black"></label>
+        <label title="--color-new"><input type="color" data-var="--color-new"></label>
+        <label title="--color-background"><input type="color" data-var="--color-background"></label>
+    </div>
+    <style>
+        #color-tweaker {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 10000;
+            display: flex;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #color-tweaker label {
+            display: block;
+            width: 22px;
+            height: 22px;
+            overflow: hidden;
+            cursor: pointer;
+
+        }
+
+        #color-tweaker input {
+            width: 200%;
+            height: 200%;
+            margin: -50%;
+            padding: 0;
+            border: 0;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        document.querySelectorAll('#color-tweaker input').forEach(function (input) {
+            var name = input.dataset.var;
+            input.value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            input.addEventListener('input', function () {
+                document.documentElement.style.setProperty(name, input.value);
+            });
+        });
+    </script>
+
     <script src="/assets/js/flickity.pkgd.min.js"></script>
     <script src="assets/js/index.js"></script>
 
