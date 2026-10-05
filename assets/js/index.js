@@ -616,3 +616,25 @@ var navSectionObserver = new IntersectionObserver(function (entries) {
 
 navSectionObserver.observe(document.getElementById('about'));
 
+
+
+// NEWSLETTER - size the email field to its placeholder, then grow with the typed text
+var newsletterInput = document.querySelector('.newsletter input');
+
+if (newsletterInput) {
+    var newsletterMirror = document.createElement('span');
+    newsletterMirror.className = 'newsletter-mirror';
+    newsletterMirror.setAttribute('aria-hidden', 'true');
+    newsletterInput.after(newsletterMirror);
+
+    var fitNewsletterInput = function () {
+        newsletterMirror.textContent = newsletterInput.value || newsletterInput.placeholder;
+        // +2px so the caret doesn't get clipped at the end
+        newsletterInput.style.width = (newsletterMirror.offsetWidth + 2) + 'px';
+    };
+
+    newsletterInput.addEventListener('input', fitNewsletterInput);
+    fitNewsletterInput();
+    // re-measure once the web fonts have loaded
+    if (document.fonts) document.fonts.ready.then(fitNewsletterInput);
+}
