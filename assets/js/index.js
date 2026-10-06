@@ -408,6 +408,16 @@ document.addEventListener('click', function (e) {
     openProject(launcher.closest('.project'));
 });
 
+// INDEX VISIBILITY - fades out as soon as the page scrolls, back at the very
+// top (desktop only - mobile doesn't show the index at all).
+var indexEl = document.getElementById('index');
+function updateIndexVisibility() {
+    if (!indexEl || isMobile) return;
+    indexEl.classList.toggle('is-scrolled', window.scrollY > 0);
+}
+window.addEventListener('scroll', updateIndexVisibility, { passive: true });
+updateIndexVisibility();
+
 // INDEX - each project link's href is its project's #id. Mobile has its own
 // markup (#works-mob, no open state), so there it just scrolls to the -mob copy.
 // Other links in the index (About, Works) are left as plain anchors.

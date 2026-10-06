@@ -194,8 +194,8 @@ nav:has(a:not(.nav-active):hover) .nav-active {
     transition: all var(--transition-fast);
 
     margin: calc(2*var(--base-space));
-    background-color: var(--color-grey);
-    color: var(--color-black);
+    /* background-color: var(--color-black);
+    color: var(--color-grey); */
 }
 
 .nav-close span {
@@ -416,8 +416,8 @@ figcaption {
     position: absolute;
     z-index: 999;
 
-    background-color: var(--color-grey);
-    color: var(--color-black);
+    background-color: var(--color-black);
+    color: var(--color-grey);
 }
 
 
@@ -702,7 +702,9 @@ figcaption {
     transition: opacity var(--transition-fast), visibility var(--transition-fast);
 }
 
-/* Open project: the index steps aside, like the nav */
+/* Open project, or scrolled away from the top (.is-scrolled, see index.js):
+   the index steps aside */
+.index.is-scrolled,
 body:has(.project.is-open) .index {
     opacity: 0;
     visibility: hidden;

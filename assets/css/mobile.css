@@ -131,7 +131,7 @@
     }
 
     #about .col-Left {
-        padding: calc(2*var(--base-space)) 70px calc(2*var(--base-space)) calc(2*var(--base-space));
+        padding: calc(2*var(--base-space)) 50px calc(2*var(--base-space)) calc(2*var(--base-space));
         grid-column: 1/13;
     }
 
