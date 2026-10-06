@@ -656,10 +656,20 @@ if (newsletterInput) {
     newsletterMirror.setAttribute('aria-hidden', 'true');
     newsletterInput.after(newsletterMirror);
 
-    var fitNewsletterInput = function () {
-        newsletterMirror.textContent = newsletterInput.value || newsletterInput.placeholder;
+    var measureText = function (text) {
+        newsletterMirror.textContent = text;
         // +2px so the caret doesn't get clipped at the end
-        newsletterInput.style.width = (newsletterMirror.offsetWidth + 2) + 'px';
+        return newsletterMirror.offsetWidth + 2;
+    };
+
+    var fitNewsletterInput = function () {
+        // The placeholder width is a hard minimum (min-width beats flex
+        // shrinking), so the field never gets narrower than its placeholder;
+        // longer typed text grows it from there.
+        var placeholderWidth = measureText(newsletterInput.placeholder);
+        var valueWidth = newsletterInput.value ? measureText(newsletterInput.value) : 0;
+        newsletterInput.style.minWidth = placeholderWidth + 'px';
+        newsletterInput.style.width = Math.max(placeholderWidth, valueWidth) + 'px';
     };
 
     newsletterInput.addEventListener('input', fitNewsletterInput);

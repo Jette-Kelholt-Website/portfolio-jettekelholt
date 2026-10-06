@@ -654,9 +654,14 @@ figcaption {
 }
 
 .newsletter input {
-    /* width set in index.js to fit the placeholder / typed text */
+    /* width + min-width set in index.js: never narrower than the
+       placeholder, wider for longer typed text */
     flex: 0 1 auto;
     min-width: 0;
+    /* drop Safari's native input styling (its inner padding would clip the
+       end of the placeholder) */
+    -webkit-appearance: none;
+    appearance: none;
     color: var(--color-dark);
 }
 
