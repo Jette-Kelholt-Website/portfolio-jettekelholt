@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#FFF8E7">
+    <meta name="theme-color" content="#ECECEC">
     <title>Jette Kelholt</title>
 
     <meta name="title" content="Jette Kelholt">
@@ -58,9 +58,7 @@
 
     <nav>
         <a href="#about" id="btnAbout">About</a>
-        <a href="#index" id="btnWorks-mob">Works</a>
-        <a href="#index" id="btnWorks">Works</a>
-        <a href="/" id="btnJK">JK</a>
+        <a href="#works" id="btnWorks">Works</a>
     </nav>
 
     <a id="btnClose" class="nav-close">Close</a>
@@ -284,6 +282,7 @@
                     <p>2026</p>
                 </div>
                 <div class="col-Right">
+                    <p>Text by Dafne Gotink</p>
                     <p>Every space has a certain structure, with a certain logic. The structure of this space has been
                         altered — what
                         was below the floor, is over our heads; what was one, is
@@ -342,7 +341,7 @@
                         a place of options. All the maybe's and imagined futures.
                         In some ways, the cavity is the story, as it holds all possible
                         stories. Creating cavities is creating life. </p>
-                    <p>Text by Dafne Gotink</p>
+
                 </div>
             </div>
         </div>
@@ -552,8 +551,6 @@
                     <p>Isolation plat, two stones and two minature houses</p>
                     <p>Corner Inn; act 1</p>
                     <p>2025</p>
-                </div>
-                <div class="col-Right">
                 </div>
             </div>
         </div>
@@ -1291,23 +1288,19 @@
         <figure>
             <img src="media/studio.webp" alt="">
             <form class="newsletter" name="newsletter" action="" method="post" data-netlify="true">
-                <input type="email" name="email" placeholder="your e-mail to" required
+                <input type="email" name="email" placeholder="write your e-mail and" required
                        aria-label="Email address">
                 <button type="submit">subscribe to my mailing list</button>
             </form>
         </figure>
-
-
-
         <div class="col-Left">
             <div>
                 <h2>Jette Kelholt</h2>
                 <span style="color: var(--color-dark); margin-top: var(--base-space);">Amsterdam, 1999</span>
             </div>
-
             <div class="contact">
-                <a href="">jettekelholt@live.nl</a>
-                <a href="">@jettekelholt</a>
+                <a href="mailto:jettekelholt@live.nl">jettekelholt@live.nl</a>
+                <a href="https://www.instagram.com/jettekelholt/">@jettekelholt</a>
             </div>
 
             <p>
@@ -1361,15 +1354,8 @@
         </div>
     </div>
 
-    <div id="cursor">
-    </div>
-    <!-- 
-    <div class="drawing">
-        <img src="media/drawings/one.jpg" alt="">
-    </div> -->
-
     <!-- Color tweaker (temporary) -->
-    <div id="color-tweaker">
+    <!-- <div id="color-tweaker">
         <label title="--color-black"><input type="color" data-var="--color-black"></label>
         <label title="--color-grey"><input type="color" data-var="--color-grey"></label>
         <label title="--color-background"><input type="color" data-var="--color-background"></label>
@@ -1403,7 +1389,7 @@
             cursor: pointer;
 
         }
-    </style>
+    </style> -->
     <script>
         document.querySelectorAll('#color-tweaker input').forEach(function (input) {
             var name = input.dataset.var;

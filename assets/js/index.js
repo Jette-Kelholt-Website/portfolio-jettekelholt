@@ -1,13 +1,13 @@
 console.log('working good...')
 
-var customCursor = document.getElementById('cursor');
-var drawing = document.querySelector('.drawing');
-
-document.addEventListener('mousemove', function (e) {
-    customCursor.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px) translate(-50%, -50%)';
-});
-
 var isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+
+// THEME COLOR - browser bar matches --color-background, so changing the
+// color in index.css is enough (the value in index.html is the no-JS fallback)
+var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+var backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-background').trim();
+if (themeColorMeta && backgroundColor) themeColorMeta.setAttribute('content', backgroundColor);
 
 
 // IPHONE HEIGHT
@@ -103,17 +103,11 @@ function classifyOrientation(img) {
 document.querySelectorAll('.carousel-cell img, .carousel-cell-mob img').forEach(classifyOrientation);
 
 
-// Desktop cells are sized by height (fixed container height, auto width per
-// image's aspect ratio) for the filmstrip/deconstructed-grid look. Mobile
-// instead shows one full-width image per slide, so a fixed container height
-// doesn't work there (see mobile.css) - adaptiveHeight lets Flickity size the
-// container to whichever slide is selected instead.
-// Note: Flickity only ever applies adaptiveHeight from inside its
-// setGallerySize() method - adaptiveHeight just picks which value
-// (selectedSlide.height vs maxCellHeight) that method uses, but the method
-// itself is a no-op unless setGallerySize is also enabled. Desktop needs
-// setGallerySize:false (it must NOT force a JS-computed height over the
-// fixed CSS height), so both options have to toggle together per breakpoint.
+// Cells are sized by height (fixed CSS container height, auto width per
+// image's aspect ratio) for the filmstrip look, on desktop and mobile alike -
+// so Flickity must NOT size the container itself (setGallerySize /
+// adaptiveHeight off), or it would pin the height and the images couldn't
+// grow when a project opens (see --h-project-open in mobile.css).
 document.querySelectorAll('.main-carousel').forEach(function (elem) {
     var flickityOptions = {
         cellAlign: 'left',
@@ -130,8 +124,8 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         // Arrow keys are handled page-wide for the open project instead (see
         // KEYBOARD below) - Flickity's own only work while it has focus.
         accessibility: false,
-        setGallerySize: isMobile,
-        adaptiveHeight: isMobile
+        setGallerySize: false,
+        adaptiveHeight: false
     };
 
     if (isMobile) {
@@ -141,6 +135,13 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         // is left out entirely (not just unset) to keep Flickity's own feel.
         flickityOptions.selectedAttraction = 0.08;
         flickityOptions.friction = 0.6;
+        // Dragging glides and stops wherever it's let go instead of snapping
+        // to the next cell, so a wide image can be panned across in full.
+        flickityOptions.freeScroll = true;
+        // Whole-pixel positions instead of percentages: percent values land
+        // cells on sub-pixel offsets that round differently every frame as
+        // the strip moves, so the gaps between images flickered 5-7px.
+        flickityOptions.percentPosition = false;
     }
 
     var flkty = new Flickity(elem, flickityOptions);
@@ -168,17 +169,6 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
     elem.addEventListener('mousemove', function (e) {
         elem.classList.toggle('is-prev', isLeftHalf(e));
         elem.classList.toggle('is-static', isCarouselStatic(flkty));
-    });
-
-    elem.addEventListener('mouseenter', function () {
-        var project = elem.closest('.project');
-        if (project.classList.contains('is-open')) {
-            customCursor.classList.add('is-visible');
-        }
-    });
-
-    elem.addEventListener('mouseleave', function () {
-        customCursor.classList.remove('is-visible');
     });
 
 });
@@ -241,8 +231,24 @@ document.querySelectorAll('.carousel-cell img:not(.hover-reveal)').forEach(funct
 // misalign until something tells Flickity to recompute. Do that once our
 // own height transition actually finishes (with a timeout fallback in case
 // transitionend doesn't fire, e.g. reduced-motion setups with no transition).
+// Flickity's own resize() is a no-op while the carousel is moving (a
+// free-scroll glide, the slide back on close), which left stale cell
+// positions = wrong gaps between images. Mid-move, run the same re-measure
+// steps resize() uses but keep the current position instead of re-selecting.
+function remeasureCarousel(flkty) {
+    if (!flkty.isAnimating && !flkty.isDragging) {
+        flkty.resize();
+        return;
+    }
+    flkty.getSize();
+    flkty.positionCells();
+    flkty._getWrapShiftCells();
+    flkty.positionSlider();
+}
+
 function resizeCarouselAfterTransition(carousel) {
     if (!carousel || !carousel.flkty) return;
+    var flkty = carousel.flkty;
     var settled = false;
     var fallback = setTimeout(resize, 850);
     function resize() {
@@ -250,12 +256,26 @@ function resizeCarouselAfterTransition(carousel) {
         settled = true;
         clearTimeout(fallback);
         carousel.removeEventListener('transitionend', onTransitionEnd);
-        carousel.flkty.resize();
+        // resize() is a no-op while Flickity is mid-slide (e.g. the slide back
+        // to the first image on close) - catch up once it settles.
+        if (flkty.isAnimating) flkty.once('settle', function () { flkty.resize(); });
+        else flkty.resize();
     }
     function onTransitionEnd(e) {
         if (e.propertyName === 'height') resize();
     }
     carousel.addEventListener('transitionend', onTransitionEnd);
+
+    // Mobile: the open height differs from the closed one (see mobile.css),
+    // so cell widths change throughout the transition - re-measure every
+    // frame until it ends, so cells never overlap mid-animation.
+    if (isMobile) {
+        (function follow() {
+            if (settled) return;
+            remeasureCarousel(flkty);
+            requestAnimationFrame(follow);
+        })();
+    }
 }
 
 
@@ -324,6 +344,11 @@ function lockScrollAfterScroll(project) {
         window.removeEventListener('scrollend', onScrollEnd);
         // Closed again (e.g. browser Back) before the scroll settled.
         if (!document.querySelector('.project.is-open')) return;
+        // Snap the last few px if the smooth scroll stopped short (iOS: the
+        // address bar resizing mid-scroll shifts the target), so the project
+        // is locked exactly at the top of the screen.
+        var offset = project.getBoundingClientRect().top;
+        if (Math.abs(offset) > 1) window.scrollTo({ top: window.scrollY + offset, behavior: 'instant' });
         lockPageScroll();
     }
     window.addEventListener('scrollend', onScrollEnd);
@@ -383,20 +408,22 @@ document.addEventListener('click', function (e) {
     openProject(launcher.closest('.project'));
 });
 
-// INDEX - each link's href is its project's #id. Mobile has its own markup
-// (#works-mob, no open state), so there it just scrolls to the -mob copy.
+// INDEX - each project link's href is its project's #id. Mobile has its own
+// markup (#works-mob, no open state), so there it just scrolls to the -mob copy.
+// Other links in the index (About, Works) are left as plain anchors.
 document.querySelectorAll('.index a').forEach(function (link) {
     link.addEventListener('click', function (e) {
-        e.preventDefault();
-        toggleIndex(false);
         var id = link.getAttribute('href').slice(1);
+        var project = document.getElementById(id);
+        if (!project || !project.classList.contains('project')) return;
+
+        e.preventDefault();
         if (isMobile) {
             var projectMob = document.getElementById(id + '-mob');
             if (projectMob) projectMob.scrollIntoView({ block: 'start', behavior: 'smooth' });
             return;
         }
-        var project = document.getElementById(id);
-        if (project) openProject(project);
+        openProject(project);
     });
 });
 
@@ -466,7 +493,12 @@ function closeProject(opts) {
         try {
             var carousel = openProject.querySelector('.main-carousel');
             var flkty = carousel.flkty;
-            if (flkty && flkty.selectedIndex !== 0) {
+            if (flkty && isMobile) {
+                // Mobile: straight back to the first image, no slide - the
+                // cover shows again at once (also stops any free-scroll glide).
+                flkty.select(0, false, true);
+                setStartingLauncher(openProject);
+            } else if (flkty && flkty.selectedIndex !== 0) {
                 // .is-closing keeps every image visible during the slide
                 // (see CSS), so the first one doesn't blink out on the way.
                 openProject.classList.add('is-closing');
@@ -489,7 +521,6 @@ function closeProject(opts) {
         }
     });
     unlockPageScroll();
-    customCursor.classList.remove('is-visible');
 }
 
 // Close button / ESC: if this script pushed the open project's history
@@ -509,36 +540,20 @@ document.getElementById('btnClose').addEventListener('click', function (e) {
     e.preventDefault();
     requestClose();
 });
-document.getElementById('btnAbout').addEventListener('click', function () {
-    toggleIndex(false);
+// Nav buttons below are guarded: the nav that holds them may be commented out.
+var btnAboutEl = document.getElementById('btnAbout');
+if (btnAboutEl) btnAboutEl.addEventListener('click', function () {
     closeProject();
 });
 // JK - back to the top of the page without adding a #hash to the URL
 // (href="/" is just the no-JS fallback).
-document.getElementById('btnJK').addEventListener('click', function (e) {
+var btnJK = document.getElementById('btnJK');
+if (btnJK) btnJK.addEventListener('click', function (e) {
     e.preventDefault();
-    toggleIndex(false);
     closeProject({ instant: true });
     history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-// INDEX OVERLAY
-// The index is a fixed overlay (see index.css), shown/hidden with .is-open.
-// show: true/false forces a state, omitted toggles it.
-function toggleIndex(show) {
-    var index = document.getElementById('index');
-    if (!index) return;
-    index.classList.toggle('is-open', show);
-}
-
-// Works (desktop + mobile) - opens the index, or closes it if already open.
-document.querySelectorAll('#btnWorks, #btnWorks-mob').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        toggleIndex();
-    });
-});
-
 // KEYBOARD - left/right arrows move the open project's carousel wherever
 // focus is, so they work straight away however the project was opened.
 document.addEventListener('keydown', function (e) {
@@ -558,11 +573,6 @@ document.addEventListener('keydown', function (e) {
 
 document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    var index = document.getElementById('index');
-    if (index && index.classList.contains('is-open')) {
-        toggleIndex(false);
-        return;
-    }
     if (!document.querySelector('.project.is-open')) return;
 
     requestClose();
@@ -572,17 +582,18 @@ document.addEventListener('keydown', function (e) {
 // URL <-> OPEN PROJECT
 // The hash is the source of truth: #project-id means that project is open,
 // anything else means none is. Runs on browser Back/Forward and once on load
-// so a shared link (e.g. index.html#traffic) scrolls to and opens it. On load
-// #index opens the index overlay; #about is left to the browser's own
-// scrolling.
+// so a shared link (e.g. index.html#traffic) scrolls to and opens it.
+// #works and #about are left to the browser's own scrolling.
 function syncWithUrl(isPageLoad) {
     var id = decodeURIComponent(location.hash.slice(1));
     var target = id ? document.getElementById(id) : null;
 
-    // Mobile has no open state - just scroll to the project's -mob copy.
-    if (isMobile) {
-        var projectMob = id ? document.getElementById(id + '-mob') : null;
-        if (projectMob) projectMob.scrollIntoView({ block: 'start', behavior: isPageLoad ? 'instant' : 'smooth' });
+    // Separate mobile markup (#works-mob, no open state), if present - just
+    // scroll to the project's -mob copy. Without it, mobile opens/closes the
+    // regular projects like desktop.
+    var projectMob = isMobile && id ? document.getElementById(id + '-mob') : null;
+    if (projectMob) {
+        projectMob.scrollIntoView({ block: 'start', behavior: isPageLoad ? 'instant' : 'smooth' });
         return;
     }
 
@@ -598,24 +609,32 @@ window.addEventListener('popstate', function () {
 });
 // Shared link: jump straight to the project rather than animating there.
 syncWithUrl(true);
-if (location.hash === '#index') toggleIndex(true);
 
 
 // NAV ACTIVE OBERSEVER
 var btnWorks = document.getElementById('btnWorks');
-var btnWorksMob = document.getElementById('btnWorks-mob');
 var btnAbout = document.getElementById('btnAbout');
 
 var navSectionObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-        btnAbout.classList.toggle('nav-active', entry.isIntersecting);
-        btnWorks.classList.toggle('nav-active', !entry.isIntersecting);
-        btnWorksMob.classList.toggle('nav-active', !entry.isIntersecting);
+        if (btnAbout) btnAbout.classList.toggle('nav-active', entry.isIntersecting);
+        if (btnWorks) btnWorks.classList.toggle('nav-active', !entry.isIntersecting);
     });
 }, { rootMargin: '-25% 0px -75% 0px', threshold: 0 });
 
 navSectionObserver.observe(document.getElementById('about'));
 
+
+
+// ABOUT IMAGE (mobile) - tap the studio image to widen it, tap again to
+// bring it back (see #about figure.is-expanded in mobile.css)
+var aboutFigure = document.querySelector('#about figure');
+if (aboutFigure) {
+    aboutFigure.querySelector('img').addEventListener('click', function () {
+        if (!isMobile) return;
+        aboutFigure.classList.toggle('is-expanded');
+    });
+}
 
 
 // NEWSLETTER - size the email field to its placeholder, then grow with the typed text

@@ -1,167 +1,156 @@
 @media (max-width: 768px) {
 
-    /* NAV */
-    nav {
-        left: calc(100% - 30px - 16px);
-        top: auto;
-        bottom: 16px;
+    :root {
+        /* image height while a project is open - bigger than the closed
+           --h-project */
+        --h-project-open: 50svh;
     }
 
-    #btnWorks {
+    /* NAV */
+
+
+    /* INDEX */
+    #index {
+        opacity: 0;
         display: none;
     }
 
-    #btnWorks-mob {
-        display: inline;
+    .project.is-open .flickity-page-dots {
+        display: none;
+    }
+
+    .flickity-page-dots {
+        padding: var(--base-space);
+        bottom: 0;
+        transform: translateY(100%);
+    }
+
+    .flickity-page-dots .dot {
+        background: var(--color-grey);
+        width: 6px;
+        height: 6px;
+        margin: 0 6px;
+    }
+
+    .project.is-open .main-carousel {
+        overflow: visible;
+        height: var(--h-project-open);
+    }
+
+
+    .nav-close {
+        bottom: 0;
+        left: calc(100% - calc(4*var(--base-space)));
+        z-index: 1000;
+        transform: rotate(180deg) translateX(100%);
+        -webkit-writing-mode: vertical-lr;
+        -ms-writing-mode: tb-lr;
+        writing-mode: vertical-lr;
     }
 
     /* PROJECT */
 
+    /* iOS: --vh changes every time the address bar collapses/expands
+       mid-scroll, shifting everything above the project being scrolled to.
+       svh never changes, so the spacing stays put; the open project uses dvh
+       (the actual visible height) so its text ends at the screen bottom.
+       Same values as index.css, just in stable units. */
     #works {
-        display: none;
+        gap: 20svh;
+        padding-top: 15svh;
     }
 
-    #works-mob {
-        display: flex;
-        flex-direction: column;
-        gap: calc(var(--vh) * 15);
+    #about {
+        margin-top: 20svh;
     }
 
-    .project-mob {
-        display: flex;
-        flex-direction: column;
+    .project.is-open {
+        height: 100svh;
     }
 
-    .project-title-mob {
-        padding: var(--base-space) calc(var(--base-space)*2);
-        display: flex;
-        flex-direction: column;
-        gap: var(--base-space);
+    .project-text {
+        height: calc(100% - var(--h-project-open));
     }
 
-    .project-title-mob span {
-        color: var(--color-dark);
+    .project.is-open .project-text {
+        height: calc(100% - var(--h-project-open));
+        overflow: scroll;
+        align-content: end;
     }
 
-    .carousel-cell-mob {
-        width: 100%;
-        aspect-ratio: 2 / 3;
-        /* background-color: var(--color-black); */
+    .col-Left {
+        padding: 50px 50px calc(2*var(--base-space)) calc(2*var(--base-space));
+        grid-column: 1/13;
+        height: fit-content;
     }
 
-    .carousel-cell-mob img {
-        display: block;
-        width: 100%;
-        height: 100%;
-    }
-
-    .carousel-cell-mob.text-cell {
-        color: var(--color-dark);
-        padding: calc(var(--base-space)*2);
-        display: flex;
-        flex-direction: column;
-        gap: calc(var(--base-space)*2);
-        /* background-color: var(--color-secondary); */
-        overflow-y: scroll;
-    }
-
-
-    .carousel-cell-mob.text-cell div {
-        display: flex;
-        flex-direction: column;
-        gap: var(--base-space);
-    }
-
-    .carousel-cell-mob.text-cell div:nth-child(1) {
-        color: var(--color-black);
-
-    }
-
-    .text-cell a {
-        color: var(--color-primary);
-        text-decoration: none;
-    }
-
-    .carousel-cell-mob img.is-portrait {
-        -o-object-fit: cover;
-        object-fit: cover;
-    }
-
-    .carousel-cell-mob img.is-landscape {
-        -o-object-fit: contain;
-        object-fit: contain;
-    }
-
-    .carousel-mob .flickity-page-dots {
-        display: block;
-        bottom: 0;
-        transform: translateY(-100%);
-    }
-
-    .flickity-page-dots .dot {
-        background: var(--color-background);
-        width: 8px;
-        height: 8px;
-        margin: 0 6px;
-    }
-
-    .flickity-prev-next-button {
-        width: calc(var(--base-space)*4);
-        height: calc(var(--base-space)*4);
-    }
-
-    .flickity-button {
-        background: transparent;
-        color: var(--color-light);
-    }
-
-    .flickity-button:hover {
-        background: var(--color-dark);
+    .col-Right {
+        padding: calc(2*var(--base-space)) 50px calc(2*var(--base-space)) calc(2*var(--base-space));
+        grid-column: 1/13;
+        height: fit-content;
+        max-height: inherit;
     }
 
     /* ABOUT */
     #about {
-        display: flex;
-        flex-direction: column;
+        height: fit-content;
     }
+
+    #about p {}
+
 
     #about figure {
-        padding: 0;
-    }
-
-    #about figcaption {
-        display: none;
+        display: contents;
     }
 
     #about img {
-        height: auto;
-        width: 50vw;
-    }
-
-    #about h3 {
-        padding-left: 20vw;
-    }
-
-    #about p {
-        padding-right: 70px;
-    }
-
-    .about-text {
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-        position: relative;
-    }
-
-    .col-Single {
-        color: var(--color-dark);
-        font-size: var(--fs-small);
-        line-height: var(--lh-small);
+        grid-column: 1/8;
+        box-sizing: border-box;
         padding: calc(2*var(--base-space));
     }
 
+    /* tapped (see index.js) - the figure has no box of its own here
+       (display: contents), so the image is the grid item that widens */
+    #about figure.is-expanded img {
+        grid-column: 1/13;
+    }
 
-    /* DRWaings */
+    #about .newsletter {
+        grid-column: 1/13;
+        /* last item of #about = end of the page (.col-right-about is 2) */
+        order: 3;
 
-    .drawing img {
-        transform: rotate(90deg);
+        padding: calc(2*var(--base-space)) calc(2*var(--base-space)) calc(4*var(--base-space)) calc(2*var(--base-space));
+
+        flex-direction: column;
+    }
+
+    .newsletter button,
+    .newsletter input {
+        padding: 0;
+    }
+
+    #about .col-Left {
+        padding: calc(2*var(--base-space)) 70px calc(2*var(--base-space)) calc(2*var(--base-space));
+        grid-column: 1/13;
+    }
+
+    #about .col-right-about {
+        order: 2;
+        padding: 20px calc(2*var(--base-space));
+        grid-column: 1/13;
+    }
+
+
+}
+
+
+@media (min-width: 768px) and (max-width: 1000px) {
+    .col-Left {
+        grid-column: 3/8;
+    }
+
+    .col-Right {
+        grid-column: 8/13;
     }
 }
