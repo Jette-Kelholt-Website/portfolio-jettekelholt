@@ -5,7 +5,7 @@
 
     --color-dark: rgba(0, 0, 0, 0.4);
     --color-black: rgba(40, 40, 40, 1);
-    --color-grey: rgba(150, 150, 150, 1);
+    --color-grey: rgba(150, 150, 150, .7);
     --color-background: rgb(236, 236, 236);
 
     --font-primary: 'Arial';
@@ -89,7 +89,6 @@ h3 {
 
 nav {
     display: flex;
-    gap: 0;
     font-size: var(--fs-main);
     line-height: 1;
     width: -webkit-fit-content;
@@ -107,10 +106,13 @@ nav {
     writing-mode: vertical-lr;
 
     z-index: 999;
+    gap: var(--base-space);
 
     padding: calc(2*var(--base-space));
 
-    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+    /* translate: the intro's slide-in from below (separate from the rotate in
+       transform, so the two don't interfere) */
+    transition: opacity var(--transition-fast), visibility var(--transition-fast), translate var(--transition-slow);
 }
 
 /* Open project: the nav steps aside, only the Close button stays */
@@ -132,27 +134,27 @@ a {
     color: var(--color-black);
     text-decoration: none;
     transition: all var(--transition-fast);
-    /* font-style: italic; */
+    width: fit-content;
 }
 
 a:hover {
-    color: var(--color-grey);
+    color: var(--color-black);
     transition: all var(--transition-fast);
-
+    background-color: var(--color-grey);
 }
 
 nav a {
     text-decoration: none;
     font-family: var(--font-secondary);
-    padding: 10px 4px 10px 8px;
+    padding: calc(var(--base-space)*1) calc(var(--base-space)*1);
     transition: all var(--transition-fast);
     font-style: italic;
 }
 
 nav a:hover {
     /* transform: rotate(90deg); */
-    background-color: var(--color-black);
-    color: var(--color-grey);
+    background-color: var(--color-grey);
+    color: var(--color-black);
     transition: all var(--transition-fast);
 }
 
@@ -173,12 +175,18 @@ nav:has(a:not(.nav-active):hover) .nav-active {
    stays put while body is pinned by .scroll-locked. Vertical like the nav
    buttons, in the bottom-left corner. */
 .nav-close {
-    display: none;
+    /* hidden by fading (not display: none), so the grey pressed state is
+       still visible while it goes - the project closes on the same tap */
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     position: fixed;
     bottom: 0;
     left: 0;
     z-index: 1000;
-    padding: var(--base-space);
+    padding: calc(var(--base-space)*1) calc(var(--base-space)*1);
+    font-style: italic;
 
     z-index: 1000;
     /* transform: rotate(180deg);
@@ -204,13 +212,23 @@ nav:has(a:not(.nav-active):hover) .nav-active {
 }
 
 .nav-close:hover {
-    background-color: var(--color-black);
-    color: var(--color-grey);
+    background-color: var(--color-grey);
+    color: var(--color-black);
+    transition: all var(--transition-fast);
+}
+
+/* grey the instant it's pressed (touch has no real hover) */
+.nav-close:active {
+    background-color: var(--color-grey);
+    color: var(--color-black);
+    transition: none;
 }
 
 
 body:has(.project.is-open) .nav-close {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 body.scroll-locked {
@@ -239,6 +257,15 @@ body.scroll-locked {
 .project.is-open .hidden,
 .project.is-closing .hidden {
     opacity: 1;
+}
+
+/* HOVER PREVIEW (alternative version) - only on pages whose <body> has
+   .hover-preview (index_alt.html): hovering a closed project's cover shows the
+   rest of its carousel at .4 (mouse only). */
+@media (hover: hover) {
+    body.hover-preview .project:not(.is-open) .main-carousel:has(.launcher:hover) .hidden {
+        opacity: .4;
+    }
 }
 
 /* FLICKTY */
@@ -399,46 +426,51 @@ figcaption {
     display: flex;
     gap: var(--base-space);
     overflow: hidden;
-    /* Explicit full cell height instead of relying on flex stretch, which
-    browsers resolve inconsistently for vertical-writing-mode items. */
     box-sizing: border-box;
     height: 100%;
     flex: none;
     width: auto;
     padding: calc(var(--base-space)*2) calc(var(--base-space)/2);
-    /* hidden until the cover image is hovered (see :has(.launcher:hover) below) */
+    /* hidden, shown while the cover image is hovered (see below) */
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--transition-fast), background-color var(--transition-fast);
 
-    /* margin-right: var(--base-space); */
-
+    /* outside the image, base-space to its right (the cell is as wide as its
+       image; the next cell there is hidden while the project is closed) */
     position: absolute;
+    top: 0;
+    left: calc(100% + var(--base-space));
     z-index: 999;
 
-    background-color: var(--color-black);
-    color: var(--color-grey);
+    background-color: var(--color-grey);
+    color: var(--color-black);
 }
 
 
 .vert-title h3 {
     white-space: nowrap;
     overflow: hidden;
+    /* too long for the image height: end in "..." instead of a hard cut */
+    text-overflow: ellipsis;
     min-height: 0;
     transition: color var(--transition-fast);
 }
 
 
 
+/* No room on the right (cover at the carousel's right edge): left side
+   instead (.is-left, see placeTitle in index.js) */
+.vert-title.is-left {
+    left: auto;
+    right: calc(100% + var(--base-space));
+}
+
 /* .vert-title sits next to the launcher's <figure>, not inside it, so the
    hover has to be matched from the shared .carousel-cell */
 .project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title {
     opacity: 1;
-    background-color: var(--color-black);
-}
 
-.project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title h3 {
-    color: var(--color-grey);
 }
 
 .vert-title>* {
@@ -499,9 +531,10 @@ figcaption {
     padding: 20px calc(2*var(--base-space));
     gap: calc(2*var(--base-space));
     display: grid;
-    max-height: calc(100vh -var(--h-project) - 0px - var(--base-space)*0);
+    max-height: calc(100vh - var(--h-project) - var(--base-space)*1);
     overflow: scroll;
     padding-top: 10vh;
+    margin-top: var(--base-space);
 }
 
 .col-right-about {
@@ -529,6 +562,7 @@ figcaption {
 #about h3 {
     font-size: 16px;
     line-height: 150%;
+    margin-bottom: calc(var(--base-space)/2);
 }
 
 .project-text p {
@@ -634,7 +668,6 @@ figcaption {
 .newsletter {
     display: flex;
     align-items: baseline;
-    gap: 2px;
     transition: border-color var(--transition-fast);
     width: fit-content;
 }
@@ -649,16 +682,17 @@ figcaption {
     background: none;
     border: 0;
     border-radius: 0;
-    padding: var(--base-space) 0;
     outline: none;
 }
 
 .newsletter input {
-    /* width + min-width set in index.js: never narrower than the
-       placeholder, wider for longer typed text */
+    /* grows with the typed text where supported; index.js adds the
+       placeholder width as min-width (and sets the width itself in browsers
+       without field-sizing) */
+    field-sizing: content;
     flex: 0 1 auto;
     min-width: 0;
-    /* drop Safari's native input styling (its inner padding would clip the
+    /* drop Safari's native input styling (its inner padding can clip the
        end of the placeholder) */
     -webkit-appearance: none;
     appearance: none;
@@ -678,6 +712,25 @@ figcaption {
     color: var(--color-dark);
 }
 
+/* Autofill (iOS/Safari's yellow, Chrome's blue): the browser's own background
+   can't be switched off, so an inset shadow in the page color covers it, and
+   the long transition stops it from fading back in. Two rules on purpose: a
+   browser that doesn't know one selector in a list drops the whole rule. */
+.newsletter input:-webkit-autofill,
+.newsletter input:-webkit-autofill:hover,
+.newsletter input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-dark);
+    -webkit-box-shadow: 0 0 0 1000px var(--color-background) inset;
+    box-shadow: 0 0 0 1000px var(--color-background) inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.newsletter input:autofill {
+    -webkit-text-fill-color: var(--color-dark);
+    box-shadow: 0 0 0 1000px var(--color-background) inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
 .newsletter button {
     /* never shrink - a long address scrolls inside the input instead */
     flex: none;
@@ -688,7 +741,121 @@ figcaption {
 }
 
 .newsletter button:hover {
-    color: var(--color-dark);
+    color: var(--color-black);
+    background-color: var(--color-grey);
+    transition: all var(--transition-fast);
+}
+
+
+/* INFO - name + index, fixed top left */
+.info {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* under #works (z-index 1) - see .project:not(.is-open) for click-through */
+    z-index: 0;
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+    gap: var(--base-space);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Open project: name and index step aside, like the nav */
+body:has(.project.is-open) .info {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-name {
+    margin: var(--base-space) 0 0 0;
+    padding: 0 calc(var(--base-space)*2);
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-main);
+    line-height: var(--lh-main);
+    color: var(--color-black);
+    white-space: nowrap;
+    transition: opacity var(--transition-slow);
+    /* clickable: back to the top (see index.js) - only as wide as the name */
+    width: fit-content;
+    cursor: pointer;
+}
+
+/* "ette " and "elholt" - fade out when scrolled (.is-scrolled, see index.js)
+   but keep their space, so the name reads "J     K      " */
+.intro-rest {
+    /* quick ease-out, so the letters are back as soon as the page reaches the top */
+    transition: opacity var(--transition-slow);
+}
+
+.info.is-scrolled .intro-rest {
+    opacity: 0;
+}
+
+/* Desktop: hovering "J     K" shows the full name again, and after a click it
+   stays shown while the page scrolls back to the top (.is-name-held, see index.js) */
+@media (hover: hover) {
+    .info.is-scrolled .intro-name:hover .intro-rest {
+        opacity: 1;
+    }
+}
+
+.info.is-name-held .intro-rest {
+    opacity: 1;
+}
+
+
+/* INTRO - html.is-intro is set in <head> before the first paint. index.js
+   places the name 30vh from the top and #works 10vh under it (inline
+   transforms, while still invisible), then: .intro-in fades in "J     K",
+   .intro-letters the rest of the name, the first projects follow in a cascade
+   (.is-revealed), the transforms move everything into place in one step; the
+   nav shows once is-intro is removed. */
+html.is-intro {
+    overflow: hidden;
+}
+
+html.is-intro .intro-name {
+    opacity: 0;
+    transition: opacity .6s ease, transform 1s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+html.is-intro #works {
+    transition: transform 1s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+/* 1 - "J     K" first */
+html.is-intro.intro-in .intro-name {
+    opacity: 1;
+}
+
+/* 2 - then the rest of the name, in place */
+html.is-intro .intro-rest {
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+
+html.is-intro.intro-letters .intro-rest {
+    opacity: 1;
+}
+
+/* 3 - then the projects, one after the other (each uses its .project fade) */
+html.is-intro .project:not(.is-revealed) {
+    opacity: 0;
+}
+
+/* nav waits just below the screen, then slides up into place together with
+   the name's move to its corner - same time and curve (.intro-nav) */
+html.is-intro nav {
+    translate: 0 100%;
+    pointer-events: none;
+}
+
+html.is-intro.intro-nav nav {
+    translate: none;
+    transition: translate 1s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
 
@@ -698,48 +865,40 @@ figcaption {
 .index {
     font-size: var(--fs-main);
     line-height: var(--lh-main);
-    position: fixed;
-    top: 0;
-    /* under #works (z-index 1) - see .project:not(.is-open) for click-through */
-    z-index: 0;
-    left: 0;
-
     transition: opacity var(--transition-fast), visibility var(--transition-fast);
-}
 
-/* Open project, or scrolled away from the top (.is-scrolled, see index.js):
-   the index steps aside */
-.index.is-scrolled,
-body:has(.project.is-open) .index {
+    /* hidden until the nav's Works button opens it (.is-index-open, see index.js) */
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+}
+
+.info.is-index-open .index {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 .index a {
     display: flex;
     align-items: baseline;
     gap: var(--base-space);
-    padding: 0 calc(var(--base-space)*2);
+    padding: 0 calc(var(--base-space)*1);
     text-decoration: none;
     cursor: pointer;
     width: fit-content;
 }
 
 .index a h2 {
-    font-size: inherit;
-    line-height: inherit;
+    font-size: var(--fs-main);
+    line-height: var(--lh-main);
     color: var(--color-black);
     transition: color var(--transition-fast);
 }
 
 .index a:hover {
-    background-color: var(--color-black);
-    color: var(--color-grey);
-}
-
-.index a:hover h2 {
-    color: var(--color-grey);
+    background-color: var(--color-grey);
+    color: var(--color-black);
 }
 
 

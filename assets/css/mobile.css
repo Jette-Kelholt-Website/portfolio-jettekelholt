@@ -9,11 +9,6 @@
     /* NAV */
 
 
-    /* INDEX */
-    #index {
-        opacity: 0;
-        display: none;
-    }
 
     .project.is-open .flickity-page-dots {
         display: none;
@@ -37,6 +32,13 @@
         height: var(--h-project-open);
     }
 
+    /* Drag left/right only: Flickity sets touch-action: pan-y here (inline,
+       hence !important), which lets the browser move the page vertically
+       mid-swipe. none = the browser pans nothing, Flickity uses only the X. */
+    .project.is-open .flickity-viewport {
+        touch-action: none !important;
+    }
+
 
     .nav-close {
         bottom: 0;
@@ -50,14 +52,14 @@
 
     /* PROJECT */
 
-    /* iOS: --vh changes every time the address bar collapses/expands
-       mid-scroll, shifting everything above the project being scrolled to.
-       svh never changes, so the spacing stays put; the open project uses dvh
-       (the actual visible height) so its text ends at the screen bottom.
-       Same values as index.css, just in stable units. */
+    /* vertical project titles: never shown on mobile (no hover to toggle them) */
+    .vert-title {
+        display: none;
+    }
+
     #works {
         gap: 20svh;
-        padding-top: 15svh;
+        padding-top: 20svh;
     }
 
     #about {
@@ -66,22 +68,22 @@
 
     .project.is-open {
         height: 100svh;
+        transition: all 0s cubic-bezier(0.84, 0, 0.4, 1);
     }
 
     .project-text {
-        height: calc(100% - var(--h-project-open));
+        height: calc(100% - var(--h-project-open) - var(--base-space));
     }
 
     .project.is-open .project-text {
-        height: calc(100% - var(--h-project-open));
+        height: calc(100% - var(--h-project-open) - var(--base-space));
         overflow: scroll;
-        align-content: end;
     }
 
     .col-Left {
-        padding: 50px 50px calc(2*var(--base-space)) calc(2*var(--base-space));
+        padding: 20px 50px calc(2*var(--base-space)) calc(2*var(--base-space));
         grid-column: 1/13;
-        height: fit-content;
+        /* height: fit-content; */
     }
 
     .col-Right {
@@ -96,6 +98,12 @@
         height: fit-content;
     }
 
+    #about h3 {
+        font-size: var(--fs-main);
+        line-height: var(--lh-main);
+        margin-bottom: var(--base-space);
+    }
+
     #about p {}
 
 
@@ -104,7 +112,7 @@
     }
 
     #about img {
-        grid-column: 1/8;
+        grid-column: 1/6;
         box-sizing: border-box;
         padding: calc(2*var(--base-space));
     }
@@ -119,7 +127,7 @@
         grid-column: 1/13;
         /* last item of #about = end of the page (.col-right-about is 2) */
         order: 3;
-
+        gap: 2px;
         padding: calc(2*var(--base-space)) calc(2*var(--base-space)) calc(4*var(--base-space)) calc(2*var(--base-space));
 
         flex-direction: column;
@@ -130,6 +138,12 @@
         padding: 0;
     }
 
+    .newsletter button {
+        margin-top: 2px;
+    }
+
+
+
     #about .col-Left {
         padding: calc(2*var(--base-space)) 50px calc(2*var(--base-space)) calc(2*var(--base-space));
         grid-column: 1/13;
@@ -139,6 +153,7 @@
         order: 2;
         padding: 20px calc(2*var(--base-space));
         grid-column: 1/13;
+        gap: calc(5*var(--base-space));
     }
 
 
@@ -146,11 +161,30 @@
 
 
 @media (min-width: 768px) and (max-width: 1000px) {
+    #about figure {
+        gap: var(--base-space);
+        position: absolute;
+        height: fit-content;
+    }
+
     .col-Left {
         grid-column: 3/8;
     }
 
     .col-Right {
         grid-column: 8/13;
+    }
+
+    .col-right-about {
+        grid-column: 8/13;
+    }
+
+    .newsletter button,
+    .newsletter input {
+        padding: 0;
+    }
+
+    .newsletter {
+        flex-direction: column;
     }
 }

@@ -80,9 +80,52 @@ function setStartingLauncher(project) {
     });
 
     if (titleDiv && targetImg) moveTitleTo(titleDiv, targetImg);
+    placeTitle(project);
 }
 
 document.querySelectorAll('.project').forEach(setStartingLauncher);
+
+// VERTICAL TITLE SIDE - outside the cover image, base-space to its right, or
+// to its left when the cover reaches the carousel's right edge and the title
+// wouldn't fit (it'd be cut off). Measured from the cells' real widths laid
+// out from the first slide (the closed carousel's resting position), not the
+// live position - so it's also right while the carousel slides back on close,
+// and doesn't depend on when Flickity updates its own sizes.
+function placeTitle(project) {
+    var carousel = project.querySelector('.main-carousel');
+    var title = project.querySelector('.vert-title');
+    if (!carousel || !title) return;
+    var cells = carousel.querySelectorAll('.carousel-cell');
+    var gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--base-space')) || 0;
+    var left = 0;
+    for (var i = 0; i < cells.length; i++) {
+        if (cells[i].contains(title)) {
+            var fitsRight = left + cells[i].offsetWidth + gap + title.offsetWidth <= carousel.clientWidth;
+            title.classList.toggle('is-left', !fitsRight);
+            return;
+        }
+        left += cells[i].offsetWidth + parseFloat(getComputedStyle(cells[i]).marginRight || 0);
+    }
+}
+
+function placeAllTitles() {
+    document.querySelectorAll('.project').forEach(placeTitle);
+}
+// whenever a project's image loads (its cell width changes), once all are
+// in, and on resize
+document.querySelectorAll('.project').forEach(function (project) {
+    project.querySelectorAll('.carousel-cell img').forEach(function (img) {
+        if (!img.complete) img.addEventListener('load', function () {
+            requestAnimationFrame(function () { placeTitle(project); });
+        });
+    });
+});
+window.addEventListener('load', placeAllTitles);
+var placeTitlesFrame = null;
+window.addEventListener('resize', function () {
+    cancelAnimationFrame(placeTitlesFrame);
+    placeTitlesFrame = requestAnimationFrame(placeAllTitles);
+});
 
 
 // IMAGE ORIENTATION CLASSIFICATION
@@ -358,6 +401,12 @@ function lockScrollAfterScroll(project) {
 // restored on close.
 var scrollBeforeOpen = null;
 
+// The page handles its own scrolling on Back/Forward (open/close project). The
+// browser's default ('auto') would jump to the position it saved for the
+// previous history entry after our scroll, so Back never landed where
+// closeProject sends it.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
 // PROJECT OPEN BUTON
 // opts.fromHistory: the URL already says #id (browser Back/Forward or a
 // shared link), so don't push another history entry.
@@ -408,15 +457,42 @@ document.addEventListener('click', function (e) {
     openProject(launcher.closest('.project'));
 });
 
-// INDEX VISIBILITY - fades out as soon as the page scrolls, back at the very
-// top (desktop only - mobile doesn't show the index at all).
-var indexEl = document.getElementById('index');
-function updateIndexVisibility() {
-    if (!indexEl || isMobile) return;
-    indexEl.classList.toggle('is-scrolled', window.scrollY > 0);
+// INFO ON SCROLL - as soon as the page scrolls, the name drops to "J     K";
+// the full name comes back at the very top (see .info.is-scrolled).
+var infoEl = document.querySelector('.info');
+function updateInfoOnScroll() {
+    if (!infoEl) return;
+    infoEl.classList.toggle('is-scrolled', window.scrollY > 0);
+    // back at the top: the name shows by itself, the click-hold can go
+    if (window.scrollY <= 0) infoEl.classList.remove('is-name-held');
 }
-window.addEventListener('scroll', updateIndexVisibility, { passive: true });
-updateIndexVisibility();
+window.addEventListener('scroll', updateInfoOnScroll, { passive: true });
+updateInfoOnScroll();
+
+// INDEX TOGGLE - the nav's Works button shows/hides the index in place
+// instead of scrolling to #works (desktop and mobile).
+function setIndexOpen(open) {
+    if (infoEl) infoEl.classList.toggle('is-index-open', open);
+}
+var btnWorksEl = document.getElementById('btnWorks');
+if (btnWorksEl) btnWorksEl.addEventListener('click', function (e) {
+    if (!infoEl) return;
+    e.preventDefault();
+    var open = !infoEl.classList.contains('is-index-open');
+    setIndexOpen(open);
+    if (open) revealIndexFromAbout();
+});
+
+// #about (with its background) sits above the fixed index, so if it covers
+// the index area (we're in the About section), scroll back to the top of the
+// page, where the index is in view.
+function revealIndexFromAbout() {
+    var about = document.getElementById('about');
+    var index = document.getElementById('index');
+    if (!about || !index) return;
+    if (about.getBoundingClientRect().top >= index.getBoundingClientRect().bottom) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 // INDEX - each project link's href is its project's #id. Mobile has its own
 // markup (#works-mob, no open state), so there it just scrolls to the -mob copy.
@@ -428,12 +504,21 @@ document.querySelectorAll('.index a').forEach(function (link) {
         if (!project || !project.classList.contains('project')) return;
 
         e.preventDefault();
-        if (isMobile) {
-            var projectMob = document.getElementById(id + '-mob');
-            if (projectMob) projectMob.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        setIndexOpen(false);
+        // Separate mobile markup (#works-mob), if present - scroll to its copy.
+        // Without it, mobile opens the project like desktop.
+        var projectMob = isMobile ? document.getElementById(id + '-mob') : null;
+        if (projectMob) {
+            projectMob.scrollIntoView({ block: 'start', behavior: 'smooth' });
             return;
         }
+        // Closing should come back to this project (centred, at its closed
+        // size), not to wherever the page was when the index was used -
+        // measured now, while it's still closed.
+        var box = project.getBoundingClientRect();
+        var returnTo = Math.max(0, box.top + window.scrollY - (window.innerHeight - box.height) / 2);
         openProject(project);
+        scrollBeforeOpen = returnTo;
     });
 });
 
@@ -546,20 +631,41 @@ function requestClose() {
     }
 }
 
+// iOS Safari only applies :active (the Close button's pressed grey) when the
+// page listens for touches - an empty listener is enough.
+document.addEventListener('touchstart', function () { }, { passive: true });
+
 document.getElementById('btnClose').addEventListener('click', function (e) {
     e.preventDefault();
     requestClose();
 });
 // Nav buttons below are guarded: the nav that holds them may be commented out.
 var btnAboutEl = document.getElementById('btnAbout');
-if (btnAboutEl) btnAboutEl.addEventListener('click', function () {
+if (btnAboutEl) btnAboutEl.addEventListener('click', function (e) {
+    // Scroll to #about ourselves instead of relying on the browser's anchor
+    // jump, which iOS Safari doesn't always do. The URL is left without a
+    // #hash on purpose: a #hash skips the intro on the next load.
+    e.preventDefault();
     closeProject();
+    var about = document.getElementById('about');
+    if (!about) return;
+    window.scrollTo({ top: about.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
 });
 // JK - back to the top of the page without adding a #hash to the URL
 // (href="/" is just the no-JS fallback).
 var btnJK = document.getElementById('btnJK');
 if (btnJK) btnJK.addEventListener('click', function (e) {
     e.preventDefault();
+    closeProject({ instant: true });
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+// Name (top left) - same as JK: back to the top of the page.
+var introName = document.querySelector('.intro-name');
+if (introName) introName.addEventListener('click', function () {
+    // Desktop: keep the full name shown while scrolling up (until the top)
+    if (!isMobile && infoEl && window.scrollY > 0) infoEl.classList.add('is-name-held');
+    setIndexOpen(false);
     closeProject({ instant: true });
     history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -647,8 +753,13 @@ if (aboutFigure) {
 }
 
 
-// NEWSLETTER - size the email field to its placeholder, then grow with the typed text
+// NEWSLETTER - size the email field to its placeholder, then grow with the typed text.
+// Where CSS field-sizing works (see index.css) it does the growing; this only
+// adds the placeholder width as a minimum, which field-sizing alone doesn't
+// keep (a short typed value would shrink the field). Elsewhere this also sets
+// the width on every keystroke.
 var newsletterInput = document.querySelector('.newsletter input');
+var supportsFieldSizing = window.CSS && CSS.supports('field-sizing', 'content');
 
 if (newsletterInput) {
     var newsletterMirror = document.createElement('span');
@@ -667,13 +778,97 @@ if (newsletterInput) {
         // shrinking), so the field never gets narrower than its placeholder;
         // longer typed text grows it from there.
         var placeholderWidth = measureText(newsletterInput.placeholder);
-        var valueWidth = newsletterInput.value ? measureText(newsletterInput.value) : 0;
         newsletterInput.style.minWidth = placeholderWidth + 'px';
+        if (supportsFieldSizing) return;
+        var valueWidth = newsletterInput.value ? measureText(newsletterInput.value) : 0;
         newsletterInput.style.width = Math.max(placeholderWidth, valueWidth) + 'px';
     };
 
-    newsletterInput.addEventListener('input', fitNewsletterInput);
+    if (!supportsFieldSizing) newsletterInput.addEventListener('input', fitNewsletterInput);
     fitNewsletterInput();
     // re-measure once the web fonts have loaded
     if (document.fonts) document.fonts.ready.then(fitNewsletterInput);
 }
+
+
+// INTRO - the name sits 30vh from the top (centred across) with the projects
+// 10vh under it. "J     K" fades in first, then the rest of the name with the
+// first and second projects in a cascade, then everything moves into place
+// in one step (the name straight to its top-left corner) as the nav slides up.
+// Only runs when the inline script in <head> set html.is-intro (no #hash in
+// the URL, no reduced motion).
+(function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('is-intro')) return;
+    var name = document.querySelector('.intro-name');
+    var works = document.getElementById('works');
+    var firstProject = works && works.querySelector('.project');
+    if (!name || !firstProject) {
+        root.classList.remove('is-intro');
+        return;
+    }
+
+    // Timeline (ms) - NAME, LETTERS, PROJECT and MOVE match the transitions in index.css
+    var NAME = 600;      // 1 - "J     K" fades in
+    var LETTERS = 500;   // 2 - the rest of the name fades in (CSS duration; the projects start with it)
+    var STAGGER = 400;   // 3 - first project, then the second this much later
+    var PROJECT = 1000;  //     a project's own fade (its .project transition)
+    var MOVE = 1000;     // 4 - everything into place, name to the top left
+    var TOP = 0.30;      // name's centre, as a share of the screen height
+    var GAP = 0.1;       // first project under the name, share of screen height
+
+    var projects = works.querySelectorAll('.project');
+
+    // Start from the top, even on a reload further down the page (scroll
+    // restoration is 'manual', see above).
+    window.scrollTo(0, 0);
+
+    // Set a transform without animating it.
+    function place(el, transform) {
+        el.style.transition = 'none';
+        el.style.transform = transform;
+        el.offsetHeight; // apply now
+        el.style.transition = '';
+    }
+
+    // Removing is-intro also lets the nav fade in with its own transition.
+    function finish() {
+        root.classList.remove('is-intro', 'intro-in', 'intro-letters', 'intro-nav');
+        name.style.transform = '';
+        works.style.transform = '';
+        projects.forEach(function (project) { project.classList.remove('is-revealed'); });
+    }
+
+    // Wait for the fonts so the name is measured (and shown) in its real font.
+    var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(function () {
+        // Final positions = the normal layout, measured before moving anything.
+        var nameBox = name.getBoundingClientRect();
+        var projectTop = firstProject.getBoundingClientRect().top;
+        var dx = window.innerWidth / 2 - (nameBox.left + nameBox.width / 2);
+        var nameY = window.innerHeight * TOP;
+        var dy = nameY - (nameBox.top + nameBox.height / 2);
+        // first project GAP under the name
+        var worksShift = nameY + nameBox.height / 2 + window.innerHeight * GAP - projectTop;
+
+        place(name, 'translate(' + dx + 'px, ' + dy + 'px)');
+        place(works, 'translateY(' + worksShift + 'px)');
+
+        function reveal(from) {
+            for (var i = from; i < projects.length; i++) projects[i].classList.add('is-revealed');
+        }
+
+        var projectsAt = NAME;  // projects start with the rest of the name
+        root.classList.add('intro-in');                                  // 1
+        setTimeout(function () { root.classList.add('intro-letters'); }, NAME);  // 2
+        setTimeout(function () { projects[0].classList.add('is-revealed'); }, projectsAt);  // 3
+        // the second, and the ones further down (off screen) with it
+        setTimeout(function () { reveal(1); }, projectsAt + STAGGER);
+        setTimeout(function () {                                         // 4
+            name.style.transform = 'translate(0, 0)';
+            works.style.transform = 'translateY(0)';
+            root.classList.add('intro-nav');  // nav slides up at the same time
+        }, projectsAt + STAGGER + PROJECT);
+        setTimeout(finish, projectsAt + STAGGER + PROJECT + MOVE);
+    });
+})();
