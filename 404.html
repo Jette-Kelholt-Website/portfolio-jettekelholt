@@ -10,6 +10,7 @@ pablo.energy
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#ECECEC">
@@ -17,7 +18,7 @@ pablo.energy
 
     <meta name="title" content="Jette Kelholt">
     <meta name="description"
-          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages">
+          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.">
 
     <meta name="author" content="Jette Kelholt">
     <link rel="canonical" href="https://jettekelholt.com/">
@@ -28,21 +29,21 @@ pablo.energy
     <meta property="og:title" content="Jette Kelholt">
     <meta property="og:site_name" content="Jette Kelholt" />
     <meta property="og:description"
-          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages">
+          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.">
 
-    <meta property="og:image" content="https://jettekelholt.com/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://jettekelholt.com/og-image.jpg">
+    <meta property="og:image" content="https://jettekelholt.com/og-image-v2.jpg">
+    <meta property="og:image:secure_url" content="https://jettekelholt.com/og-image-v2.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="800">
     <meta property="og:image:alt"
-          content="Artist work called 'Seamless', shown at Teatro di San Luca, Triangolo, Cremona.">
+          content="From the show 'Seamless', at Teatro di San Luca, Triangolo, Cremona.">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Jette Kelholt">
     <meta name="twitter:description"
-          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages">
-    <meta name="twitter:image" content="https://jettekelholt.com/og-image.jpg">
+          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.">
+    <meta name="twitter:image" content="https://jettekelholt.com/og-image-v2.jpg">
 
     <!-- Fav Icon -->
     <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
@@ -53,6 +54,7 @@ pablo.energy
     <link rel="manifest" href="/assets/favicon/site.webmanifest" />
 
     <!-- Absolute paths on purpose: this page is served at whatever (broken) URL was requested -->
+    <link rel="preload" href="/assets/fonts/anthony-velvetyne/Anthony.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/zero.css">
     <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/index.css">
@@ -64,6 +66,8 @@ pablo.energy
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-direction: column;
+            gap: var(--base-space);
         }
 
         .not-found a {
@@ -72,6 +76,10 @@ pablo.energy
             font-size: var(--fs-big);
             line-height: var(--lh-big);
             padding: 0 calc(var(--base-space)*1) calc(var(--base-space)*1) calc(var(--base-space)*1);
+        }
+
+        .not-found p {
+            color: var(--color-dark);
         }
 
         .not-found a:hover {
@@ -85,7 +93,8 @@ pablo.energy
 <body>
 
     <main class="not-found">
-        <a href="/">Homepage</a>
+        <p>this page doesn't exists, please visit</p>
+        <a href="/">jettekelholt.com</a>
     </main>
 
 </body>

@@ -1,3 +1,29 @@
+/* =========================================================================
+   JETTE KELHOLT - index.css
+   Base and desktop styles. Mobile (<= 768px) and tablet overrides live in
+   mobile.css, loaded after this file.
+
+    1. VARIABLES       colors, fonts, timings, type sizes
+    2. BASE            page, headings, links, scroll lock
+    3. NAV             About / Works, vertical, bottom right
+    4. BACK BUTTON     #btnClose, shown while a project is open
+    5. NAME            .info + .intro-name, fixed top left
+    6. INDEX           list of projects under the name
+    7. WORKS           #works and each .project, open/closed
+    8. CAROUSEL        Flickity strip of images
+    9. VERTICAL TITLE  project title beside the cover on hover
+   10. PROJECT TEXT    text under an open project; .col-Left/.col-Right are shared with #about
+   11. ABOUT           #about section
+   12. NEWSLETTER      subscribe form in #about
+   13. INTRO           first-load animation (see INTRO in index.js)
+   14. REDUCED MOTION  nav and Back button swap instead of sliding
+   ========================================================================= */
+
+
+/* -------------------------------------------------------------------------
+   1. VARIABLES - colors, fonts, timings, type sizes
+   ------------------------------------------------------------------------- */
+
 :root {
     --vh: 1vh;
 
@@ -6,7 +32,7 @@
     --color-dark: rgba(0, 0, 0, 0.4);
     --color-black: rgba(40, 40, 40, 1);
     --color-grey: rgba(204, 204, 204, 1);
-    --color-background: rgb(236, 236, 236);
+    --color-background: #ececec;
 
     --font-primary: 'Arial';
     --font-secondary: 'Anthony';
@@ -27,25 +53,21 @@
         --fs-small: 16px;
         --lh-small: 20px;
 
-        --h-project: 35vw;
+        --h-project: 30vw;
     }
 }
 
 @media screen and (min-width: 768px) {
     :root {
-        --fs-big: 24px;
-        --lh-big: 26px;
-
-        --fs-main: 20px;
-        --lh-main: 26px;
-
         --fs-small: 14px;
         --lh-small: 18px;
-
-        --h-project: 35vw;
-
     }
 }
+
+
+/* -------------------------------------------------------------------------
+   2. BASE - page, headings, links, scroll lock
+   ------------------------------------------------------------------------- */
 
 html {
     scroll-behavior: smooth;
@@ -65,7 +87,6 @@ body {
     padding: 0 !important;
 
     background-color: var(--color-background);
-    transition: all var(--transition-slow);
 }
 
 h2,
@@ -86,6 +107,31 @@ h3 {
     font-size: var(--fs-main);
     line-height: var(--lh-main);
 }
+
+a {
+    color: var(--color-black);
+    text-decoration: none;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+    width: fit-content;
+}
+
+a:hover {
+    color: var(--color-black);
+    background-color: var(--color-grey);
+}
+
+body.scroll-locked {
+    position: fixed;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    touch-action: none;
+}
+
+
+/* -------------------------------------------------------------------------
+   3. NAV - About / Works, vertical, bottom right
+   ------------------------------------------------------------------------- */
 
 nav {
     display: flex;
@@ -110,75 +156,35 @@ nav {
 
     padding: calc(2*var(--base-space));
 
-    /* translate: the intro's slide-in from below (separate from the rotate in
-       transform, so the two don't interfere) */
-    transition: opacity var(--transition-fast), visibility var(--transition-fast), translate var(--transition-slow);
+    transition: visibility var(--transition-slow), translate var(--transition-slow);
 }
 
-/* Open project: the nav steps aside, only the Close button stays */
-body:has(.project.is-open) nav {
-    opacity: 0;
+body.is-project-open nav {
+    translate: 0 100%;
     visibility: hidden;
     pointer-events: none;
-}
-
-
-
-#btnClose sup {
-    opacity: .5;
-    font-size: small;
-}
-
-
-a {
-    color: var(--color-black);
-    text-decoration: none;
-    transition: all var(--transition-fast);
-    width: fit-content;
-}
-
-a:hover {
-    color: var(--color-black);
-    transition: all var(--transition-fast);
-    background-color: var(--color-grey);
 }
 
 nav a {
     text-decoration: none;
     font-family: var(--font-secondary);
     padding: calc(var(--base-space)*1) calc(var(--base-space)*1);
-    transition: all var(--transition-fast);
     font-style: italic;
 }
 
 nav a:hover {
-    /* transform: rotate(90deg); */
     background-color: var(--color-grey);
     color: var(--color-black);
-    transition: all var(--transition-fast);
-}
-
-.nav-active {
-    /* border-radius: 999px; */
-    /* transform: rotate(90deg); */
-    /* background-color: var(--color-secondary); */
 }
 
 
-nav:has(a:not(.nav-active):hover) .nav-active {
-    /* transform: rotate(0) !important;
-    background-color: transparent; */
-}
+/* -------------------------------------------------------------------------
+   4. BACK BUTTON - #btnClose, shown while a project is open
+   ------------------------------------------------------------------------- */
 
-/* Outside <nav> on purpose: nav's transform would make position:fixed
-   relative to the nav instead of the screen. Fixed (not absolute) so it
-   stays put while body is pinned by .scroll-locked. Vertical like the nav
-   buttons, in the bottom-left corner. */
 .nav-close {
-    /* hidden by fading (not display: none), so the grey pressed state is
-       still visible while it goes - the project closes on the same tap */
     display: block;
-    opacity: 0;
+    translate: 0 calc(100% + 2*var(--base-space));
     visibility: hidden;
     pointer-events: none;
     position: fixed;
@@ -187,579 +193,51 @@ nav:has(a:not(.nav-active):hover) .nav-active {
     z-index: 1000;
     padding: calc(var(--base-space)*1) calc(var(--base-space)*1);
     font-style: italic;
-
-    z-index: 1000;
-    /* transform: rotate(180deg);
-    -webkit-writing-mode: vertical-lr;
-    -ms-writing-mode: tb-lr;
-    writing-mode: vertical-lr; */
-
+    font-weight: 400;
     font-family: var(--font-secondary);
+    color: var(--color-black);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
     font-size: var(--fs-main);
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+        visibility var(--transition-slow), translate var(--transition-slow);
 
     margin: calc(2*var(--base-space));
-    /* background-color: var(--color-black);
-    color: var(--color-grey); */
-}
-
-.nav-close span {
-    opacity: .5;
-    font-size: small;
 }
 
 .nav-close:hover {
     background-color: var(--color-grey);
     color: var(--color-black);
-    transition: all var(--transition-fast);
 }
 
-/* grey the instant it's pressed (touch has no real hover) */
-.nav-close:active {
+.nav-close:active,
+.nav-close.is-pressed {
     background-color: var(--color-grey);
     color: var(--color-black);
-    transition: none;
+    transition: visibility var(--transition-slow), translate var(--transition-slow);
 }
 
-
-body:has(.project.is-open) .nav-close {
-    opacity: 1;
+body.is-project-open .nav-close {
+    translate: none;
     visibility: visible;
     pointer-events: auto;
 }
 
-body.scroll-locked {
-    /* overflow:hidden (+ touch-action:none) alone still lets iOS Safari
-       rubber-band/chain-scroll the page underneath an open project. Pinning
-       body out of the document flow entirely is the only reliable cross-
-       browser fix - the JS that toggles this class also sets `top` to
-       minus the scroll position it froze at, so the page doesn't visibly
-       jump, and restores the real scroll position on unlock.
-       .project-text re-enables vertical panning for its own inner scroll. */
-    position: fixed;
-    left: 0;
-    right: 0;
-    overflow: hidden;
-    touch-action: none;
-}
 
+/* -------------------------------------------------------------------------
+   5. NAME - .info + .intro-name, fixed top left
+   ------------------------------------------------------------------------- */
 
-
-/* MISC */
-.hidden {
-    opacity: 0;
-    transition: opacity var(--transition-fast);
-}
-
-.project.is-open .hidden,
-.project.is-closing .hidden {
-    opacity: 1;
-}
-
-/* HOVER PREVIEW (alternative version) - only on pages whose <body> has
-   .hover-preview (index_alt.html): hovering a closed project's cover shows the
-   rest of its carousel at .4 (mouse only). */
-@media (hover: hover) {
-    body.hover-preview .project:not(.is-open) .main-carousel:has(.launcher:hover) .hidden {
-        opacity: .4;
-    }
-}
-
-/* FLICKTY */
-.flickity-viewport {
-    overflow-x: clip;
-    overflow-y: visible;
-    /* transition: all .3s cubic-bezier(0.84, 0, 0.4, 1); */
-}
-
-.flickity-page-dots {
-    display: none;
-}
-
-.main-carousel {
-    height: var(--h-project);
-    width: 100%;
-    box-sizing: border-box;
-    z-index: 2;
-    transition: height var(--transition-slow), padding-left var(--transition-slow);
-}
-
-.carousel-cell {
-    position: relative;
-    width: auto;
-    height: 100%;
-    margin-right: var(--base-space);
-
-    display: flex;
-    flex-direction: row;
-}
-
-.carousel-cell figure {
-    position: relative;
-    margin: 0;
-    height: 100%;
-    width: auto;
-}
-
-.carousel-cell img {
-    height: 100%;
-    width: auto;
-    -o-object-fit: cover;
-    object-fit: cover;
-}
-
-/* Same 2 stable formats as mobile (see mobile.css) - fixed height here means
-   width is the free axis, so aspect-ratio drives width instead of height. */
-.carousel-cell img.is-portrait {
-    aspect-ratio: 2 / 3;
-}
-
-.carousel-cell img.is-landscape {
-    aspect-ratio: 3 / 2;
-}
-
-figcaption {
-    position: absolute;
-    /* top: 100%; */
-    left: 0;
-    right: 0;
-    padding: var(--base-space) calc(2 * var(--base-space));
-    color: var(--color-dark);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--transition-fast);
-}
-
-.project.is-open figure:hover figcaption {
-    opacity: 1;
-}
-
-.hover-reveal {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--transition-fast);
-}
-
-.launcher:hover+.hover-reveal {
-    opacity: 1;
-}
-
-.project:not(.is-open) .main-carousel .launcher:hover {
-    cursor: pointer !important;
-}
-
-.project.is-open .main-carousel {
-    height: var(--h-project);
-    cursor: e-resize !important;
-}
-
-.project.is-open .main-carousel.is-prev {
-    cursor: w-resize !important;
-}
-
-/* All images already fit on screen - nothing to slide to (see index.js) */
-.project.is-open .main-carousel.is-static {
-    cursor: default !important;
-}
-
-/* WORKS */
-#works-mob {
-    display: none;
-}
-
-#works {
-    /* above the fixed .index, but click-through so the index stays usable -
-       only cover images and open projects take clicks (see .project below) */
-    position: relative;
-    z-index: 1;
-    pointer-events: none;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--vh) * 20);
-    padding-top: calc(var(--vh) * 15);
-}
-
-/* A9 - its two (3:2) images fit the screen width exactly, so the carousel
-   stays still (see isCarouselStatic in index.js): 2 x (1.5 x height + gap)
-   = 100vw, minus 1px so rounding can't tip it over. */
-#a9 {
-    --h-project: calc((100vw - 2 * var(--base-space) - 1px) / 3);
-}
-
-.project {
-    height: var(--h-project);
-    width: 100vw;
-    /* display: flex; */
-    position: relative;
-    gap: var(--base-space);
-
-    transition: all 1s cubic-bezier(0.84, 0, 0.4, 1);
-
-}
-
-.launcher {
-    position: relative;
-}
-
-/* Closed projects let clicks through to the .index underneath - only the
-   cover image (.launcher) stays clickable. Open projects behave as normal. */
-.project:not(.is-open) {
-    pointer-events: none;
-}
-
-.project.is-open {
-    pointer-events: auto;
-}
-
-.project:not(.is-open) .launcher {
-    pointer-events: auto;
-}
-
-.launcher .secondary {
-    opacity: 0;
-    position: absolute;
-}
-
-.vert-title {
-    transform: rotate(180deg);
-    writing-mode: vertical-lr;
-    font-size: var(--fs-main);
-    line-height: var(--lh-main);
-    display: flex;
-    gap: var(--base-space);
-    overflow: hidden;
-    box-sizing: border-box;
-    height: 100%;
-    flex: none;
-    width: auto;
-    padding: calc(var(--base-space)*2) calc(var(--base-space)/2);
-    /* hidden, shown while the cover image is hovered (see below) */
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--transition-fast), background-color var(--transition-fast);
-
-    /* outside the image, base-space to its right (the cell is as wide as its
-       image; the next cell there is hidden while the project is closed) */
-    position: absolute;
-    top: 0;
-    left: calc(100%);
-    z-index: 999;
-
-    background-color: var(--color-grey);
-    color: var(--color-black);
-}
-
-
-.vert-title h3 {
-    white-space: nowrap;
-    overflow: hidden;
-    /* too long for the image height: end in "..." instead of a hard cut */
-    text-overflow: ellipsis;
-    min-height: 0;
-    transition: color var(--transition-fast);
-}
-
-
-
-/* No room on the right (cover at the carousel's right edge): left side
-   instead (.is-left, see placeTitle in index.js) */
-.vert-title.is-left {
-    left: auto;
-    right: calc(100%);
-}
-
-/* .vert-title sits next to the launcher's <figure>, not inside it, so the
-   hover has to be matched from the shared .carousel-cell */
-.project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title {
-    opacity: 1;
-
-}
-
-.vert-title>* {
-    transition: opacity var(--transition-fast), color var(--transition-fast);
-}
-
-/* Open project: hide the whole strip */
-.project.is-open .vert-title {
-    opacity: 0;
-}
-
-
-.project-text {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 1;
-    width: 100vw;
-
-    height: calc(100vh - var(--h-project));
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    /* padding: 20px 0; */
-    pointer-events: none;
-    opacity: 0;
-
-    transition: all .6s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-.project.is-open {
-    height: calc(var(--vh) * 100);
-    transition: all 1s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-.project.is-open .project-text {
-    opacity: 1;
-    pointer-events: all;
-
-    transition: all 1.3s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-.col-Left {
-    grid-column: 7/10;
-    padding: 20px calc(2*var(--base-space));
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--base-space)/2);
-    justify-content: flex-end;
-}
-
-#about .col-Left p {
-    text-indent: calc(var(--base-space)*3);
-
-}
-
-.col-Right {
-    grid-column: 10/13;
-    padding: 20px calc(2*var(--base-space));
-    gap: calc(2*var(--base-space));
-    display: grid;
-    max-height: calc(100vh - var(--h-project) - var(--base-space)*1);
-    overflow: scroll;
-    padding-top: 10vh;
-    margin-top: var(--base-space);
-}
-
-.col-right-about {
-    grid-column: 10/13;
-    padding: 20px calc(2*var(--base-space));
-    align-content: start;
-    gap: calc(2*var(--base-space));
-    align-content: flex-end;
-    display: grid;
-}
-
-.col-right-about p span {
-    /* color: var(--color-secondary); */
-    /* font-size: small; */
-    /* opacity: .5; */
-    font-family: var(--font-secondary);
-}
-
-
-#about p {
-    color: var(--color-dark);
-    /* text-indent: calc(var(--base-space)*3); */
-}
-
-#about h3 {
-    font-size: 16px;
-    line-height: 150%;
-    margin-bottom: calc(var(--base-space)/2);
-}
-
-.project-text p {
-    color: var(--color-dark);
-}
-
-.col-Right p {
-    text-indent: calc(var(--base-space)*3);
-    align-items: end;
-    display: flex;
-}
-
-/* ABOUT */
-#about {
-    margin-top: calc(var(--vh) * 20);
-
-    height: calc(var(--vh) * 100);
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    background-color: var(--color-background);
-}
-
-#about .col-Left {
-    gap: calc(var(--base-space)*6);
-}
-
-
-
-#about h3 a {
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-#about h3 a:hover {
-    color: var(--color-light);
-
-    transition: all var(--transition-fast);
-}
-
-#about figcaption {
-    position: relative;
-}
-
-#about figure {
-    grid-row: 1;
-    width: 100%;
-    grid-column: 1/4;
-    padding: calc(2*var(--base-space));
-    display: flex;
-    flex-direction: column;
-
-    height: 100%;
-    justify-content: space-between;
-}
-
-#about img {
-    width: 100%;
-    opacity: 1;
-    transition: all var(--transition-slow);
-}
-
-
-#about figure:hover figcaption {
-    opacity: 1;
-}
-
-
-.about-text {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-    height: -webkit-fit-content;
-    height: -moz-fit-content;
-    height: fit-content;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-}
-
-.col-Single {
-    grid-column: 7/12;
-    padding: 0 calc(2*var(--base-space));
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--base-space)*4);
-    justify-content: flex-end;
-    pointer-events: all;
-}
-
-.col-Single {
-    color: var(--color-dark);
-    font-size: var(--fs-small);
-    line-height: var(--lh-small);
-}
-
-.contact {
-    display: flex;
-    flex-direction: column;
-}
-
-/* NEWSLETTER */
-.newsletter {
-    display: flex;
-    align-items: baseline;
-    transition: border-color var(--transition-fast);
-    width: fit-content;
-}
-
-.newsletter:focus-within {
-    border-color: var(--color-black);
-}
-
-.newsletter input,
-.newsletter button {
-    color: var(--color-black);
-    background: none;
-    border: 0;
-    border-radius: 0;
-    outline: none;
-}
-
-.newsletter input {
-    /* grows with the typed text where supported; index.js adds the
-       placeholder width as min-width (and sets the width itself in browsers
-       without field-sizing) */
-    field-sizing: content;
-    flex: 0 1 auto;
-    min-width: 0;
-    /* drop Safari's native input styling (its inner padding can clip the
-       end of the placeholder) */
-    -webkit-appearance: none;
-    appearance: none;
-    color: var(--color-dark);
-}
-
-/* hidden copy of the input text, measured by index.js */
-.newsletter-mirror {
-    position: absolute;
-    visibility: hidden;
-    white-space: pre;
-    font: inherit;
-    font-size: 100%;
-}
-
-.newsletter input::placeholder {
-    color: var(--color-dark);
-}
-
-/* Autofill (iOS/Safari's yellow, Chrome's blue): the browser's own background
-   can't be switched off, so an inset shadow in the page color covers it, and
-   the long transition stops it from fading back in. Two rules on purpose: a
-   browser that doesn't know one selector in a list drops the whole rule. */
-.newsletter input:-webkit-autofill,
-.newsletter input:-webkit-autofill:hover,
-.newsletter input:-webkit-autofill:focus {
-    -webkit-text-fill-color: var(--color-dark);
-    -webkit-box-shadow: 0 0 0 1000px var(--color-background) inset;
-    box-shadow: 0 0 0 1000px var(--color-background) inset;
-    transition: background-color 9999s ease-in-out 0s;
-}
-
-.newsletter input:autofill {
-    -webkit-text-fill-color: var(--color-dark);
-    box-shadow: 0 0 0 1000px var(--color-background) inset;
-    transition: background-color 9999s ease-in-out 0s;
-}
-
-.newsletter button {
-    /* never shrink - a long address scrolls inside the input instead */
-    flex: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color var(--transition-fast);
-    font-weight: 400;
-}
-
-.newsletter button:hover {
-    color: var(--color-black);
-    background-color: var(--color-grey);
-    transition: all var(--transition-fast);
-}
-
-
-/* INFO - name + index, fixed top left */
 .info {
     position: fixed;
     top: 0;
     left: 0;
-    /* under #works (z-index 1) - see .project:not(.is-open) for click-through */
     z-index: 0;
     transition: opacity var(--transition-fast), visibility var(--transition-fast);
     gap: var(--base-space);
@@ -767,8 +245,7 @@ figcaption {
     flex-direction: column;
 }
 
-/* Open project: name and index step aside, like the nav */
-body:has(.project.is-open) .info {
+body.is-project-open .info {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -785,15 +262,11 @@ body:has(.project.is-open) .info {
     color: var(--color-black);
     white-space: nowrap;
     transition: opacity var(--transition-slow);
-    /* clickable: back to the top (see index.js) - only as wide as the name */
     width: fit-content;
     cursor: pointer;
 }
 
-/* "ette " and "elholt" - fade out when scrolled (.is-scrolled, see index.js)
-   but keep their space, so the name reads "J     K      " */
 .intro-rest {
-    /* quick ease-out, so the letters are back as soon as the page reaches the top */
     transition: opacity var(--transition-slow);
 }
 
@@ -801,8 +274,6 @@ body:has(.project.is-open) .info {
     opacity: 0;
 }
 
-/* Desktop: hovering "J     K" shows the full name again, and after a click it
-   stays shown while the page scrolls back to the top (.is-name-held, see index.js) */
 @media (hover: hover) {
     .info.is-scrolled .intro-name:hover .intro-rest {
         opacity: 1;
@@ -814,67 +285,15 @@ body:has(.project.is-open) .info {
 }
 
 
-/* INTRO - html.is-intro is set in <head> before the first paint. index.js
-   places the name 30vh from the top and #works 10vh under it (inline
-   transforms, while still invisible), then: .intro-in fades in "J     K",
-   .intro-letters the rest of the name, the first projects follow in a cascade
-   (.is-revealed), the transforms move everything into place in one step; the
-   nav shows once is-intro is removed. */
-html.is-intro {
-    overflow: hidden;
-}
+/* -------------------------------------------------------------------------
+   6. INDEX - list of projects under the name
+   ------------------------------------------------------------------------- */
 
-html.is-intro .intro-name {
-    opacity: 0;
-    transition: opacity .6s ease, transform 1s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-html.is-intro #works {
-    transition: transform 1s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-/* 1 - "J     K" first */
-html.is-intro.intro-in .intro-name {
-    opacity: 1;
-}
-
-/* 2 - then the rest of the name, in place */
-html.is-intro .intro-rest {
-    opacity: 0;
-    transition: opacity .5s ease;
-}
-
-html.is-intro.intro-letters .intro-rest {
-    opacity: 1;
-}
-
-/* 3 - then the projects, one after the other (each uses its .project fade) */
-html.is-intro .project:not(.is-revealed) {
-    opacity: 0;
-}
-
-/* nav waits just below the screen, then slides up into place together with
-   the name's move to its corner - same time and curve (.intro-nav) */
-html.is-intro nav {
-    translate: 0 100%;
-    pointer-events: none;
-}
-
-html.is-intro.intro-nav nav {
-    translate: none;
-    transition: translate 1s cubic-bezier(0.84, 0, 0.4, 1);
-}
-
-
-/* INDEX */
-
-/* INDEX - same look as .vert-title, but horizontal, as links to each project */
 .index {
     font-size: var(--fs-main);
     line-height: var(--lh-main);
     transition: opacity var(--transition-fast), visibility var(--transition-fast);
 
-    /* hidden until the nav's Works button opens it (.is-index-open, see index.js) */
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -909,31 +328,479 @@ html.is-intro.intro-nav nav {
 }
 
 
-/* BLINK - slow fade in and out, e.g. the "Currently" heading in #about */
-.blink {
-    /* animation: blink 2.4s ease-in-out infinite; */
-    text-decoration: underline;
+/* -------------------------------------------------------------------------
+   7. WORKS - #works and each .project, open/closed
+   ------------------------------------------------------------------------- */
+
+#works {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--vh) * 20);
+    padding-top: calc(var(--vh) * 15);
 }
 
-@keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
+#a9 {
+    --h-project: calc((100vw - 2 * var(--base-space) - 1px) / 3);
 }
+
+.project {
+    height: var(--h-project);
+    width: 100vw;
+    position: relative;
+    transition: height 1s cubic-bezier(0.84, 0, 0.4, 1), opacity 1s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+.launcher {
+    position: relative;
+}
+
+.project:not(.is-open) {
+    pointer-events: none;
+}
+
+.project.is-open {
+    pointer-events: auto;
+    height: calc(var(--vh) * 100);
+}
+
+.project:not(.is-open) .launcher {
+    pointer-events: auto;
+}
+
+
+/* -------------------------------------------------------------------------
+   8. CAROUSEL - Flickity strip of images
+   ------------------------------------------------------------------------- */
+
+.flickity-viewport {
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.main-carousel {
+    height: var(--h-project);
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 2;
+    transition: height var(--transition-slow);
+}
+
+.main-carousel:not(.flickity-enabled) {
+    display: flex;
+    overflow-x: clip;
+}
+
+.carousel-cell {
+    position: relative;
+    width: auto;
+    height: 100%;
+    margin-right: var(--base-space);
+
+    display: flex;
+    flex-direction: row;
+}
+
+.carousel-cell figure {
+    position: relative;
+    margin: 0;
+    height: 100%;
+    width: auto;
+}
+
+.carousel-cell img {
+    height: 100%;
+    width: auto;
+    -o-object-fit: cover;
+    object-fit: cover;
+    background-color: var(--color-dark);
+    background-size: cover;
+    background-position: center;
+}
+
+.carousel-cell img.is-portrait {
+    aspect-ratio: 2 / 3;
+}
+
+.carousel-cell img.is-landscape {
+    aspect-ratio: 3 / 2;
+}
+
+.hidden {
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.project.is-open .hidden,
+.project.is-closing .hidden {
+    opacity: 1;
+}
+
+.project:not(.is-open) .main-carousel .launcher:hover {
+    cursor: pointer !important;
+}
+
+.project.is-open .main-carousel {
+    height: var(--h-project);
+    cursor: e-resize !important;
+    background-color: var(--color-background);
+}
+
+.project.is-open .main-carousel.is-prev {
+    cursor: w-resize !important;
+}
+
+.project.is-open .main-carousel.is-static {
+    cursor: default !important;
+}
+
+figcaption {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--base-space);
+    color: var(--color-dark);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.project.is-open figure figcaption {
+    opacity: 1;
+}
+
+
+/* -------------------------------------------------------------------------
+   9. VERTICAL TITLE - project title beside the cover on hover
+   ------------------------------------------------------------------------- */
+
+.vert-title {
+    transform: rotate(180deg);
+    writing-mode: vertical-lr;
+    font-size: var(--fs-main);
+    line-height: var(--lh-main);
+    display: flex;
+    gap: var(--base-space);
+    overflow: hidden;
+    box-sizing: border-box;
+    height: 100%;
+    flex: none;
+    width: auto;
+    padding: calc(var(--base-space)*2) calc(var(--base-space)/2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), background-color var(--transition-fast);
+
+    position: absolute;
+    top: 0;
+    left: calc(100%);
+    z-index: 999;
+
+    background-color: var(--color-grey);
+    color: var(--color-black);
+}
+
+.vert-title h3 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 0;
+    transition: color var(--transition-fast);
+}
+
+.vert-title.is-left {
+    left: auto;
+    right: calc(100%);
+}
+
+.project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title {
+    opacity: 1;
+
+}
+
+.vert-title>* {
+    transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.project.is-open .vert-title {
+    opacity: 0;
+}
+
+
+/* -------------------------------------------------------------------------
+   10. PROJECT TEXT - text under an open project; .col-Left/.col-Right are shared with #about
+   ------------------------------------------------------------------------- */
+
+.project-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: 100vw;
+
+    height: calc(100vh - var(--h-project));
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .6s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+.project.is-open .project-text {
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 1.3s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+.col-Left {
+    grid-column: 7/10;
+    padding: 20px calc(2*var(--base-space));
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--base-space)/2);
+    justify-content: flex-end;
+}
+
+.col-Right {
+    grid-column: 10/13;
+    padding: 20px calc(2*var(--base-space));
+    gap: calc(2*var(--base-space));
+    display: grid;
+    max-height: calc(100vh - var(--h-project) - var(--base-space)*1);
+    overflow-y: auto;
+    padding-top: 10vh;
+    margin-top: var(--base-space);
+}
+
+.project-text p {
+    color: var(--color-dark);
+}
+
+.col-Right p {
+    text-indent: calc(var(--base-space)*3);
+    align-items: end;
+    display: flex;
+}
+
+.col-Right p:first-of-type {
+    text-indent: 0;
+}
+
+
+/* -------------------------------------------------------------------------
+   11. ABOUT - #about section
+   ------------------------------------------------------------------------- */
+
+#about {
+    margin-top: calc(var(--vh) * 20);
+
+    height: calc(var(--vh) * 100);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    background-color: var(--color-background);
+}
+
+#about .col-Left {
+    gap: calc(var(--base-space)*6);
+}
+
+#about .col-Left p {
+    text-indent: calc(var(--base-space)*3);
+
+}
+
+#about p {
+    color: var(--color-dark);
+}
+
+#about h3 {
+    font-size: 16px;
+    line-height: 150%;
+    margin-bottom: calc(var(--base-space)/2);
+}
+
+.col-right-about {
+    grid-column: 10/13;
+    padding: 20px calc(2*var(--base-space));
+    gap: calc(2*var(--base-space));
+    align-content: flex-end;
+    display: grid;
+}
+
+.col-right-about p span {
+    font-family: var(--font-secondary);
+}
+
+#about figure {
+    grid-row: 1;
+    width: 100%;
+    grid-column: 1/4;
+    padding: calc(2*var(--base-space));
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    justify-content: space-between;
+}
+
+#about img {
+    width: 100%;
+    height: auto;
+    background-size: cover;
+    background-origin: content-box;
+    background-clip: content-box;
+}
+
+.credits a {
+    color: var(--color-dark);
+}
+
+.credits a:hover {
+    color: var(--color-black);
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* -------------------------------------------------------------------------
+   12. NEWSLETTER - subscribe form in #about
+   ------------------------------------------------------------------------- */
+
+.newsletter {
+    display: flex;
+    align-items: baseline;
+    transition: border-color var(--transition-fast);
+    width: fit-content;
+
+    border: 1px solid var(--color-grey);
+    padding: var(--base-space);
+
+}
+
+.newsletter:focus-within {
+    border-color: var(--color-black);
+}
+
+.newsletter input,
+.newsletter button {
+    color: var(--color-black);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+}
+
+.newsletter input {
+    field-sizing: content;
+    flex: 0 1 auto;
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    color: var(--color-dark);
+}
+
+.newsletter-mirror {
+    position: absolute;
+    visibility: hidden;
+    white-space: pre;
+    font: inherit;
+    font-size: 100%;
+}
+
+.newsletter input::placeholder {
+    color: var(--color-dark);
+}
+
+.newsletter input:-webkit-autofill,
+.newsletter input:-webkit-autofill:hover,
+.newsletter input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-dark);
+    -webkit-box-shadow: 0 0 0 1000px var(--color-background) inset;
+    box-shadow: 0 0 0 1000px var(--color-background) inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.newsletter input:autofill {
+    -webkit-text-fill-color: var(--color-dark);
+    box-shadow: 0 0 0 1000px var(--color-background) inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.newsletter button {
+    flex: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+    font-weight: 400;
+}
+
+.newsletter button:hover {
+    color: var(--color-black);
+    background-color: var(--color-grey);
+}
+
+
+/* -------------------------------------------------------------------------
+   13. INTRO - first-load animation (see INTRO in index.js)
+   ------------------------------------------------------------------------- */
+
+html.is-intro {
+    overflow: hidden;
+}
+
+html.is-intro .intro-name {
+    opacity: 0;
+    transition: opacity .6s ease, transform 1s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+html.is-intro #works {
+    transition: transform 1s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+html.is-intro.intro-in .intro-name {
+    opacity: 1;
+}
+
+html.is-intro .intro-rest {
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+
+html.is-intro.intro-letters .intro-rest {
+    opacity: 1;
+}
+
+html.is-intro .project:not(.is-revealed) {
+    opacity: 0;
+}
+
+html.is-intro nav {
+    translate: 0 100%;
+    pointer-events: none;
+}
+
+html.is-intro.intro-nav nav {
+    translate: none;
+    transition: translate 1s cubic-bezier(0.84, 0, 0.4, 1);
+}
+
+
+/* -------------------------------------------------------------------------
+   14. REDUCED MOTION - nav and Back button swap instead of sliding
+   ------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-    .blink {
-        animation: none;
+    nav,
+    .nav-close,
+    .nav-close:active,
+    .nav-close.is-pressed {
+        transition: none;
     }
 }
-
-
-/* p:hover {
-    color: var(--color-black) !important;
-} */

@@ -1,44 +1,37 @@
+/* =========================================================================
+   JETTE KELHOLT - mobile.css
+   Overrides for index.css, same section names and order.
+
+   MOBILE (max-width: 768px)
+    1. VARIABLES
+    4. BACK BUTTON
+    7. WORKS
+    8. CAROUSEL
+    9. VERTICAL TITLE
+   10. PROJECT TEXT
+   11. ABOUT
+   12. NEWSLETTER
+
+   TABLET (768px - 1000px)
+   10. PROJECT TEXT
+   11. ABOUT
+   12. NEWSLETTER
+   ========================================================================= */
+
+
+/* -------------------------------------------------------------------------
+   MOBILE (max-width: 768px)
+   ------------------------------------------------------------------------- */
+
 @media (max-width: 768px) {
+    /* 1. VARIABLES */
 
     :root {
-        /* image height while a project is open - bigger than the closed
-           --h-project */
         --h-project-open: 50svh;
     }
 
-    /* NAV */
 
-
-
-    .project.is-open .flickity-page-dots {
-        display: none;
-    }
-
-    .flickity-page-dots {
-        padding: var(--base-space);
-        bottom: 0;
-        transform: translateY(100%);
-    }
-
-    .flickity-page-dots .dot {
-        background: var(--color-grey);
-        width: 6px;
-        height: 6px;
-        margin: 0 6px;
-    }
-
-    .project.is-open .main-carousel {
-        overflow: visible;
-        height: var(--h-project-open);
-    }
-
-    /* Drag left/right only: Flickity sets touch-action: pan-y here (inline,
-       hence !important), which lets the browser move the page vertically
-       mid-swipe. none = the browser pans nothing, Flickity uses only the X. */
-    .project.is-open .flickity-viewport {
-        touch-action: none !important;
-    }
-
+    /* 4. BACK BUTTON */
 
     .nav-close {
         bottom: 0;
@@ -50,40 +43,52 @@
         writing-mode: vertical-lr;
     }
 
-    /* PROJECT */
 
-    /* vertical project titles: never shown on mobile (no hover to toggle them) */
-    .vert-title {
-        display: none;
-    }
+    /* 7. WORKS */
 
     #works {
         gap: 20svh;
         padding-top: 20svh;
     }
 
-    #about {
-        margin-top: 20svh;
-    }
-
     .project.is-open {
         height: 100svh;
-        transition: all 0s cubic-bezier(0.84, 0, 0.4, 1);
+        transition: none;
     }
+
+
+    /* 8. CAROUSEL */
+
+    .project.is-open .main-carousel {
+        overflow: visible;
+        height: var(--h-project-open);
+    }
+
+    .project.is-open .flickity-viewport {
+        touch-action: none !important;
+    }
+
+
+    /* 9. VERTICAL TITLE */
+
+    .vert-title {
+        display: none;
+    }
+
+
+    /* 10. PROJECT TEXT */
 
     .project-text {
         height: calc(100% - var(--h-project-open) - var(--base-space));
     }
 
     .project.is-open .project-text {
-        height: calc(100% - var(--h-project-open) - var(--base-space));
-        overflow: scroll;
+        overflow-y: auto;
     }
 
     .col-Left {
         padding: 20px 50px calc(2*var(--base-space)) calc(2*var(--base-space));
         grid-column: 1/13;
-        /* height: fit-content; */
     }
 
     .col-Right {
@@ -93,8 +98,11 @@
         max-height: inherit;
     }
 
-    /* ABOUT */
+
+    /* 11. ABOUT */
+
     #about {
+        margin-top: 20svh;
         height: fit-content;
     }
 
@@ -103,9 +111,6 @@
         line-height: var(--lh-main);
         margin-bottom: var(--base-space);
     }
-
-    #about p {}
-
 
     #about figure {
         display: contents;
@@ -117,32 +122,9 @@
         padding: calc(2*var(--base-space));
     }
 
-    /* tapped (see index.js) - the figure has no box of its own here
-       (display: contents), so the image is the grid item that widens */
     #about figure.is-expanded img {
         grid-column: 1/13;
     }
-
-    #about .newsletter {
-        grid-column: 1/13;
-        /* last item of #about = end of the page (.col-right-about is 2) */
-        order: 3;
-        gap: 2px;
-        padding: calc(2*var(--base-space)) calc(2*var(--base-space)) calc(4*var(--base-space)) calc(2*var(--base-space));
-
-        flex-direction: column;
-    }
-
-    .newsletter button,
-    .newsletter input {
-        padding: 0;
-    }
-
-    .newsletter button {
-        margin-top: 2px;
-    }
-
-
 
     #about .col-Left {
         padding: calc(2*var(--base-space)) 50px calc(2*var(--base-space)) calc(2*var(--base-space));
@@ -156,16 +138,40 @@
         gap: calc(5*var(--base-space));
     }
 
+    #about .credits {
+        order: 3;
+        grid-column: 1/13;
+        padding: 20px calc(2*var(--base-space)) calc(2*var(--base-space));
+    }
 
+
+    /* 12. NEWSLETTER */
+
+    #about .newsletter {
+        grid-column: 1/13;
+        order: 3;
+        gap: 2px;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .newsletter button,
+    .newsletter input {
+        padding: 0;
+    }
+
+    .newsletter button {
+        margin-top: 2px;
+    }
 }
 
 
+/* -------------------------------------------------------------------------
+   TABLET (768px - 1000px)
+   ------------------------------------------------------------------------- */
+
 @media (min-width: 768px) and (max-width: 1000px) {
-    #about figure {
-        gap: var(--base-space);
-        position: absolute;
-        height: fit-content;
-    }
+    /* 10. PROJECT TEXT */
 
     .col-Left {
         grid-column: 3/8;
@@ -175,9 +181,21 @@
         grid-column: 8/13;
     }
 
+
+    /* 11. ABOUT */
+
+    #about figure {
+        gap: var(--base-space);
+        position: absolute;
+        height: fit-content;
+    }
+
     .col-right-about {
         grid-column: 8/13;
     }
+
+
+    /* 12. NEWSLETTER */
 
     .newsletter button,
     .newsletter input {

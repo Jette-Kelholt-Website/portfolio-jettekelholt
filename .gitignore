@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# editor
+.vscode/
+
+# local tests
+__tmp/
+
+# tools/images.py temp files
+media/sized/.*-placeholder.webp

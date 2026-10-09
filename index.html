@@ -10,6 +10,7 @@ pablo.energy
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#ECECEC">
@@ -17,46 +18,64 @@ pablo.energy
 
     <meta name="title" content="Jette Kelholt">
     <meta name="description"
-          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages">
+          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.">
 
     <meta name="author" content="Jette Kelholt">
-    <link rel="canonical" href="https://beta.jettekelholt.com/">
+    <link rel="canonical" href="https://jettekelholt.com/">
 
     <!-- OG tags-->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://beta.jettekelholt.com/">
+    <meta property="og:url" content="https://jettekelholt.com/">
     <meta property="og:title" content="Jette Kelholt">
     <meta property="og:site_name" content="Jette Kelholt" />
     <meta property="og:description"
-          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages">
+          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.">
 
-    <meta property="og:image" content="https://beta.jettekelholt.com/og-image-v2.jpg">
-    <meta property="og:image:secure_url" content="https://beta.jettekelholt.com/og-image-v2.jpg">
+    <meta property="og:image" content="https://jettekelholt.com/og-image-v2.jpg">
+    <meta property="og:image:secure_url" content="https://jettekelholt.com/og-image-v2.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="800">
     <meta property="og:image:alt"
-          content="Artist work called 'Seamless', shown at Teatro di San Luca, Triangolo, Cremona.">
+          content="From the show 'Seamless', at Teatro di San Luca, Triangolo, Cremona.">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Jette Kelholt">
     <meta name="twitter:description"
-          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages">
-    <meta name="twitter:image" content="https://beta.jettekelholt.com/og-image-v2.jpg">
+          content="Is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.">
+    <meta name="twitter:image" content="https://jettekelholt.com/og-image-v2.jpg">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jette Kelholt",
+        "url": "https://jettekelholt.com/",
+        "jobTitle": "Visual artist",
+        "description": "Visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.",
+        "birthDate": "1999",
+        "birthPlace": { "@type": "Place", "name": "Amsterdam" },
+        "email": "mailto:jettekelholt@live.nl",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Gerrit Rietveld Academie", "url": "https://rietveldacademie.nl/" },
+        "sameAs": ["https://www.instagram.com/jettekelholt/"]
+    }
+    </script>
 
     <!-- Fav Icon -->
     <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
     <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Jette Kelholt" />
+    <meta name="apple-mobile-web-app-title" content="Jette K." />
     <link rel="manifest" href="/assets/favicon/site.webmanifest" />
 
+    <link rel="preload" href="/assets/fonts/anthony-velvetyne/Anthony.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/zero.css">
     <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/flickity.min.css" media="screen">
     <link rel="stylesheet" href="/assets/css/index.css">
-    <link rel="stylesheet" href="assets/css/mobile.css">
+    <link rel="stylesheet" href="/assets/css/mobile.css">
 
     <!-- Intro: decided before the first paint so the page never flashes (see INTRO in index.js).
          Skipped for shared links (#project) and when the visitor prefers reduced motion. -->
@@ -75,7 +94,7 @@ pablo.energy
         <a href="#works" id="btnWorks">Works</a>
     </nav>
 
-    <a id="btnClose" class="nav-close">Back</a>
+    <button id="btnClose" class="nav-close" type="button">Back</button>
 
     <div class="info">
         <h1 class="intro-name">J<span class="intro-rest">ette </span>K<span class="intro-rest">elholt</span></h1>
@@ -92,8 +111,8 @@ pablo.energy
             <a href="#two-lovers">
                 <h2>Two Lovers</h2>
             </a>
-            <a href="#dictionary-of-a-basment-condo">
-                <h2>Dictionary of a Basment Condo</h2>
+            <a href="#dictionary-of-a-basement-condo">
+                <h2>Dictionary of a Basement Condo</h2>
             </a>
             <a href="#traffic">
                 <h2>Traffic</h2>
@@ -125,163 +144,272 @@ pablo.energy
                         <h3>Seamless</h3>
                     </div>
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0091.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0091.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0091-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0091-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0091-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0091-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBQCdASoYACQAPu1kq1CppSOiqrgMATAdiWUAx+QKBxJNaD31I9SPZB4G18JolJvyHP6/8cEAAP7lrfGW2QDKjbbK3Dqg1Q7HwBxuqHQEV92UgCJ1LiLl9Bux4+/CiYNP43JciQ1kNYFNStthmGA97rqlubBkrbjbMsCMT9+xibs7zblobrpXqHlcQN+qZY18NfFkZR12IKhnFvST/g+AAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0001.webp" alt="" class="">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0001.webp" alt="" class="is-landscape"
+                             width="2560" height="1707" loading="eager" fetchpriority="high" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0001-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0001-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0001-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0001-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0001-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABEAPu1oqk+ppiOiMBgIATAdiWcAxNgNtwL4fsnBWZn8QPgAAP5xub+Gly63aSbUunU99vyCVtJJgJ2uZKWgP+0/lWLIhcw5Y0LIs1iUiCo/opK29Mf9O6vLQ+I3Xk759wD/gLPzwMQrVl9AAAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
+                        <figcaption>Images courtesy of the artist and Triangolo, Cremona. Photos by Michela Pedranti.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="carousel-cell">
+                    <figure>
+                        <img src="media/0. Seamless/Seamless_Triangolo_0051.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0051-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0051-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0051-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0051-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0051-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoYABEAPu1qq08ppiOpsBgIATAdiWUAvkgPRNdtjRAtFEDnMguIAP6mZ6hlMYhjzfT002WkoFGpA2rAM4n3xngiYoQmMlzOq7rKy0q8DDag0ZC/bSUWAdKkk2tSLiGNzFSp77P4Yx0LKZazJSAAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0051.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0086.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0086-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0086-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0086-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0086-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBQCdASoYACQAPulkqU2pJayiKq35kB0JZQDGfA+JjFWPGvDhv17d264vpwFzCQaC29QUAAD+zET9rQmK6MKaJxnEcM6AHQ4XOE4kRobDkRNs3s86zjvFGBFUCxqrXcNnb66bAvFa6Qwpbsm93rwHPU5z3MXsqw5US2y1l57sVap6BnflH31FDRBxGTZLfoZSn2Yp7iu8mZXvmYGXuFhsBE/sDJFqlMDNtuSd/exTLHYjZEQiiyrN1J/rrXga5hqa7DWgAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0086.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0026.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0026-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0026-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0026-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0026-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0026-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBACdASoYABEAPu1irFAppSQisBgIATAdiWcAwcwPWfFAlI7hWUCBcT0gSAAA/nvKhrRPmlxSy5+U0MrPu69ldhMz6J2rH+HcSuDfbv12axXpvhnRY8mpRpHhhN6GOjeDa5dNoQbHjgGi61+DwXt4dF6AAAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0026.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0101.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0101-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0101-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0101-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0101-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0101-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYABEAPu1qq08ppiOiMBgIATAdiWcAzYQQ44PyF/JLDBeLAAD+rz4VIO7hntBuHBuA2DLf1z2jlRDPcnYyP2PbxyeUzswuWbHssO5NuB3Q3HpA4AA=' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0101.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0121.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0121-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0121-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0121-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0121-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0121-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYABEAPu1krE+ppSQwsBgIAhAdiWcAzjgQquYeboRL+MgLi09Y3YAA+88jm+vNZgMzKyhGK51llPXRDz12iznpVph1224q8/a7fJdR/bARstUmVo7xooYdT5NYdETySpj77IhMuLaQrEz6b8H4Y8RQf1BxQAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0121.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0141.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0141-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0141-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0141-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0141-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBQCdASoYACQAPu1eq08ppKOiKrgN+TAdiWUAwNwEAfC43FqzDN5GrxbkAlq5hi7WI2HEFzgAAP6ojkfthdDVVdRnymF42R10dFisKnsAM82PidZIUoJZV8ESvTXLpttXzeLTh7RGb2/yex4m8zGzTj85znxyCT4gbTAadSt5hTwYroOUTrn3q123F4Q537zUXBsrsCFEoKDPsNPyleEsgf0AAA==' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0141.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0146.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0146-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0146-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0146-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0146-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0146-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYABEAPu1sqlEppaOiqAqpMB2JQBOgAWtZlvhR2WNNTktfvdvVmAAA/nxdiINW8kIZyaYAJMNZOB8DEhVEaWA7J1SJJNAQpYDT9WH6arzS0sZcl73kd88lQ7A76x2ROWxSl1n2pJ7wEcS/knILBLDz/ix901vRai9kie4AUXmF55hbJ+NxsutBa820DUEDvAA=' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0146.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0151.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0151-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0151-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0151-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0151-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0151-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACwBACdASoYABEAPu1mq08ppaOiKA1RMB2JQAAF+DMC1h2Z4UaF7rcP7rgjEOAAAP6fiefD5SKz5eNGdq8Hy7wMAIGSjt/GWqZLAofwIpm15j2P5t/0zzIt9GjEAxkD1seAboGUhRWjhjAFjXKFMajHbrQHlcPkpFBJMbg4axaDFA8V3Ao3/IEnMgA=' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0151.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0161.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0161-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0161-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0161-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0161-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABwBgCdASoYACQAPu1qrlIppaQiqrgIATAdiWUAwc8xyaYDmJZaO71fa/oFjKufjWuGPjbxq941mskcuQAA/ujxun26mnQbgIPkLB321EwK+t3RfyNXb366K59Za6D4m2+oogMzI54L5t+EXqPkHbQ5iKXRyoLLeWhWC+XHHsb3hOiobGACVlpXza8QxYtWTIQON+dd7tsNiO9kY5c5xY98qcAD74JGu/AgFIH+myXVEQJ1MR59jelgH12sx9Eh9CJMRokqgz3D9OrpJu3XqNJxfSTx+HBPkOAAAA==' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0161.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0166.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0166-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0166-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0166-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0166-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYACQAPu1sqE8ppqOiKrgN+TAdiWMAy6QLNtPdUtYp/Scq+eUMh3yWargA/s10STrIL11i8cx98xeF6JFM7b3wwTtsxEyIAEnXwRx107ENSywYx/PrMDRs+UTAkPAuPrLEvJDt3glnZOaRTDOd8MdIdxOiuLa62wXY4O9ZV925XlVct0/V1IweAjTxfRPR/cBzcgAA' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0166.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0176.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0176-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0176-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0176-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0176-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0176-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwBACdASoYABEAPu1mq08ppaOiKA1RMB2JQBOmYwAaaSKV08c8l46aqwc7V04AAP7ZXNjur/t3SL8SJF2Qwr/rOlwpq8ofdrrqXB8VLXBsvOYs9t8PkQ1HoluzrpgRXT1RDtfnwWsGwvlp8UXTJcBWitVxmuwzQzOJhw8B2IQCNkfBBhskgAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0176.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0181.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0181-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0181-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0181-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0181-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0181-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYABEAPu1eqE4ppKQjMBgMATAdiWMAygAQ7NzxVwOEHWgsXHIfaQAA/p1YV4Tm/wdBTW3UhX4XwEvXZocj0tPqQFkKv0e4M5ODw5G/Xa7C+nZiKgQZY+VsNhTl1vV3gYhUKBFSasEXSJJxUu1LMXf40XYDRbAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0181.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0206.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0206-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0206-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0206-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0206-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0206-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYABEAPu1qsFAppaSjKAqpMB2JZwDGQBElrxNJJ79aUDXpAAD+6fbm1rGLweY6v6nQOR3IyYRNrgnA4YCx/m+NKenJYSndJ8bgS8l/DO2xQzHCBQSfLa8QCVICN6AA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0206.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0216.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0216-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0216-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0216-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0216-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0216-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoYABEAPu1qrlCppaQiqAqpMB2JZQDA3BENw4hdqiaBb2S3iyD4AP7bvfc5f//K23nDedLdIJacEZ8X1qk+l1vAB8d28FKkyqhKuKgJ9BTobgVDSNXDcHnKZUeanL+OiLz/VSL9BtIz3dtRKlAAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0216.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0231.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0231-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0231-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0231-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0231-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0231-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoYABEAPu1qrVCppaQiqAqpMB2JYwCdMtDBxQSk9NzbqABJgKyYEiOcXHoAAP7NoaV8BADQpzphPqHhxNhNV+wGaLfzP2fJaRofP69cmIyKqzUgCCeJlyjOjF5OuttDNV07t3jxJYbQRAbkcwmy12WZxNVvTYHqamAnVe5ZOongakQ/UfRDt0eogTQQ9A0wa7CpSBTceCSw247bOVAAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0231.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0241.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0241-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0241-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0241-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0241-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwBACdASoYACQAPu1op08ppiMiMBVaqTAdiWUAxrgubMGtrIwHJ2lBG+LLh7+0WAAA/c46g52gQN/cnNzgx/B5hexFs/VbctyxsoxCV3RpKTofLIZdQ805Zcj2gcgZEzo72csslUHNUY3iUy71PjvfgU4VoGRi+HeYXhIm+wsOKQztqhHYS6xIHfyyk4f/uDWUQAAA' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0241.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0266.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0266-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0266-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0266-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0266-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0266-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASoYABEAPu1osFAppaSiqAqpMB2JZwDBzA3qQp4CTKbveC1LTKX6UMtL0gAA/ia7Gq94K9jJWhYZGsr3C8gTDvmBlf6ercRmCI3fk1wVtvhYDTzeleWSBOEMjb+v/Qrde9iYhGk4Q/LiEvAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0266.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0271.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0271-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0271-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0271-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0271-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0271-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwBACdASoYABEAPu1orlCppaQiqAqpMB2JZwC9WBE+9IfNKtAmiNz4RSZdTd2AAP7NnOBytHJZC8fK+c6bU6xd5EFVz7WGWCl4/lmP5BHeSpItnvBY/iSMZJRVDa7e2oOaGVwURICOfMJky9Mu6JfEhHrBKlPfl7RMZ0AA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0271.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0291.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0291-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0291-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0291-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0291-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0291-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQBACdASoYABEAPu1irFAppSQisBgIATAdiWUAsOwRSlXyeQrNEtT+9Tnm/NVcmAD+y+rO0972AAMoFcA44ztX/bOIkKGYC29a/ytkb6JOFIIxsEmgawdR0/OcY2WGokqAM0AJraPXYSgzBQAAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0291.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0311.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0311-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0311-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0311-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0311-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBQCdASoYACQAPulgp02pJaOiNVgIASAdCWUAwcwWUvRRG9939gu7+Jy7i4rMd9tCmF2s4GAAAP7oz8Ac+MTih5BVqEHmRoTylxxzKykZaeXg9Lm0bcNN4VavpCvi3ss72fxGOdUyZnNADs3QF3fvTDZdEicZgKhagWeqmMHld0wpRSXxLc+BItHHKseiKqlpH6tf05w/fouD4dIVuc/b8Y2udv/2LQAAAA==' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0311.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0316.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0316-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0316-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0316-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0316-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0316-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQBACdASoYABEAPu1ip04ppSMiMBgMATAdiWcAxkAPoSU7XA6/XxDXD44mGVWJ5AD+olS9nTpmVAFYfvlAaOZ6HmkFbqzArdyvn4IY/BkmdtnaO5vPC5SVaXgD0Gvuw2Of8KIv37lbMRylcCicqCNMYyWACW8AeFYSJoAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0316.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0341.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0341-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0341-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0341-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0341-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0341-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYABEAPu1qrlCppaQiqAqpMB2JZwDDNAkmZt11gqRfQxXeAAD+3cU0pTLz2DuQ1ayNrs1Lj6+gTkv01PZlRczv9BojYNLyImkXRzQUzsrW13wwwyv6xozrvBqj5KsdRT6ZrgXwYVrpSCCKjNsAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0341.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0366.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0366-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0366-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0366-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0366-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0366-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYABEAPu1orlCppaQiqAqpMB2JZwDIXA8Q4collQmJ5SiLfk/3wAAA9p20q1WoZ5zEsx/sIQiYafh8w+NyJaSAqhNY9MccGMafHgDlWVQvcfmXuIz9QEZh9aUafyowabaavIBAi7P0rnhyv9iQAIqJfZzsgAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0366.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0371.webp" alt="" class="hidden is-portrait"
+                             width="1707" height="2560" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0371-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0371-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0371-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0371-1707.webp 1707w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwBACdASoYACQAPuFgpU2opiOiNVv4ARAcCWcAyvAf/BrvpXqgBfKhsCiIiexZfgAA/I+YNg83PkgBXb7yw8IDuZzasXxDRfUvD2N+jl/8nAjKmj1obG37SXfLwLkjqsKrqWMkewZ4EhM3LY7WptW8PKg1KnAWCFhFsCIl4SRXOq/W/l64AA==' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0371.webp" alt="" class="hidden">
-                        <figcaption></figcaption>
-                    </figure>
-                </div>
-                <div class="carousel-cell">
-                    <figure>
-                        <img src="media/0. Seamless/Seamless_Triangolo_0381.webp" alt="" class="hidden">
+                        <img src="media/0. Seamless/Seamless_Triangolo_0381.webp" alt="" class="hidden is-landscape"
+                             width="2560" height="1707" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/0-seamless-seamless-triangolo-0381-480.webp 480w, media/sized/0-seamless-seamless-triangolo-0381-960.webp 960w, media/sized/0-seamless-seamless-triangolo-0381-1440.webp 1440w, media/sized/0-seamless-seamless-triangolo-0381-1920.webp 1920w, media/sized/0-seamless-seamless-triangolo-0381-1920.webp 1920w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASoYABEAPu1sq1EppaOiqAqpMB2JZwDE2Ao3tcV10novViUkQJSST4b5AAD2aNoxxW8R2DSg7O2S6m58zttjz4ENIWnDV6nDdH03yYPogSR/EKCraT+Dnv+tST5TvV1MAGtQ6nEnOlDPwnMK2S+PaFtQhyiobxs1MyZfiBNpLZsAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -349,7 +477,7 @@ pablo.energy
                         in a sense, is full of life. </p>
                     <p>As you think of places emerging, you might also think of
                         tunnels. Transitions from one place to another. You might think of the pupa, covering the
-                        caterpillar and uncove- ring the butterfly. The moment in between the one and the
+                        caterpillar and uncovering the butterfly. The moment in between the one and the
                         other; the unknown between two clearly defined stages. In
                         the tunnel, it's dark. The entire known world falls away
                         and you will come out different. Born anew.
@@ -370,53 +498,81 @@ pablo.energy
                         <h3>Deklination der Substantiva</h3>
                     </div>
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/2. Photo, Mels van Zutphen.webp" alt=""
-                             class="hidden">
+                        <img src="media/1. Deklination der Substantiva/2. Photo, Mels van Zutphen.webp" alt="" class="is-landscape"
+                             width="1600" height="1200" loading="eager" fetchpriority="high" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/1-deklination-der-substantiva-2-photo-mels-van-zutphen-480.webp 480w, media/sized/1-deklination-der-substantiva-2-photo-mels-van-zutphen-960.webp 960w, media/sized/1-deklination-der-substantiva-2-photo-mels-van-zutphen-1440.webp 1440w, media/sized/1-deklination-der-substantiva-2-photo-mels-van-zutphen-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwBACdASoYABIAPu1srVIppaQiqAgBMB2JZQDHMAx4EQV7LQ27CH85Wg9PUABW93gAzgwN/DXfnvRVaz74Kklr0ojgtwt+Hk2mrbaG6TBa59sYDkxAivFL3+TdODHALTNKO08BpClhqgIqQJ1VsNLbyPO2y+nDBcQywvYWR6fRApw4gYYtzGgZoH6PyenqRpWoLu/WwQegAA==' width='24' height='18' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/4.webp" alt="" class="hidden">
+                        <img src="media/1. Deklination der Substantiva/4.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/1-deklination-der-substantiva-4-480.webp 480w, media/sized/1-deklination-der-substantiva-4-960.webp 960w, media/sized/1-deklination-der-substantiva-4-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADQBgCdASoYACQAPu1mqVCppSOiqrgMATAdiWUAzNAiOXsvBni91HUWHmyEAEfhpmdmQ0DzeLKZr59+oYx0MAAA/ueixxlqajTzKdX/mtDi48l13NwuizZeZRNaY2v3hCq30XFoj2wuzUnaxIjX87vlri1SFheZe7EslurghZz059palQKDpDIszbLtoDq1sC/57TU2/DRgA/pkhR82HEXMgqPGID4h9vIrlkmzB7tj+29ShZLrnWssE5SuSdSoJsA2NZ7JJrzroL+p44qYF/ph8l3DRwU1QGLdaZlkw2gdy9Wocapa2By5sAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/3. Photo, Mels van Zutphen.webp" alt=""
-                             class="hidden">
+                        <img src="media/1. Deklination der Substantiva/3. Photo, Mels van Zutphen.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/1-deklination-der-substantiva-3-photo-mels-van-zutphen-480.webp 480w, media/sized/1-deklination-der-substantiva-3-photo-mels-van-zutphen-960.webp 960w, media/sized/1-deklination-der-substantiva-3-photo-mels-van-zutphen-1440.webp 1440w, media/sized/1-deklination-der-substantiva-3-photo-mels-van-zutphen-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoYABEAPu1srVIppaQiqAgBMB2JZwCAAANieFHdXad8c5OXhiWsXjlgAP7Tk0hfbFQzAhNNCXTPKGuN9fS4W+CEB4oGMwBFm/USo5jdDxy8GpAl2FV5yQf754rWhwrKLzaWokVPq3/3avfGB0Ocm9Euuunkb5XR4IrtrZAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/1. Photo, Mels van Zutphen.webp" alt=""
-                             class="">
+                        <img src="media/1. Deklination der Substantiva/1. Photo, Mels van Zutphen.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1200" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/1-deklination-der-substantiva-1-photo-mels-van-zutphen-480.webp 480w, media/sized/1-deklination-der-substantiva-1-photo-mels-van-zutphen-960.webp 960w, media/sized/1-deklination-der-substantiva-1-photo-mels-van-zutphen-1440.webp 1440w, media/sized/1-deklination-der-substantiva-1-photo-mels-van-zutphen-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoYABIAPu1qrVCppaQiqAqpMB2JZQCyzAwkwFgpTWIZ5XaKJ6gD2AAAzAUQreUBeSc83UvgB0IBxodqZrDedrHqC7Fs5XUr91BhxqdHQmJxG17UH3EvoZhVDtvmrrbYF2E3kmNdyaYODAzfo3PgAiSptHaBCzTYgebNup3pomS3pKER8rwkq3/yWMAAAA==' width='24' height='18' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/5.webp" alt="" class="hidden">
+                        <img src="media/1. Deklination der Substantiva/5.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/1-deklination-der-substantiva-5-480.webp 480w, media/sized/1-deklination-der-substantiva-5-960.webp 960w, media/sized/1-deklination-der-substantiva-5-1440.webp 1440w, media/sized/1-deklination-der-substantiva-5-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoYABEAPu1sq1EppaOiqAqpMB2JZwDJEYvgd67x9VzCDZ1IRA28jv1qt9XZ/0AA/mElS3PTfUlg8Tb0N4TH4WorHpHAIb8jxOtLh6uWd45j34iAozbNl9ymyXDZFWrZ+CkoaCJUqmihSWql39P4YNY/tnFfat4uGQoB0XpfFNOHF/n0gNd3Qy+1FIQiX7ywmyJsdgAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/6.webp" alt="" class="hidden">
+                        <img src="media/1. Deklination der Substantiva/6.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1200" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/1-deklination-der-substantiva-6-480.webp 480w, media/sized/1-deklination-der-substantiva-6-960.webp 960w, media/sized/1-deklination-der-substantiva-6-1440.webp 1440w, media/sized/1-deklination-der-substantiva-6-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBQCdASoYABIAPu1osFAppaUiqAqpMB2JZQCw7A9acvnqF9wK8VhJd0zLLtDrqLgAAP7L5LoWD6griQUVLVcCIggmguHEVNB/3/hZY4bFMS7EaT5oCGRnDPPMTLwr3eVOAdYUz/URoKfxREQPQ3eTMVA9RSBVC+bmonqpdkdW1jP1UdTPSNHzJqgp3K8tvZRbkA4M7UFYtgAA' width='24' height='18' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/7. Photo, Mels van Zutphen.webp" alt=""
-                             class="hidden">
+                        <img src="media/1. Deklination der Substantiva/7. Photo, Mels van Zutphen.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/1-deklination-der-substantiva-7-photo-mels-van-zutphen-480.webp 480w, media/sized/1-deklination-der-substantiva-7-photo-mels-van-zutphen-960.webp 960w, media/sized/1-deklination-der-substantiva-7-photo-mels-van-zutphen-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBQCdASoYACQAPu1mrE4ppaSiMBVaqTAdiWUAvKQubW9bjpRSlO2ApJlSaIzr80qDungA/vKaZyc5iUpNWvkrjWdWCya5ECQnWEyvidVEzQahj7PApuHrFPC1eICxgbZQVRvVWNXVO5IQMmoNtiHMwsUQXNG2XB/a7JGM6wD/EBR9NiWot/DMRZCqD7PmEgFBXAAA' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/1. Deklination der Substantiva/8.webp" alt="" class="hidden">
+                        <img src="media/1. Deklination der Substantiva/8.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/1-deklination-der-substantiva-8-480.webp 480w, media/sized/1-deklination-der-substantiva-8-960.webp 960w, media/sized/1-deklination-der-substantiva-8-1440.webp 1440w, media/sized/1-deklination-der-substantiva-8-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASoYABEAPu1qrVCppaQiqAqpMB2JZQCpJoNDTBQiENHDV7DAxoiFCJQEJPAA/tYochRbBp9kz7OAMRsTj5wJ8z/h+oTJs01DIbApWrjAIjx949x58u8VV9bbIToTbsJj4X9uZjWdcsUuTEwmfnknI5rdLYVaXxHa+FbUJrgh9z9DT2Bvd9/T81ekGp6RvqftjsrEwiTQdC8AAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -450,13 +606,21 @@ pablo.energy
 
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/2. graduation Rietveld/6. Untiteld.webp" alt="" class="hidden">
+                        <img src="media/2. graduation Rietveld/6. Untiteld.webp" alt="" class="hidden is-portrait"
+                             width="1068" height="1596" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/2-graduation-rietveld-6-untiteld-480.webp 480w, media/sized/2-graduation-rietveld-6-untiteld-960.webp 960w, media/sized/2-graduation-rietveld-6-untiteld-1068.webp 1068w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBgCdASoYACQAPu1orU+ppiQiKrgMATAdiWUAxcwJ4VcAnHlBBwezkW7Wm7oAK511rqqsNw53x+efxmQAAP672kJ2Ie/zsdTzDVFIRjAInPnGO3+NMaLQQEP8gqCFXM38AmsHOVWupPOhu8pj6OFYrWDMEwcsPwbvM5p4/AUtEIJhpMp4DLL4h7l39lR7yXmXxzhLYXAPjYsL98q7OzM7jmOLs+bhHXN0upSzuYXqZ3mFzuaE16y6LyI23arF9mMl9J8wJ8KgAQi4EM8LKAAA' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/2. graduation Rietveld/7. Untiteld.webp" alt="" class="hidden">
+                        <img src="media/2. graduation Rietveld/7. Untiteld.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/2-graduation-rietveld-7-untiteld-480.webp 480w, media/sized/2-graduation-rietveld-7-untiteld-960.webp 960w, media/sized/2-graduation-rietveld-7-untiteld-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoYACQAPu1cp02ppKOiNVgIATAdiWcAxvQUQhOZ3yjrdp3PkYEPvHREPzbwAPigYkKtnsU3RzpKIx898EbZV7Q9ywCzmh6lF/nkbeyqdjHy6rbrwhXx7MJz//PvTSyUW55wKhj+GifMekbaTjvP5nRvPZljm9cM6rR+sqzyTqbsMrxFqULhlildPlfgKWJY6kS3nPrIRYAI08vAqEH6eeGxCwAAAA==' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -465,33 +629,51 @@ pablo.energy
                         <h3>A monument for failure / In case of emergency / Untitled</h3>
                     </div>
                     <figure>
-                        <img src="media/2. graduation Rietveld/1 In case of emergency and A monument for failure.webp"
-                             alt="" class="">
+                        <img src="media/2. graduation Rietveld/1 In case of emergency and A monument for failure.webp" alt="" class="is-landscape"
+                             width="1600" height="1067" loading="eager" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/2-graduation-rietveld-1-in-case-of-emergency-and-a-monument-for-failure-480.webp 480w, media/sized/2-graduation-rietveld-1-in-case-of-emergency-and-a-monument-for-failure-960.webp 960w, media/sized/2-graduation-rietveld-1-in-case-of-emergency-and-a-monument-for-failure-1440.webp 1440w, media/sized/2-graduation-rietveld-1-in-case-of-emergency-and-a-monument-for-failure-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoYABEAPu1qrlCppaQiqAqpMB2JZwDJEAyZBQEvnKdUqBWKX6XMpNN6IcHgAAD+1cbhCPIUMqS25oitQ6dIha0toyz9tQOGcCodNhlspdk5/2vVVTwZ48C3+6MroAuo9rNECbQvfdMQ+IkxnIcqcm341H3wxZveek5t4S/YsjQ4P62uQY4+93Nkszwp9o+9wdpHNEEKqVB3/yQA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/2. graduation Rietveld/5. A monument for failure.webp"
-                             alt="" class="hidden">
+                        <img src="media/2. graduation Rietveld/5. A monument for failure.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/2-graduation-rietveld-5-a-monument-for-failure-480.webp 480w, media/sized/2-graduation-rietveld-5-a-monument-for-failure-960.webp 960w, media/sized/2-graduation-rietveld-5-a-monument-for-failure-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAADwBQCdASoYACQAPu1crE2ppKSiMBqqqTAdiWMAvOQIAJS76UZ5ucuwxxhbxZo6UGQzsdIlM0rEkAD8vsIPsp9Uo/ldjd9oZNkURPpBsErhaWxGDG6k8ykpEWhQ7Fo+gwnqJFX11I2tqxlIhltMx5hZ9wCViW8fT6z0W+Kut0pY52Ck0NO4zs8gifeZxP9fl8z46CuXyXV2t4y6rxmDizzQTQCJtzhd+4iuazrhIwtLG3mBI9+4Q3Tn8i+GlfqfKpZXUVJsijmrsE8ZV1BCxFT5JroLSl4E/edP2t/egZZRAAAA' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/2. graduation Rietveld/2 In case of emergency.webp" alt="" class="hidden">
+                        <img src="media/2. graduation Rietveld/2 In case of emergency.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/2-graduation-rietveld-2-in-case-of-emergency-480.webp 480w, media/sized/2-graduation-rietveld-2-in-case-of-emergency-960.webp 960w, media/sized/2-graduation-rietveld-2-in-case-of-emergency-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAACwBgCdASoYACQAPu1uqVCppqOiqrgMATAdiWMAzUwIAGoKnqdtjmiRAyOP/ReZOrCb9JjQD/HpHHz+W8GQAAD+4dHXOyjf8Ae3ax0RboG6SFY7hoGEbO7iHVhVW3PwBPF8GSFOvZQKll9J3zvMH42zuDoB2F4UZrTcHgOn83+Ayj5g0yEHfoux8I3J/6ZvRrcnE/MR/pVLs/dAUkapRv9jm5Kflz0J9YKm+C04Wog1bhlT65/BSjOVSYrnHVQw5m49J/b40u29ETnnVAIvdARRc+awiS3VKUGLGsISO8ekFbGY3sIFMmaGAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/2. graduation Rietveld/3. In case of emergency.webp" alt="" class="hidden">
+                        <img src="media/2. graduation Rietveld/3. In case of emergency.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/2-graduation-rietveld-3-in-case-of-emergency-480.webp 480w, media/sized/2-graduation-rietveld-3-in-case-of-emergency-960.webp 960w, media/sized/2-graduation-rietveld-3-in-case-of-emergency-1440.webp 1440w, media/sized/2-graduation-rietveld-3-in-case-of-emergency-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBQCdASoYABEAPu1irVAppSQisBgIATAdiWMAyMsyF/gFEXI2x3/mPg4vWskdZv7yfXiPwAD+mkhnb0AYUH8+yaEX/8992yPlttuatNVh3xuO3rXbZ2YoYCBN7I31AOEE4az+nw1zXQlU7IikrSA/EZ/cxLK06Fr6/v0EY2TwlnosrxFGgBq8ZsF30+UO0UcmwS0Fl8GntarTqg8Q+fZBn2ZAheDXWBgYW8AA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/2. graduation Rietveld/4. In case of emergency.webp" alt="" class="hidden">
+                        <img src="media/2. graduation Rietveld/4. In case of emergency.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/2-graduation-rietveld-4-in-case-of-emergency-480.webp 480w, media/sized/2-graduation-rietveld-4-in-case-of-emergency-960.webp 960w, media/sized/2-graduation-rietveld-4-in-case-of-emergency-1440.webp 1440w, media/sized/2-graduation-rietveld-4-in-case-of-emergency-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoYABEAPu1qrFEppaQiqAqpMB2JZwC7AA7tI8qqqjxKEEbcwAD5G3L6TFF3hDpblx+eM+V298sKKaaUgs06kEEOhlgPYi88nkV3Wz31hBFWBjByHr936s7BoX6qdhWHzBwxZjmmRdx5BPh5TjsNgkQ60F0rgAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -546,7 +728,11 @@ pablo.energy
             <div class="main-carousel">
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/3. two Lovers/1. two lovers.webp" alt="" class="">
+                        <img src="media/3. two Lovers/1. two lovers.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/3-two-lovers-1-two-lovers-480.webp 480w, media/sized/3-two-lovers-1-two-lovers-960.webp 960w, media/sized/3-two-lovers-1-two-lovers-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBQCdASoYACQAPu1mpk4ppaMiMBVdUTAdiWcA0bwuVAu4bExgSLGOS+zj0R3JOsZuCXEjdMAA/ujLx/6GYOIw0/1n7zqjire1/oqbQH4FyjXn+tjgi8uOd5kmgtZhEJtc6PBOBeF1Lsq/H5UEOLoe84b12uRm1FohmSPFNUPIvB+Ac3CbhTX46/aPQ66pdqSsxcrqpA+5q8vHH3oQG9VdFAuD3rVpDWH2OTMzFb/OEZWAAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -555,7 +741,11 @@ pablo.energy
                         <h3>Two Lovers</h3>
                     </div>
                     <figure>
-                        <img src="media/3. two Lovers/2. two lovers.webp" alt="" class="hidden">
+                        <img src="media/3. two Lovers/2. two lovers.webp" alt="" class="is-landscape"
+                             width="1600" height="1067" loading="eager" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/3-two-lovers-2-two-lovers-480.webp 480w, media/sized/3-two-lovers-2-two-lovers-960.webp 960w, media/sized/3-two-lovers-2-two-lovers-1440.webp 1440w, media/sized/3-two-lovers-2-two-lovers-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoYABEAPu1iqE2ppaOiMAgBMB2JaQAAKoEekTr+H4YAAP0a9xOIK1czzQdVbhtkbbj0GOz9hZgNGkVFkXCAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -564,43 +754,55 @@ pablo.energy
             <div class="project-text">
                 <div class="col-Left">
                     <h2>Two Lovers</h2>
-                    <p>Isolation plat, two stones and two minature houses</p>
+                    <p>Isolation plat, two stones and two miniatures houses</p>
                     <p>Corner Inn; act 1</p>
                     <p>2025</p>
                 </div>
             </div>
         </div>
 
-        <div id="dictionary-of-a-basment-condo" class="project" data-number-desktop="2">
+        <div id="dictionary-of-a-basement-condo" class="project" data-number-desktop="2">
             <div class="main-carousel">
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/4. Dictionary of a Basment Condo/1 Dictionary of a basment condo.webp" alt=""
-                             class="">
+                        <img src="media/4. Dictionary of a Basement Condo/1 Dictionary of a basement condo.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/4-dictionary-of-a-basement-condo-1-dictionary-of-a-basement-condo-480.webp 480w, media/sized/4-dictionary-of-a-basement-condo-1-dictionary-of-a-basement-condo-960.webp 960w, media/sized/4-dictionary-of-a-basement-condo-1-dictionary-of-a-basement-condo-1440.webp 1440w, media/sized/4-dictionary-of-a-basement-condo-1-dictionary-of-a-basement-condo-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACQBACdASoYABEAPu1qr1CppaQiqAqpMB2JYgCxHyGAz+gKQbUC0qNTLQnvQAAA/GE/bv5a//E8Xm9e8NUDMWk3U/hv65vcyLtm4XPxd6odfnv24tcypXjaksS8N7cT9hhKEwOcilKpO735MkLkgvXjApxIueiBsfLKHlxMNTHkFNFd5/MVE+WP94E33/WLYuiL/96wkdUrXMFzsY4Rk0lilbGA1rNfcz2RhLQ9cAA=' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <div class="vert-title">
-                        <h3>Dictionary of a Basment Condo</h3>
+                        <h3>Dictionary of a Basement Condo</h3>
                     </div>
                     <figure>
-                        <img src="media/4. Dictionary of a Basment Condo/2. Dictionary of a basment condo.webp" alt=""
-                             class="hidden">
+                        <img src="media/4. Dictionary of a Basement Condo/2. Dictionary of a basement condo.webp" alt="" class="is-landscape"
+                             width="1600" height="1067" loading="eager" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/4-dictionary-of-a-basement-condo-2-dictionary-of-a-basement-condo-480.webp 480w, media/sized/4-dictionary-of-a-basement-condo-2-dictionary-of-a-basement-condo-960.webp 960w, media/sized/4-dictionary-of-a-basement-condo-2-dictionary-of-a-basement-condo-1440.webp 1440w, media/sized/4-dictionary-of-a-basement-condo-2-dictionary-of-a-basement-condo-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBACdASoYABEAPu1ur1IppiQrqAgBcB2JYwC9WBF1UGEhmmi5ASoViJ54AP2dC3jdNXl+inKRVobgE6VsHnCCoxm7/sAMqk90UrrBmnxaw2g4eUr4LKMC8gNTZnmPpL1RtfYTDrQkXKtjcms7Si6tgAA=' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/4. Dictionary of a Basment Condo/3.Dictionary of a basment condo.webp" alt=""
-                             class="hidden">
+                        <img src="media/4. Dictionary of a Basement Condo/3.Dictionary of a basement condo.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/4-dictionary-of-a-basement-condo-3-dictionary-of-a-basement-condo-480.webp 480w, media/sized/4-dictionary-of-a-basement-condo-3-dictionary-of-a-basement-condo-960.webp 960w, media/sized/4-dictionary-of-a-basement-condo-3-dictionary-of-a-basement-condo-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAADQBgCdASoYACQAPu1gqU2ppSQiMBVdUTAdiWMAsv/aiPA5TqYxH8guyjYfxmqw71GnNYhnuXKafPqKpbx7twAA/q9OHHLUA/uQmKCWzEJj2D5LwmvL81tfK7wuS96DwRW1V5kEGRM3WOraS3aUjBgLfkWMa6RBYKHF4PllT9hso1Cxo+Lc+abaYHbO1MvpD+QhAKNm14Nbl7DJ3JtBAHEQEvVGdYmJrLyDroBCmo3w2MIehPF5FNqq9hxVMIX2bWYI27+5UJ3gnyaAG6jOEJXwMTOR05LRHtEjACYwAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/4. Dictionary of a Basment Condo/4. Dictionary of a basment condo.webp" alt=""
-                             class="hidden">
+                        <img src="media/4. Dictionary of a Basement Condo/4. Dictionary of a basement condo.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/4-dictionary-of-a-basement-condo-4-dictionary-of-a-basement-condo-480.webp 480w, media/sized/4-dictionary-of-a-basement-condo-4-dictionary-of-a-basement-condo-960.webp 960w, media/sized/4-dictionary-of-a-basement-condo-4-dictionary-of-a-basement-condo-1440.webp 1440w, media/sized/4-dictionary-of-a-basement-condo-4-dictionary-of-a-basement-condo-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACwBACdASoYABEAPu1sqlEppaOiqAqpMB2JYgCdINBBEWtQ1MTyS72gkJMZ741QAP3vjxVmnqG2NQFHbGFIiN4T9evU6bfnTYNDWyNv3lBE6lu0iRbF8FLGPYx++vmH52XurWI4dUekWvUT2n4gEwSXQ7rRCBGNnQvhQQpSl+gu0KVzscmqzAvrWw0q8DMgTsBZQXUnDANmm7SR+h3mXup2o4AAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -608,15 +810,15 @@ pablo.energy
 
             <div class="project-text">
                 <div class="col-Left">
-                    <h2>Dictionary of a Basment Condo</h2>
-                    <p>Laminate, led, two motors, alimilium, wood, bronze, osb,
+                    <h2>Dictionary of a Basement Condo</h2>
+                    <p>Laminate, led, two motors, alumilium, wood, bronze, osb,
                         measuringtape, paper boats, chest horse and tiny chairs</p>
                     <p>Corner Inn; act 1</p>
                     <p>2025</p>
                 </div>
                 <div class="col-Right">
                     <p>Part of group show Corner Inn; act 1.
-                        Building a dictionary out of diffrent kind of found floor pieces.</p>
+                        Building a dictionary out of different kind of found floor pieces.</p>
                 </div>
             </div>
         </div>
@@ -625,7 +827,11 @@ pablo.energy
             <div class="main-carousel">
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/5. traffic/1. Traffic.webp" alt="" class="">
+                        <img src="media/5. traffic/1. Traffic.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/5-traffic-1-traffic-480.webp 480w, media/sized/5-traffic-1-traffic-960.webp 960w, media/sized/5-traffic-1-traffic-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBQCdASoYACQAPu1krk8ppSSiKrgMATAdiWcAwNw/MPkuvR9UvPdmBz0nfIGYTw9P/YAA5su0VL3kkqbNmj9BwMooc51iLSU3s2uvUtp8FU3aD71qdF7va/75k2dkXXcCglb3VbAaxtSS9Yqn2Lug2XR7vIuZe+IAAA==' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -634,19 +840,31 @@ pablo.energy
                         <h3>Traffic</h3>
                     </div>
                     <figure>
-                        <img src="media/5. traffic/2. Traffic.webp" alt="" class="hidden">
+                        <img src="media/5. traffic/2. Traffic.webp" alt="" class="is-landscape"
+                             width="1600" height="1067" loading="eager" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/5-traffic-2-traffic-480.webp 480w, media/sized/5-traffic-2-traffic-960.webp 960w, media/sized/5-traffic-2-traffic-1440.webp 1440w, media/sized/5-traffic-2-traffic-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABEAPu1gq1AppSOisBgIATAdiWcAwoAQcaYjUm8e4aMFztgwAPxSxTEH/NScsBlfU6tEZFXIAo3QpCR8b/Yn2PMB79ua3Q8Oa++9lv8A2TaPGLJE8R8x7AIiMP+01OwlgEeP0DqGyXf1Ged4AAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/5. traffic/3. traffic.webp" alt="" class="hidden">
+                        <img src="media/5. traffic/3. traffic.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/5-traffic-3-traffic-480.webp 480w, media/sized/5-traffic-3-traffic-960.webp 960w, media/sized/5-traffic-3-traffic-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBQCdASoYACQAPu1mqk6ppaQiKqwBMB2JZQC4qBZ30cwArD1j+1xJjSWhLcUxsH40gAD+WYjZPCJVI1cAVjjXsnxIRQYsCV+KpvUVl3IDYl56KkXG+8v5ccycIHI8mbz2lfmb8IlwKN7dMAB5D6lkWg5pKhe3NSA+b5bhPP4mt3TzNgrTN0IjoUYymYZkPsukwfgAAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/5. traffic/4. traffic.webp" alt="" class="hidden">
+                        <img src="media/5. traffic/4. traffic.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/5-traffic-4-traffic-480.webp 480w, media/sized/5-traffic-4-traffic-960.webp 960w, media/sized/5-traffic-4-traffic-1440.webp 1440w, media/sized/5-traffic-4-traffic-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASoYABEAPu1srFEppaQiqAqpMB2JZQDN8oM3Bb+AZu1BgaTSedypbfDmr75NeQAA/uoU6BIQFiPw2zrbNS5X+k3eDu9jTDDF7+WNc4eMAa0iDLSD7j2ouepFFnPHaFgNzWgAnDeOTjSEPAb5DVieDUNxW4EqOViEw8AWa4jAs2Cz+VFFjls8CYP1I7aEm/lQcIf6P5krOrFpI2AA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -680,7 +898,11 @@ pablo.energy
             <div class="main-carousel">
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/6. Olinda, Marozia Italo/1. Olinda and Marozia.webp" alt="" class="">
+                        <img src="media/6. Olinda, Marozia Italo/1. Olinda and Marozia.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/6-olinda-marozia-italo-1-olinda-and-marozia-480.webp 480w, media/sized/6-olinda-marozia-italo-1-olinda-and-marozia-960.webp 960w, media/sized/6-olinda-marozia-italo-1-olinda-and-marozia-1440.webp 1440w, media/sized/6-olinda-marozia-italo-1-olinda-and-marozia-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoYABEAPu1sq1EppaOiqAqpMB2JZTcAA4DdgAbjcbgbY3Dqc9x4fCd0AAD+7ohpt9cOlzbFNv7VwqHrGoTwtx80gyUjTXwHcUTusiH8HWndwVMMT2afIBJe20hbsMWeDIcCUoWxM4futrNVtG65AAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -689,19 +911,31 @@ pablo.energy
                         <h3>Italo, Olinda, Marozia</h3>
                     </div>
                     <figure>
-                        <img src="media/6. Olinda, Marozia Italo/2. Olinda.webp" alt="" class="hidden">
+                        <img src="media/6. Olinda, Marozia Italo/2. Olinda.webp" alt="" class="is-portrait"
+                             width="1067" height="1600" loading="eager" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/6-olinda-marozia-italo-2-olinda-480.webp 480w, media/sized/6-olinda-marozia-italo-2-olinda-960.webp 960w, media/sized/6-olinda-marozia-italo-2-olinda-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASoYACQAPuViqE2pJaQiNVgIASAciWMAt7gWZ2YmVtW7rxd7uACg4yZRoRK4AAD+7tu9/neABHidBEmnqfF9L5/qbGsup7s8xYlqJqDpslQweDh8TNvySbLrNx/MInD6RdCa7JA3WgJxO8wHXcNGD1fXeDRUp0AAAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/6. Olinda, Marozia Italo/3. Italo.webp" alt="" class="hidden">
+                        <img src="media/6. Olinda, Marozia Italo/3. Italo.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/6-olinda-marozia-italo-3-italo-480.webp 480w, media/sized/6-olinda-marozia-italo-3-italo-960.webp 960w, media/sized/6-olinda-marozia-italo-3-italo-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADQBQCdASoYACQAPu1orlAppaQjJWzJMB2JYwDDNzBWAAGU+wipTfKaCSLXR+q4XO4dJcqYcLHgAP7s1o3gUwKhFx22Nv2LBLUEfvLsBPoY+Z2Yje6oxX6BWxFiMMwB9kHV5q1rK0C9Q668XaUMnnR64xTu3vz99quLbfVNq7Ilohn8yovJnWs6Gs2kIphhOCxBqbkkygersx54ZplGuZf694iMqdvCd7NxXy97zP1su0iFPHzlGYOy/K2fQRePrzBWCE6ALyYehuHcwcom6t2EgKsP32SACrYAAA==' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/6. Olinda, Marozia Italo/4. Italo,.webp" alt="" class="hidden">
+                        <img src="media/6. Olinda, Marozia Italo/4. Italo,.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/6-olinda-marozia-italo-4-italo-480.webp 480w, media/sized/6-olinda-marozia-italo-4-italo-960.webp 960w, media/sized/6-olinda-marozia-italo-4-italo-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBgCdASoYACQAPuVkp02pJaOiNVgIASAciWIAnTKEgahAAfQDjwfp2gzaegCpWO2DgzoBlsgTFaDmLGwAAP6tIStCQMPsQTqZeVb1Dir1AcbSnX1QLRPRjEAlHT2NkHwsEqIsFFIpVLUWZ8vmWXK52CRVkso8vp4JkO+zeYzJ43G2mjLOTldrU7llppUKV2wf07K8CFRwNAFKRWocBdjvUdBZjPde15zv7x42dVtU5TO4aqnFX59oz+wBAAAA' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -732,8 +966,11 @@ pablo.energy
             <div class="main-carousel">
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/7. ze sluipen zo naar binnen/2. Ze sluipen zo naar binnen kopie.webp" alt=""
-                             class="">
+                        <img src="media/7. ze sluipen zo naar binnen/2. Ze sluipen zo naar binnen kopie.webp" alt="" class="hidden is-portrait"
+                             width="1200" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/7-ze-sluipen-zo-naar-binnen-2-ze-sluipen-zo-naar-binnen-kopie-480.webp 480w, media/sized/7-ze-sluipen-zo-naar-binnen-2-ze-sluipen-zo-naar-binnen-kopie-960.webp 960w, media/sized/7-ze-sluipen-zo-naar-binnen-2-ze-sluipen-zo-naar-binnen-kopie-1200.webp 1200w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADQBACdASoYACAAPu1qrFEppaQiqAqpMB2JYwC+SA93myjeJwizIb3Oylgu/y38YADOFN/CJgO1+0yNYwZwkUnAuXJ6u2jI27gHlxSQ2Tr/dJov/DWRH3xEFBr1cxMrY/g3Jla7kfXDUrUVyoNyYcVGttiVTFjDGBJZe1wCo4EX/t+snV6Cukg8OCKk6gzO51vKmReV+iI9CvOgiMQAAA==' width='24' height='32' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -742,8 +979,11 @@ pablo.energy
                         <h3>Ze sluipen zo naar binnen</h3>
                     </div>
                     <figure>
-                        <img src="media/7. ze sluipen zo naar binnen/1. Ze sluipen zo naar binnen 2.webp" alt=""
-                             class="hidden">
+                        <img src="media/7. ze sluipen zo naar binnen/1. Ze sluipen zo naar binnen 2.webp" alt="" class="is-portrait"
+                             width="1200" height="1600" loading="eager" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/7-ze-sluipen-zo-naar-binnen-1-ze-sluipen-zo-naar-binnen-2-480.webp 480w, media/sized/7-ze-sluipen-zo-naar-binnen-1-ze-sluipen-zo-naar-binnen-2-960.webp 960w, media/sized/7-ze-sluipen-zo-naar-binnen-1-ze-sluipen-zo-naar-binnen-2-1200.webp 1200w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwBQCdASoYACAAPu1irFAppSQisBgIATAdiWMAxnwRDla762WtB1M/CBAC9jB2oxVA4MiooM6qQAD+jc0esuxpVqYek4efn119IBXamDwTrMSnDkbu4Oh/51ZgjPeeSf0m4rLx1+urh/7FMlZbMnSfhpABxO6et7YmTB+lN/q/raAo3ldVzKrdWJxyVvSevVqazkrlj0rwq7UBuVrtVTa8LVJGCtI8fsLbvztdsFfL+1mYAAA=' width='24' height='32' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -768,8 +1008,11 @@ pablo.energy
             <div class="main-carousel">
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/8. good day big misstake/ A cat always lands on its feet.webp" alt=""
-                             class="">
+                        <img src="media/8. good day big misstake/ A cat always lands on its feet.webp" alt="" class="hidden is-portrait"
+                             width="1067" height="1600" loading="lazy" decoding="async"
+                             sizes="20vw" data-sizes-open="(max-width: 768px) 34vh, 20vw"
+                             srcset="media/sized/8-good-day-big-misstake-a-cat-always-lands-on-its-feet-480.webp 480w, media/sized/8-good-day-big-misstake-a-cat-always-lands-on-its-feet-960.webp 960w, media/sized/8-good-day-big-misstake-a-cat-always-lands-on-its-feet-1067.webp 1067w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBQCdASoYACQAPu1orE+ppaQiKrgMATAdiWUAzNANzb+9jRKxsGgHpRi6dtFe2LwZ7pgAAP7u+MmodrsLYUMkK7dr/UmjwzurqddChn73Qu09qraYLMT1sKFDQrBzl+a+7hycUuwzVGbeU263TA0Z7myxmIkLWgpb+sdMC1QfC93EZ/CRcLzHVX7QAAAA' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption>A cat always lands on its feet. 200x300x30</figcaption>
                     </figure>
                 </div>
@@ -778,13 +1021,21 @@ pablo.energy
                         <h3>A cat always lands on its feet</h3>
                     </div>
                     <figure>
-                        <img src="media/8. good day big misstake/1.  Model 1.webp" alt="" class="hidden">
+                        <img src="media/8. good day big misstake/1.  Model 1.webp" alt="" class="is-landscape"
+                             width="1600" height="1123" loading="eager" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/8-good-day-big-misstake-1-model-1-480.webp 480w, media/sized/8-good-day-big-misstake-1-model-1-960.webp 960w, media/sized/8-good-day-big-misstake-1-model-1-1440.webp 1440w, media/sized/8-good-day-big-misstake-1-model-1-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 17' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoYABEAPu1qrlCppaQiqAqpMB2JQBjPgZObsLaVg0WW6oAA/o8iTaJt3dSrVc/BXB7MwR/0RtGnkIqzXFnAAanxUezUEbb3g74yBxWBkceKoptBDIM4DusYyLSSmAuZoA67icwqFTInWKC56eUlMAAA' width='24' height='17' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption>model 1. 125x25x216</figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/8. good day big misstake/2  Model 1.webp" alt="" class="hidden">
+                        <img src="media/8. good day big misstake/2  Model 1.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1067" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/8-good-day-big-misstake-2-model-1-480.webp 480w, media/sized/8-good-day-big-misstake-2-model-1-960.webp 960w, media/sized/8-good-day-big-misstake-2-model-1-1440.webp 1440w, media/sized/8-good-day-big-misstake-2-model-1-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwBACdASoYABEAPu1wsFKppiSiqAgBMB2JYwC98TuBnfEwxsmTAK7VsVG3gteAAP7XNgJ82l8K0VHkmjNFF7iRljpQ1xGD9uFnIrcgPcFMzbS4WbbqWlb0rj6c89pDex34cWhQLYjdlLmrPUOtGxIAAAA=' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -822,13 +1073,21 @@ pablo.energy
                         <h3>A9</h3>
                     </div>
                     <figure>
-                        <img src="media/9. A9/1. A9.webp" alt="" class="">
+                        <img src="media/9. A9/1. A9.webp" alt="" class="is-landscape"
+                             width="1600" height="899" loading="eager" decoding="async"
+                             sizes="50vw" data-sizes-open="(max-width: 768px) 75vh, 50vw"
+                             srcset="media/sized/9-a9-1-a9-480.webp 480w, media/sized/9-a9-1-a9-960.webp 960w, media/sized/9-a9-1-a9-1440.webp 1440w, media/sized/9-a9-1-a9-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 13' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBdgA9gLADfbiEGp7MAA/oVWz8/i2VafPWyIZnDi1Z861oH9m/Fu+d6nNoRSvOlkB2nWrTUvlgJ6FaGvpEYPSSRpOLAk/eDBdxqm3xrvozDOBBj6MG/czyV/1lMGKZEJsWBOaEAAAA==' width='24' height='13' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/9. A9/2. A9.webp" alt="" class="hidden">
+                        <img src="media/9. A9/2. A9.webp" alt="" class="hidden is-landscape"
+                             width="1600" height="1061" loading="lazy" decoding="async"
+                             sizes="50vw" data-sizes-open="(max-width: 768px) 75vh, 50vw"
+                             srcset="media/sized/9-a9-2-a9-480.webp 480w, media/sized/9-a9-2-a9-960.webp 960w, media/sized/9-a9-2-a9-1440.webp 1440w, media/sized/9-a9-2-a9-1600.webp 1600w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdMoACaoWAeOTy0Yd3AAD+qks8tihTnCeNoe0ShsxyypPXiFc+rxK/t17mRWi9jzKyLyutbhyRJCiTiPrQgoKxswkTcNU3Qe+5SvPL6KBEWolkcvgh+gwAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -842,24 +1101,20 @@ pablo.energy
                 </div>
                 <div class="col-Right">
                     <p>Amsterdam is changing. Amsterdam has been changing
-                        for some time now. It seems as if a gigantic cleaning truck
-                        from the municipality is passing over it, leaving the smell of
-                        gentrification behind. As if they continue to polish the streets
-                        until there are no autonomous bricks left. Together with
-                        Cesare Botti and Max Kessel, I organized an exposition in a
-                        big space underneath a bridge next to the A9 in the Bijlmer.
-                        The Bijlmer was built as a utopia for modern people in the
-                        1960s and was part of the Dutch architectural movement
-                        structuralism. The high-rise apartment buildings shared a
-                        communal garden and people would meet on the lawns.
-                        However, when it was offered, people stayed away, so it was
-                        squatted by the Surinamese community who were kept out of
-                        homes elsewhere.</p>
-                    <p>The Bijlmer is a neighborhood that is currently undergoing
-                        major changes due to gentrifi cation. Under the two rotating
-                        elements of the cleaning truck, I drew a fi ctional map of the
-                        Bijlmer with plaster. Which could not be wiped clean by the
-                        rapid change of time. In the gaps of the unplanned, a new
+                        for some time now. It seems as if a gigantic cleaning truck from the municipality is passing
+                        over it, leaving the smell of gentrification behind. As if they continue to polish the streets
+                        until there are no autonomous bricks left. Together with Cesare Botti and Max Kessel, I
+                        organized an exposition in a big space underneath a bridge next to the A9 in the Bijlmer.The
+                        Bijlmer was built as a utopia
+                        for modern people in the 1960s and was part of the Dutch architectural movement structuralism.
+                        The high-rise apartment buildings shared a communal garden and people would meet on the lawns.
+                        However, when it was offered, people stayed away, so it was squatted by the Surinamese community
+                        who were kept out of homes elsewhere.</p>
+                    <p>The Bijlmer is a neighborhood that is currently undergoingmajor changes due to gentrification.
+                        Under the two rotating elements of the cleaning truck, I
+                        drew a fictional map of the Bijlmer with plaster. Which could
+                        not be wiped clean by the rapid change of time. In the gaps of
+                        the unplanned, a new
                         kind of way of life emerges.</p>
                 </div>
             </div>
@@ -869,7 +1124,11 @@ pablo.energy
             <div class="main-carousel">
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/13. nieuw nederland/1 Nieuw Nederland.webp" alt="" class="">
+                        <img src="media/13. nieuw nederland/1 Nieuw Nederland.webp" alt="" class="hidden is-landscape"
+                             width="1281" height="863" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/13-nieuw-nederland-1-nieuw-nederland-480.webp 480w, media/sized/13-nieuw-nederland-1-nieuw-nederland-960.webp 960w, media/sized/13-nieuw-nederland-1-nieuw-nederland-1281.webp 1281w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoYABEAPu1mpU4ppaMiMBgMATAdiUATpmHQJf9NagasUMKa5JkjgAD+kH/Moo0+NJ/FBGxPLP5i/MHcYihSCIIojWbGbHQN5ODIRnJaheRtXGC+R3JBNWOlFMGbkgm4nA6tCYSMOCsXOAg/7QAAAA==' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -878,13 +1137,21 @@ pablo.energy
                         <h3>Nieuw Nederland</h3>
                     </div>
                     <figure>
-                        <img src="media/13. nieuw nederland/2. Nieuw Nederland.webp" alt="" class="hidden">
+                        <img src="media/13. nieuw nederland/2. Nieuw Nederland.webp" alt="" class="is-landscape"
+                             width="1281" height="863" loading="eager" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/13-nieuw-nederland-2-nieuw-nederland-480.webp 480w, media/sized/13-nieuw-nederland-2-nieuw-nederland-960.webp 960w, media/sized/13-nieuw-nederland-2-nieuw-nederland-1281.webp 1281w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABEAPu1irFAppSQisBgIATAdiUAXYAGy0nRWtI1q76W8LfwAAL5wP+6w4jml+oUE8R7Q+0Jud5jDsJV8HkE9Qbi+fDXcMFaL+XDLaP+UYI9dMFjnyGa2gqL+RfDY+UYB6Ejx//Y1+pVKdiWEMgIEMYElAAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
                 <div class="carousel-cell">
                     <figure>
-                        <img src="media/13. nieuw nederland/3. Nieuw Nederland.webp" alt="" class="hidden">
+                        <img src="media/13. nieuw nederland/3. Nieuw Nederland.webp" alt="" class="hidden is-landscape"
+                             width="1324" height="900" loading="lazy" decoding="async"
+                             sizes="45vw" data-sizes-open="(max-width: 768px) 75vh, 45vw"
+                             srcset="media/sized/13-nieuw-nederland-3-nieuw-nederland-480.webp 480w, media/sized/13-nieuw-nederland-3-nieuw-nederland-960.webp 960w, media/sized/13-nieuw-nederland-3-nieuw-nederland-1324.webp 1324w"
+                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABEAPu1qrlCppaQ1KAqqoB2JYgC7AAxoZ15W21TMa1rUcgAA/d412CNryGl7DmX1vUF0suTxQuE12Lkpo680ofVJY6gbxaAJh6QJ02APhDvMN5Eql1p9LMEkn5raEp0skgDmFOge+FPxK3KGqOndBoIzPyZ5pvMm4nkbekvuHDXDIVvAAAAA' width='24' height='16' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
                         <figcaption></figcaption>
                     </figure>
                 </div>
@@ -915,12 +1182,20 @@ pablo.energy
 
     <div id="about">
         <figure>
-            <img src="media/studio.webp" alt="">
-            <form class="newsletter" name="newsletter" action="" method="post" data-netlify="true">
-                <input type="email" name="email" placeholder="write your e-mail and" required
-                       aria-label="Email address">
-                <button type="submit">subscribe to my mailing list</button>
-            </form>
+            <img src="media/studio.webp" alt=""
+                 width="1024" height="1545" loading="lazy" decoding="async"
+                 sizes="(max-width: 768px) 100vw, 25vw"
+                 srcset="media/sized/studio-480.webp 480w, media/sized/studio-960.webp 960w, media/sized/studio-1024.webp 1024w"
+                 style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' preserveAspectRatio='none'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage href='data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBQCdASoYACUAPu1mqE2ppaOiMBqqqTAdiWkAACLZCZ6kvwOQ/1Usbh+a84QniLQ6Hw+nQAD+WZw4LsyEPIlPJbk5Q83RVGN+hIe0fxigtUqNlaPJCxE7/wQhjIlK+j9eY3NCDxn+x5rEjfTdwQ6yovPZ28IAWfIzTwUK3mDZ8TjcqRk8qS+GaH+KADY8UcHuypyUc05GbgIw9KPSnqwAAAA=' width='24' height='36' preserveAspectRatio='none' filter='url(%23b)'/%3E%3C/svg%3E&quot;)">
+            <div class="credits">
+                <h6>Credits</h6>
+                <div class="hidden-credits">
+                    <p>Design+Code by <a href="https://pablo.energy/">Pablo Moreno</a></p>
+                    <p>Font for titles is <a href="https://velvetyne.fr/fonts/anthony/">Anthony</a>, thanks Velvetyne
+                    </p>
+                </div>
+                <p>All rights reserved. © Jette Kelholt, 2026</p>
+            </div>
         </figure>
         <div class="col-Left">
             <div>
@@ -940,12 +1215,18 @@ pablo.energy
                 dynamics between the neat and the clumsy, the temporary and the eternal, and the stable and
                 unstable are important parts of my work.
             </p>
+
+            <form class="newsletter" name="newsletter" action="" method="post" data-netlify="true">
+                <input type="email" name="email" placeholder="write your e-mail and" required
+                       aria-label="Email address">
+                <button type="submit">subscribe to my mailing list</button>
+            </form>
         </div>
 
         <div class="col-right-about">
 
             <div>
-                <h3>Curently</h3>
+                <h3>Currently</h3>
                 <p>Residency at <a href="https://de-ateliers.nl/en/">De Ateliers</a>, Amsterdam</p>
                 <p>Show at <a
                        href="https://iltriangoloartgallery.com/exhibitions/jette-kelholt-seamless">Triangolo</a>,
@@ -985,7 +1266,7 @@ pablo.energy
 
 
     <script src="/assets/js/flickity.pkgd.min.js"></script>
-    <script src="assets/js/index.js"></script>
+    <script src="/assets/js/index.js"></script>
 
 </body>
 

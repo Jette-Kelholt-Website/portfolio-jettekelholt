@@ -1,6 +1,6 @@
 {
-  "name": "Portfolio",
-  "short_name": "Portfolio",
+  "name": "Jette Kelholt",
+  "short_name": "Jette K.",
   "icons": [
     {
       "src": "/assets/favicon/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#ececec",
+  "background_color": "#ececec",
   "display": "standalone"
 }
