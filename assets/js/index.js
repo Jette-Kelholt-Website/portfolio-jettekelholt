@@ -48,6 +48,26 @@ if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', setViewportHeightUnit);
 }
 
+// IPHONE FIXED ELEMENTS - after the body scroll lock, iOS Safari can leave fixed
+// elements at a stale offset when the toolbar resizes (seen on the name after
+// closing the first project); toggling position makes it place them again
+function refreshFixedElements() {
+    document.querySelectorAll('.info, nav, .nav-close').forEach(function (el) {
+        el.style.position = 'absolute';
+        el.offsetHeight;
+        el.style.position = '';
+    });
+}
+
+if (isMobile) {
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', function () {
+            requestAnimationFrame(refreshFixedElements);
+        });
+    }
+    window.addEventListener('scrollend', refreshFixedElements);
+}
+
 
 // -------------------------------------------------------------------------
 // 2. COVER & TITLE - each closed project's cover image and its vertical title
@@ -225,7 +245,7 @@ function resizeCarouselAfterTransition(carousel) {
     if (!carousel || !carousel.flkty) return;
     var flkty = carousel.flkty;
     var settled = false;
-    var fallback = setTimeout(resize, 850);
+    var fallback = setTimeout(resize, projectTransitionMs() + 50);
     function resize() {
         if (settled) return;
         settled = true;
@@ -260,6 +280,53 @@ function setCarouselDraggable(carousel, draggable) {
 // -------------------------------------------------------------------------
 
 var lockedScrollY = 0;
+
+// --transition-project in ms (see VARIABLES in index.css)
+function projectTransitionMs() {
+    var value = getComputedStyle(document.documentElement).getPropertyValue('--transition-project');
+    return (parseFloat(value) || 1.2) * 1000;
+}
+
+// SMOOTH SCROLL - native smooth scroll is too quick and its speed can't be set,
+// so the page is eased over --transition-project with the same curve as the CSS
+var scrollTweenFrame = null;
+
+function easeSlow(t) {
+    // cubic-bezier(0.84, 0, 0.4, 1): solve x(s) = t, return y(s)
+    var lo = 0, hi = 1, s = t;
+    for (var i = 0; i < 20; i++) {
+        s = (lo + hi) / 2;
+        var x = 3 * (1 - s) * (1 - s) * s * 0.84 + 3 * (1 - s) * s * s * 0.4 + s * s * s;
+        if (x < t) lo = s; else hi = s;
+    }
+    return 3 * (1 - s) * s * s + s * s * s;
+}
+
+function stopScrollTween() {
+    cancelAnimationFrame(scrollTweenFrame);
+    scrollTweenFrame = null;
+}
+
+function scrollPageTo(top, instant) {
+    stopScrollTween();
+    if (instant) {
+        window.scrollTo({ top: top, behavior: 'instant' });
+        return;
+    }
+    var from = window.scrollY;
+    var duration = projectTransitionMs();
+    var start = null;
+    (function step(now) {
+        if (start === null) start = now;
+        var t = Math.min((now - start) / duration, 1);
+        window.scrollTo({ top: from + (top - from) * easeSlow(t), behavior: 'instant' });
+        scrollTweenFrame = t < 1 ? requestAnimationFrame(step) : null;
+        if (t === 1 && isMobile) refreshFixedElements();
+    })(performance.now());
+}
+
+window.addEventListener('touchstart', stopScrollTween, { passive: true });
+window.addEventListener('wheel', stopScrollTween, { passive: true });
 
 function lockPageScroll() {
     lockedScrollY = window.scrollY;
@@ -340,7 +407,7 @@ function openProject(project, opts) {
             history.pushState({ project: project.id }, '', '#' + project.id);
         }
     }
-    project.scrollIntoView({ block: 'start', behavior: opts.instant ? 'instant' : 'smooth' });
+    scrollPageTo(window.scrollY + project.getBoundingClientRect().top, opts.instant);
     lockScrollAfterScroll(project);
     resizeCarouselAfterTransition(project.querySelector('.main-carousel'));
     setCarouselDraggable(project.querySelector('.main-carousel'), true);
@@ -363,7 +430,7 @@ function closeProject(opts) {
         unlockPageScroll();
 
         if (!opts.instant && scrollBeforeOpen !== null) {
-            window.scrollTo({ top: scrollBeforeOpen, behavior: 'smooth' });
+            scrollPageTo(scrollBeforeOpen);
             scrollBeforeOpen = null;
         }
     }

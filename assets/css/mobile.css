@@ -41,12 +41,17 @@
         -webkit-writing-mode: vertical-lr;
         -ms-writing-mode: tb-lr;
         writing-mode: vertical-lr;
+        padding: calc(var(--base-space) - 0.2em);
     }
 
+    /* iOS Safari clips the italic glyphs to a line-height: 1 box; the span
+       gets 0.2em of room on every side, taken back from the button padding */
     .nav-close span {
         display: block;
         -webkit-writing-mode: vertical-lr;
         writing-mode: vertical-lr;
+        line-height: 1.2;
+        padding: 0.2em 0.1em;
     }
 
 
@@ -75,8 +80,10 @@
     }
 
     figcaption {
-        font-size: 60%;
-        padding: 0 var(--base-space);
+        font-size: 80%;
+        padding: calc(var(--base-space)/2) var(--base-space);
+        background-color: var(--color-background);
+        width: fit-content;
     }
 
 
@@ -98,7 +105,7 @@
     }
 
     .col-Left {
-        padding: 20px 50px calc(2*var(--base-space)) calc(2*var(--base-space));
+        padding: 40px 50px calc(2*var(--base-space)) calc(2*var(--base-space));
         grid-column: 1/13;
     }
 
@@ -123,7 +130,8 @@
         margin-bottom: var(--base-space);
     }
 
-    #about figure {
+    #about figure,
+    #about figure>div:not(.credits) {
         display: contents;
     }
 
@@ -152,8 +160,10 @@
     #about .credits {
         order: 3;
         grid-column: 1/13;
-        padding: 20px calc(2*var(--base-space)) calc(2*var(--base-space));
+        padding: 30px calc(2*var(--base-space)) calc(2*var(--base-space));
     }
+
+
 
     .no-desk {
         display: inherit;
@@ -169,6 +179,7 @@
         gap: 2px;
         flex-direction: column;
         width: 100%;
+        padding: 40px calc(2*var(--base-space));
     }
 
     .newsletter button,
