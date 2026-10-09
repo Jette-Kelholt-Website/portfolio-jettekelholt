@@ -74,6 +74,11 @@
         touch-action: none !important;
     }
 
+    figcaption {
+        font-size: 60%;
+        padding: 0 var(--base-space);
+    }
+
 
     /* 9. VERTICAL TITLE */
 
