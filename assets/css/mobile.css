@@ -43,6 +43,12 @@
         writing-mode: vertical-lr;
     }
 
+    .nav-close span {
+        display: block;
+        -webkit-writing-mode: vertical-lr;
+        writing-mode: vertical-lr;
+    }
+
 
     /* 7. WORKS */
 
