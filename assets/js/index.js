@@ -195,6 +195,17 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
     var flkty = new Flickity(elem, flickityOptions);
     elem.flkty = flkty;
 
+    // Mobile positions cells in px, so any later change in a cell's width
+    // (image decode, svh change, open/close) re-measures the strip
+    if (isMobile && window.ResizeObserver) {
+        var remeasureFrame = null;
+        var cellObserver = new ResizeObserver(function () {
+            cancelAnimationFrame(remeasureFrame);
+            remeasureFrame = requestAnimationFrame(function () { remeasureCarousel(flkty); });
+        });
+        flkty.cells.forEach(function (cell) { cellObserver.observe(cell.element); });
+    }
+
     function isLeftHalf(e) {
         return e.clientX < window.innerWidth / 2;
     }
@@ -711,14 +722,11 @@ syncWithUrl(true);
 
     var NAME = 400;
     var LETTERS = 500;
-    var STAGGER = 150; // beat between each visible project fading in
-    var PROJECT = 400; // pause after the last one, before everything grows
+    var STAGGER = 400;
+    var PROJECT = 1000;
     var MOVE = 1200;
-    var TOP = isMobile ? 0.3 : 0;
-    var GAP = isMobile ? .08 : 0;
-    var SHOW = isMobile ? 5 : 4;
-    var BOTTOM = 0;
-    var CENTER_NAME = false; // true: name starts centered at TOP and slides to its corner
+    var TOP = 0.25;
+    var GAP = 0.15;
 
     var projects = works.querySelectorAll('.project');
 
@@ -741,49 +749,29 @@ syncWithUrl(true);
     var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
     fontsReady.then(function () {
         var nameBox = name.getBoundingClientRect();
-        var worksTop = works.getBoundingClientRect().top;
         var projectTop = firstProject.getBoundingClientRect().top;
-        var dx = 0;
-        var dy = 0;
-        var nameBottom = nameBox.bottom;
-        if (CENTER_NAME) {
-            var nameY = window.innerHeight * TOP;
-            dx = window.innerWidth / 2 - (nameBox.left + nameBox.width / 2);
-            dy = nameY - (nameBox.top + nameBox.height / 2);
-            nameBottom = nameY + nameBox.height / 2;
-        }
-        var target = nameBottom + window.innerHeight * GAP;
-
-        // Shrink #works so the first SHOW projects fit between the name and
-        // the bottom of the screen; it scales from its top, so the first
-        // project's offset inside #works shrinks with it.
-        var lastShown = projects[Math.min(SHOW, projects.length) - 1];
-        var span = lastShown.getBoundingClientRect().bottom - projectTop;
-        var room = window.innerHeight * (1 - BOTTOM) - target;
-        var scale = Math.min(1, room / span);
-        var worksShift = target - worksTop - (projectTop - worksTop) * scale;
+        var dx = window.innerWidth / 2 - (nameBox.left + nameBox.width / 2);
+        var nameY = window.innerHeight * TOP;
+        var dy = nameY - (nameBox.top + nameBox.height / 2);
+        var worksShift = nameY + nameBox.height / 2 + window.innerHeight * GAP - projectTop;
 
         place(name, 'translate(' + dx + 'px, ' + dy + 'px)');
-        place(works, 'translateY(' + worksShift + 'px) scale(' + scale + ')');
+        place(works, 'translateY(' + worksShift + 'px)');
 
-        // The SHOW visible projects fade in one per beat; the ones below the
-        // fold come in with the last beat.
-        var shown = Math.min(SHOW, projects.length);
-        function reveal(i) {
-            var last = i === shown - 1;
-            for (var j = i; j < (last ? projects.length : i + 1); j++) projects[j].classList.add('is-revealed');
+        function reveal(from) {
+            for (var i = from; i < projects.length; i++) projects[i].classList.add('is-revealed');
         }
 
         var projectsAt = NAME;
-        var grownAt = projectsAt + (shown - 1) * STAGGER + PROJECT;
         root.classList.add('intro-in');
         setTimeout(function () { root.classList.add('intro-letters'); }, NAME);
-        for (var i = 0; i < shown; i++) setTimeout(reveal, projectsAt + i * STAGGER, i);
+        setTimeout(function () { projects[0].classList.add('is-revealed'); }, projectsAt);
+        setTimeout(function () { reveal(1); }, projectsAt + STAGGER);
         setTimeout(function () {
             name.style.transform = 'translate(0, 0)';
-            works.style.transform = 'translateY(0) scale(1)';
+            works.style.transform = 'translateY(0)';
             root.classList.add('intro-nav');
-        }, grownAt);
-        setTimeout(finish, grownAt + MOVE);
+        }, projectsAt + STAGGER + PROJECT);
+        setTimeout(finish, projectsAt + STAGGER + PROJECT + MOVE);
     });
 })();

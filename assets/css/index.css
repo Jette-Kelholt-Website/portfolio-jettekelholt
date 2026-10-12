@@ -431,6 +431,21 @@ body.is-project-open .info {
     aspect-ratio: 3 / 2;
 }
 
+/* The cell takes its width from its own height and the image's orientation,
+   so Flickity measures the same width whether or not the image has loaded */
+.carousel-cell:has(img.is-portrait) {
+    aspect-ratio: 2 / 3;
+}
+
+.carousel-cell:has(img.is-landscape) {
+    aspect-ratio: 3 / 2;
+}
+
+.carousel-cell:has(img.is-portrait, img.is-landscape) figure,
+.carousel-cell:has(img.is-portrait, img.is-landscape) img {
+    width: 100%;
+}
+
 .hidden {
     opacity: 0;
     transition: opacity var(--transition-fast);
@@ -636,7 +651,9 @@ figcaption {
 }
 
 .col-right-about p span {
-    font-family: var(--font-secondary);
+    /* font-family: var(--font-secondary); */
+    opacity: 0.5;
+    font-style: italic;
 }
 
 #about figure {
@@ -789,7 +806,6 @@ html.is-intro .intro-name {
 }
 
 html.is-intro #works {
-    transform-origin: top center;
     transition: transform 1s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
@@ -804,10 +820,6 @@ html.is-intro .intro-rest {
 
 html.is-intro.intro-letters .intro-rest {
     opacity: 1;
-}
-
-html.is-intro .project {
-    transition: opacity .5s ease;
 }
 
 html.is-intro .project:not(.is-revealed) {
