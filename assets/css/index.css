@@ -26,6 +26,7 @@
 
 :root {
     --vh: 1vh;
+    --vw: 1vw;
 
     --base-space: 6px;
 
@@ -71,6 +72,7 @@
    ------------------------------------------------------------------------- */
 
 html {
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
     overflow-anchor: none;
     background-color: var(--color-background);
@@ -344,12 +346,12 @@ body.is-project-open .info {
 }
 
 #a9 {
-    --h-project: calc((100vw - 2 * var(--base-space) - 1px) / 3);
+    --h-project: calc((var(--vw) * 100 - 2 * var(--base-space) - 1px) / 3);
 }
 
 .project {
     height: var(--h-project);
-    width: 100vw;
+    width: 100%;
     position: relative;
     transition: height var(--transition-project), opacity var(--transition-project);
 }
@@ -541,7 +543,7 @@ figcaption {
     bottom: 0;
     left: 0;
     z-index: 1;
-    width: 100vw;
+    width: 100%;
 
     height: calc(100vh - var(--h-project));
     display: grid;
