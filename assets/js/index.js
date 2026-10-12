@@ -712,7 +712,7 @@ syncWithUrl(true);
     var STAGGER = 400;
     var PROJECT = 1000;
     var MOVE = 1000;
-    var TOP = isMobile ? 0.15 : 0.15;
+    var TOP = isMobile ? 0.3 : 0.15;
     var GAP = isMobile ? .08 : .05;
     var SHOW = isMobile ? 5 : 4;
     var BOTTOM = 0;
