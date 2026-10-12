@@ -707,15 +707,16 @@ syncWithUrl(true);
         return;
     }
 
-    var NAME = 600;
+    var NAME = 400;
     var LETTERS = 500;
-    var STAGGER = 400;
-    var PROJECT = 1000;
-    var MOVE = 1000;
-    var TOP = isMobile ? 0.3 : 0.15;
-    var GAP = isMobile ? .08 : .05;
+    var STAGGER = 150; // beat between each visible project fading in
+    var PROJECT = 400; // pause after the last one, before everything grows
+    var MOVE = 1200;
+    var TOP = isMobile ? 0.3 : 0;
+    var GAP = isMobile ? .08 : 0;
     var SHOW = isMobile ? 5 : 4;
     var BOTTOM = 0;
+    var CENTER_NAME = false; // true: name starts centered at TOP and slides to its corner
 
     var projects = works.querySelectorAll('.project');
 
@@ -740,10 +741,16 @@ syncWithUrl(true);
         var nameBox = name.getBoundingClientRect();
         var worksTop = works.getBoundingClientRect().top;
         var projectTop = firstProject.getBoundingClientRect().top;
-        var dx = window.innerWidth / 2 - (nameBox.left + nameBox.width / 2);
-        var nameY = window.innerHeight * TOP;
-        var dy = nameY - (nameBox.top + nameBox.height / 2);
-        var target = nameY + nameBox.height / 2 + window.innerHeight * GAP;
+        var dx = 0;
+        var dy = 0;
+        var nameBottom = nameBox.bottom;
+        if (CENTER_NAME) {
+            var nameY = window.innerHeight * TOP;
+            dx = window.innerWidth / 2 - (nameBox.left + nameBox.width / 2);
+            dy = nameY - (nameBox.top + nameBox.height / 2);
+            nameBottom = nameY + nameBox.height / 2;
+        }
+        var target = nameBottom + window.innerHeight * GAP;
 
         // Shrink #works so the first SHOW projects fit between the name and
         // the bottom of the screen; it scales from its top, so the first
@@ -757,20 +764,24 @@ syncWithUrl(true);
         place(name, 'translate(' + dx + 'px, ' + dy + 'px)');
         place(works, 'translateY(' + worksShift + 'px) scale(' + scale + ')');
 
-        function reveal(from) {
-            for (var i = from; i < projects.length; i++) projects[i].classList.add('is-revealed');
+        // The SHOW visible projects fade in one per beat; the ones below the
+        // fold come in with the last beat.
+        var shown = Math.min(SHOW, projects.length);
+        function reveal(i) {
+            var last = i === shown - 1;
+            for (var j = i; j < (last ? projects.length : i + 1); j++) projects[j].classList.add('is-revealed');
         }
 
         var projectsAt = NAME;
+        var grownAt = projectsAt + (shown - 1) * STAGGER + PROJECT;
         root.classList.add('intro-in');
         setTimeout(function () { root.classList.add('intro-letters'); }, NAME);
-        setTimeout(function () { projects[0].classList.add('is-revealed'); }, projectsAt);
-        setTimeout(function () { reveal(1); }, projectsAt + STAGGER);
+        for (var i = 0; i < shown; i++) setTimeout(reveal, projectsAt + i * STAGGER, i);
         setTimeout(function () {
             name.style.transform = 'translate(0, 0)';
             works.style.transform = 'translateY(0) scale(1)';
             root.classList.add('intro-nav');
-        }, projectsAt + STAGGER + PROJECT);
-        setTimeout(finish, projectsAt + STAGGER + PROJECT + MOVE);
+        }, grownAt);
+        setTimeout(finish, grownAt + MOVE);
     });
 })();

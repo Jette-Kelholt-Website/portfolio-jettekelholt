@@ -804,6 +804,10 @@ html.is-intro.intro-letters .intro-rest {
     opacity: 1;
 }
 
+html.is-intro .project {
+    transition: opacity .5s ease;
+}
+
 html.is-intro .project:not(.is-revealed) {
     opacity: 0;
 }
