@@ -7,15 +7,16 @@
     1. SETUP                 breakpoint, theme color, --vh
     2. COVER & TITLE         each closed project's cover image and its vertical title
     3. CAROUSEL              Flickity setup, image orientation, re-measuring
-    4. PAGE SCROLL LOCK      page frozen while a project is open
-    5. OPEN / CLOSE PROJECT
-    6. NAME & INDEX          name top left, Works button, index links
-    7. NAV & BACK BUTTON
-    8. KEYBOARD              arrows and Esc
-    9. ABOUT                 studio image (mobile)
-   10. NEWSLETTER            email field sizing
-   11. URL SYNC              #project in the URL <-> open project
-   12. INTRO                 first-load animation (see INTRO in index.css)
+    4. PINCH ZOOM            two-finger zoom on an open project's image (mobile)
+    5. PAGE SCROLL LOCK      page frozen while a project is open
+    6. OPEN / CLOSE PROJECT
+    7. NAME & INDEX          name top left, Works button, index links
+    8. NAV & BACK BUTTON
+    9. KEYBOARD              arrows and Esc
+   10. ABOUT                 studio image (mobile)
+   11. NEWSLETTER            email field sizing
+   12. URL SYNC              #project in the URL <-> open project
+   13. INTRO                 first-load animation (see INTRO in index.css)
    ========================================================================= */
 
 
@@ -218,27 +219,31 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         flkty.cells.forEach(function (cell) { cellObserver.observe(cell.element); });
     }
 
-    function isLeftHalf(e) {
-        return e.clientX < window.innerWidth / 2;
+    // Desktop: click a half to go back or forward.
+    // Mobile moves by swiping only: tapping a half was confusing.
+    if (!isMobile) {
+        var isLeftHalf = function (e) {
+            return e.clientX < window.innerWidth / 2;
+        };
+
+        elem.addEventListener('click', function (e) {
+            var project = elem.closest('.project');
+            if (!project.classList.contains('is-open')) return;
+
+            e.preventDefault();
+            if (isCarouselStatic(flkty)) return;
+            if (isLeftHalf(e)) {
+                flkty.previous();
+            } else {
+                flkty.next();
+            }
+        }, true);
+
+        elem.addEventListener('mousemove', function (e) {
+            elem.classList.toggle('is-prev', isLeftHalf(e));
+            elem.classList.toggle('is-static', isCarouselStatic(flkty));
+        });
     }
-
-    elem.addEventListener('click', function (e) {
-        var project = elem.closest('.project');
-        if (!project.classList.contains('is-open')) return;
-
-        e.preventDefault();
-        if (isCarouselStatic(flkty)) return;
-        if (isLeftHalf(e)) {
-            flkty.previous();
-        } else {
-            flkty.next();
-        }
-    }, true);
-
-    elem.addEventListener('mousemove', function (e) {
-        elem.classList.toggle('is-prev', isLeftHalf(e));
-        elem.classList.toggle('is-static', isCarouselStatic(flkty));
-    });
 
 });
 
@@ -270,7 +275,7 @@ function resizeCarouselAfterTransition(carousel) {
     if (!carousel || !carousel.flkty) return;
     var flkty = carousel.flkty;
     var settled = false;
-    var fallback = setTimeout(resize, projectTransitionMs() + 50);
+    var fallback = setTimeout(resize, transitionMs('--transition-project') + 50);
     function resize() {
         if (settled) return;
         settled = true;
@@ -301,15 +306,103 @@ function setCarouselDraggable(carousel, draggable) {
 
 
 // -------------------------------------------------------------------------
-// 4. PAGE SCROLL LOCK - page frozen while a project is open
+// 4. PINCH ZOOM - two-finger zoom on an open project's image (mobile)
+// -------------------------------------------------------------------------
+
+// The image is copied into a fixed layer so the carousel viewport doesn't
+// clip it, and springs back on release. Flickity's drag is held still meanwhile.
+var pinch = null;
+
+function touchDistance(a, b) {
+    return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+}
+
+function touchMidpoint(a, b) {
+    return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+}
+
+function startPinch(e) {
+    var img = e.touches[0].target.closest('.carousel-cell img');
+    if (!img || !img.closest('.project.is-open')) return;
+
+    var rect = img.getBoundingClientRect();
+    var layer = document.createElement('img');
+    layer.className = 'pinch-zoom';
+    layer.src = img.currentSrc || img.src;
+    layer.alt = '';
+    layer.style.left = rect.left + 'px';
+    layer.style.top = rect.top + 'px';
+    layer.style.width = rect.width + 'px';
+    layer.style.height = rect.height + 'px';
+    document.body.appendChild(layer);
+    img.style.visibility = 'hidden';
+
+    var mid = touchMidpoint(e.touches[0], e.touches[1]);
+    pinch = {
+        img: img,
+        layer: layer,
+        startDistance: touchDistance(e.touches[0], e.touches[1]),
+        startMid: mid,
+        // point of the image under the fingers, kept under them while zooming
+        origin: { x: mid.x - rect.left, y: mid.y - rect.top }
+    };
+}
+
+function movePinch(e) {
+    var scale = Math.min(Math.max(touchDistance(e.touches[0], e.touches[1]) / pinch.startDistance, 1), 4);
+    var mid = touchMidpoint(e.touches[0], e.touches[1]);
+    var x = mid.x - pinch.startMid.x + pinch.origin.x * (1 - scale);
+    var y = mid.y - pinch.startMid.y + pinch.origin.y * (1 - scale);
+    pinch.layer.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + scale + ')';
+}
+
+function endPinch(e) {
+    if (!pinch || e.touches.length) return;
+    var ended = pinch;
+    pinch = null;
+    ended.layer.classList.add('is-releasing');
+    ended.layer.style.transform = '';
+    setTimeout(function () {
+        ended.layer.remove();
+        ended.img.style.visibility = '';
+    }, transitionMs('--transition-fast'));
+}
+
+if (isMobile) {
+    document.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 2 && !pinch) startPinch(e);
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+        if (!pinch) return;
+        e.preventDefault();
+        if (e.touches.length >= 2) movePinch(e);
+    }, { passive: false });
+
+    document.addEventListener('touchend', endPinch);
+    document.addEventListener('touchcancel', endPinch);
+
+    // iOS Safari would also zoom the whole page
+    document.addEventListener('gesturestart', function (e) {
+        if (pinch) e.preventDefault();
+    });
+
+    // Flickity follows the first finger from window; stop it here, one step earlier
+    document.addEventListener('pointermove', function (e) {
+        if (pinch) e.stopPropagation();
+    }, true);
+}
+
+
+// -------------------------------------------------------------------------
+// 5. PAGE SCROLL LOCK - page frozen while a project is open
 // -------------------------------------------------------------------------
 
 var lockedScrollY = 0;
 
-// --transition-project in ms (see VARIABLES in index.css)
-function projectTransitionMs() {
-    var value = getComputedStyle(document.documentElement).getPropertyValue('--transition-project');
-    return (parseFloat(value) || 1.2) * 1000;
+// A --transition-* variable's duration in ms (see VARIABLES in index.css)
+function transitionMs(name) {
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) * 1000;
 }
 
 // SMOOTH SCROLL - native smooth scroll is too quick and its speed can't be set,
@@ -341,7 +434,7 @@ function scrollPageTo(top, instant) {
         return;
     }
     var from = window.scrollY;
-    var duration = projectTransitionMs();
+    var duration = transitionMs('--transition-project');
     var start = null;
     (function step(now) {
         if (start === null) start = now;
@@ -400,7 +493,7 @@ function lockScrollAfterScroll(project) {
 
 
 // -------------------------------------------------------------------------
-// 5. OPEN / CLOSE PROJECT
+// 6. OPEN / CLOSE PROJECT
 // -------------------------------------------------------------------------
 
 var scrollBeforeOpen = null;
@@ -520,7 +613,7 @@ function requestClose() {
 
 
 // -------------------------------------------------------------------------
-// 6. NAME & INDEX - name top left, Works button, index links
+// 7. NAME & INDEX - name top left, Works button, index links
 // -------------------------------------------------------------------------
 
 // INFO ON SCROLL
@@ -589,7 +682,7 @@ if (introName) introName.addEventListener('click', function () {
 
 
 // -------------------------------------------------------------------------
-// 7. NAV & BACK BUTTON
+// 8. NAV & BACK BUTTON
 // -------------------------------------------------------------------------
 
 document.addEventListener('touchstart', function () { }, { passive: true });
@@ -611,7 +704,7 @@ if (btnAboutEl) btnAboutEl.addEventListener('click', function (e) {
 
 
 // -------------------------------------------------------------------------
-// 8. KEYBOARD - arrows and Esc
+// 9. KEYBOARD - arrows and Esc
 // -------------------------------------------------------------------------
 
 function isTyping(e) {
@@ -656,7 +749,7 @@ document.addEventListener('keyup', function (e) {
 
 
 // -------------------------------------------------------------------------
-// 9. ABOUT - studio image (mobile)
+// 10. ABOUT - studio image (mobile)
 // -------------------------------------------------------------------------
 
 // ABOUT IMAGE (mobile)
@@ -671,7 +764,7 @@ if (aboutFigure) {
 
 
 // -------------------------------------------------------------------------
-// 10. NEWSLETTER - email field sizing
+// 11. NEWSLETTER - email field sizing
 // -------------------------------------------------------------------------
 
 var newsletterInput = document.querySelector('.newsletter input');
@@ -704,7 +797,7 @@ if (newsletterInput) {
 
 
 // -------------------------------------------------------------------------
-// 11. URL SYNC - #project in the URL <-> open project
+// 12. URL SYNC - #project in the URL <-> open project
 // -------------------------------------------------------------------------
 
 // URL <-> OPEN PROJECT
@@ -727,7 +820,7 @@ syncWithUrl(true);
 
 
 // -------------------------------------------------------------------------
-// 12. INTRO - first-load animation (see INTRO in index.css)
+// 13. INTRO - first-load animation (see INTRO in index.css)
 // -------------------------------------------------------------------------
 
 (function () {

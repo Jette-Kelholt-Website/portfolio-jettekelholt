@@ -44,8 +44,8 @@
         padding: calc(var(--base-space) - 0.2em);
     }
 
-    /* iOS Safari clips the italic glyphs to a line-height: 1 box; the span
-       gets 0.2em of room on every side, taken back from the button padding */
+    /* Room for the italic glyphs, which overhang a line-height: 1 box;
+       the span gets 0.2em on every side, taken back from the button padding */
     .nav-close span {
         display: block;
         -webkit-writing-mode: vertical-lr;
