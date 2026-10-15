@@ -196,27 +196,13 @@ nav a:hover {
     z-index: 1000;
     padding: calc(var(--base-space)*1) calc(var(--base-space)*1);
     font-style: italic;
-    font-weight: 400;
     font-family: var(--font-secondary);
-    color: var(--color-black);
-    background: none;
-    border: 0;
-    border-radius: 0;
-    -webkit-appearance: none;
-    appearance: none;
     font-size: var(--fs-main);
     line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
     transition: background-color var(--transition-fast), color var(--transition-fast),
         visibility var(--transition-project), translate var(--transition-project);
 
     margin: calc(2*var(--base-space));
-}
-
-.nav-close:hover {
-    background-color: var(--color-grey);
-    color: var(--color-black);
 }
 
 .nav-close:active,
@@ -488,6 +474,21 @@ figcaption {
 
 .project.is-open figure figcaption {
     opacity: 1;
+}
+
+
+/* Pinch zoom layer, created only on mobile (see PINCH ZOOM in index.js) */
+.pinch-zoom {
+    position: fixed;
+    z-index: 1001;
+    pointer-events: none;
+    object-fit: cover;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.pinch-zoom.is-releasing {
+    transition: transform var(--transition-fast);
 }
 
 

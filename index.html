@@ -94,7 +94,8 @@ pablo.energy
         <a href="#works" id="btnWorks">Works</a>
     </nav>
 
-    <button id="btnClose" class="nav-close" type="button"><span>Back</span></button>
+    <!-- A link, not a <button>: iOS Safari before 17.4 can't set vertical text inside a button -->
+    <a href="#" id="btnClose" class="nav-close" role="button"><span>Back</span></a>
 
     <div class="info">
         <h1 class="intro-name">J<span class="intro-rest">ette </span>K<span class="intro-rest">elholt</span></h1>
@@ -1227,7 +1228,8 @@ pablo.energy
                 <a href="https://www.instagram.com/jettekelholt/">@jettekelholt</a>
             </div>
 
-            <p>
+            <!-- data-nosnippet: Google shows the meta description instead of this paragraph -->
+            <p data-nosnippet>
                 I am a visual artist who uses found materials to form large-scale assemblages. Curious about what
                 lies underneath or in between the surface, I open up objects or spaces. The cavity that arises
                 contains the imagined pasts and futures. In some ways, the cavity is the story, as it holds all
