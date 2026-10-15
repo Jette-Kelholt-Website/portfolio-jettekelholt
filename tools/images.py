@@ -33,11 +33,12 @@ QUALITY = 80
 PLACEHOLDER_WIDTH = 24
 EAGER_PRIORITY = 2          # covers of the first N projects get fetchpriority="high"
 
-# Displayed width of a cover, as CSS sizes (height is --h-project = 30vw, crop
-# is 3:2 or 2:3). Open on mobile the height is 50svh (--h-project-open).
+# Displayed width of a cover, as CSS sizes (height is --h-project = 35vw, crop
+# is 3:2 or 2:3, so 52.5vw / 23.3vw). Open on mobile the height is 50svh
+# (--h-project-open). Change these together with --h-project in index.css.
 SIZES = {
-    'landscape': ('45vw', '(max-width: 768px) 75vh, 45vw'),
-    'portrait': ('20vw', '(max-width: 768px) 34vh, 20vw'),
+    'landscape': ('53vw', '(max-width: 768px) 75vh, 53vw'),
+    'portrait': ('24vw', '(max-width: 768px) 34vh, 24vw'),
 }
 SIZES_A9 = {'landscape': ('50vw', '(max-width: 768px) 75vh, 50vw')}
 SIZES_ABOUT = '(max-width: 768px) 100vw, 25vw'

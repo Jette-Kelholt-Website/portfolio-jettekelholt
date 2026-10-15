@@ -44,19 +44,18 @@
 
 }
 
-@media screen and (min-width: 0px) {
-    :root {
-        --fs-big: 24px;
-        --lh-big: 26px;
+:root {
+    --fs-big: 24px;
+    --lh-big: 26px;
 
-        --fs-main: 20px;
-        --lh-main: 26px;
+    --fs-main: 20px;
+    --lh-main: 26px;
 
-        --fs-small: 16px;
-        --lh-small: 20px;
+    --fs-small: 16px;
+    --lh-small: 20px;
 
-        --h-project: 35vw;
-    }
+    /* height of a closed project; tools/images.py derives the image sizes from it */
+    --h-project: 35vw;
 }
 
 @media screen and (min-width: 768px) {
@@ -73,7 +72,6 @@
 
 html {
     scrollbar-gutter: stable;
-    scroll-behavior: smooth;
     overflow-anchor: none;
     background-color: var(--color-background);
 }
@@ -121,6 +119,12 @@ a {
 a:hover {
     color: var(--color-black);
     background-color: var(--color-grey);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body.scroll-locked {
@@ -460,6 +464,11 @@ body.is-project-open .info {
     cursor: pointer !important;
 }
 
+.launcher:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: -2px;
+}
+
 .project.is-open .main-carousel {
     height: var(--h-project);
     cursor: e-resize !important;
@@ -535,9 +544,9 @@ figcaption {
     right: calc(100%);
 }
 
-.project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title {
+.project:not(.is-open) .carousel-cell:has(.launcher:hover) .vert-title,
+.project:not(.is-open) .carousel-cell:has(.launcher:focus-visible) .vert-title {
     opacity: 1;
-
 }
 
 .vert-title>* {
@@ -651,7 +660,6 @@ figcaption {
 }
 
 .col-right-about p span {
-    /* font-family: var(--font-secondary); */
     opacity: 0.5;
     font-style: italic;
 }
@@ -687,12 +695,6 @@ figcaption {
     display: none;
 }
 
-#about .credits h3 {
-    font-family: var(--font-primary);
-    font-style: normal;
-    color: var(--color-black);
-}
-
 .credits a {
     color: var(--color-dark);
 }
@@ -703,12 +705,11 @@ figcaption {
 
 .credits span:hover {
     background-color: var(--color-grey);
-    transition: all var(--transition-fast);
-
+    transition: background-color var(--transition-fast);
 }
 
-.no-desk {
-    display: none;
+.about-born {
+    color: var(--color-dark);
 }
 
 .contact {
@@ -727,10 +728,6 @@ figcaption {
     transition: border-color var(--transition-fast);
     width: fit-content;
     padding: calc(var(--base-space)/2) 0;
-}
-
-.newsletter:focus-within {
-    border-color: var(--color-black);
 }
 
 .newsletter input,
@@ -787,6 +784,13 @@ figcaption {
 }
 
 .newsletter button:hover {
+    color: var(--color-black);
+    background-color: var(--color-grey);
+}
+
+/* outline is off above, so keyboard focus gets the hover look instead */
+.newsletter input:focus-visible,
+.newsletter button:focus-visible {
     color: var(--color-black);
     background-color: var(--color-grey);
 }

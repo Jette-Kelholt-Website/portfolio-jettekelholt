@@ -90,13 +90,25 @@ function setStartingLauncher(project) {
     if (!(index >= 0 && index < cells.length)) index = 0;
 
     var titleDiv = project.querySelector('.vert-title');
+    var title = titleDiv ? titleDiv.textContent.trim() : project.id;
     var targetImg = cells[index].querySelector('img');
 
     cells.forEach(function (cell) {
         var img = cell.querySelector('img');
         if (!img) return;
-        img.classList.toggle('launcher', img === targetImg);
-        img.classList.toggle('hidden', img !== targetImg);
+        var isLauncher = img === targetImg;
+        img.classList.toggle('launcher', isLauncher);
+        img.classList.toggle('hidden', !isLauncher);
+        // the cover is the project's button: focusable, named, Enter/Space open it
+        if (isLauncher) {
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', 'Open ' + title);
+        } else {
+            img.removeAttribute('tabindex');
+            img.removeAttribute('role');
+            img.removeAttribute('aria-label');
+        }
     });
 
     if (titleDiv && targetImg) moveTitleTo(titleDiv, targetImg);
@@ -304,6 +316,8 @@ function projectTransitionMs() {
 // so the page is eased over --transition-project with the same curve as the CSS
 var scrollTweenFrame = null;
 
+var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 function easeSlow(t) {
     // cubic-bezier(0.84, 0, 0.4, 1): solve x(s) = t, return y(s)
     var lo = 0, hi = 1, s = t;
@@ -322,7 +336,7 @@ function stopScrollTween() {
 
 function scrollPageTo(top, instant) {
     stopScrollTween();
-    if (instant) {
+    if (instant || prefersReducedMotion.matches) {
         window.scrollTo({ top: top, behavior: 'instant' });
         return;
     }
@@ -429,6 +443,14 @@ function openProject(project, opts) {
 document.addEventListener('click', function (e) {
     var launcher = e.target.closest('.launcher');
     if (!launcher) return;
+    openProject(launcher.closest('.project'));
+});
+
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var launcher = e.target.closest && e.target.closest('.launcher');
+    if (!launcher || launcher.closest('.project.is-open')) return;
+    e.preventDefault();
     openProject(launcher.closest('.project'));
 });
 
@@ -592,45 +614,44 @@ if (btnAboutEl) btnAboutEl.addEventListener('click', function (e) {
 // 8. KEYBOARD - arrows and Esc
 // -------------------------------------------------------------------------
 
-document.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var carousel = document.querySelector('.project.is-open .main-carousel');
-    if (!carousel || !carousel.flkty) return;
-    if (isCarouselStatic(carousel.flkty)) return;
+function isTyping(e) {
+    return e.target.matches && e.target.matches('input, textarea, select, [contenteditable]');
+}
 
-    e.preventDefault();
-    if (e.key === 'ArrowLeft') {
-        carousel.flkty.previous();
-    } else {
-        carousel.flkty.next();
+function openNeighbourProject(current, step) {
+    var projects = Array.prototype.slice.call(document.querySelectorAll('#works .project'));
+    var target = projects[projects.indexOf(current) + step];
+    if (target) openProject(target);
+}
+
+document.addEventListener('keydown', function (e) {
+    var current = document.querySelector('#works .project.is-open');
+    if (!current || isTyping(e)) return;
+
+    if (e.key === 'Escape') {
+        if (e.repeat) return;
+        document.getElementById('btnClose').classList.add('is-pressed');
+        requestClose();
+        return;
     }
-});
 
-document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (!document.querySelector('.project.is-open')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
 
-    document.getElementById('btnClose').classList.add('is-pressed');
-    requestClose();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        var flkty = current.querySelector('.main-carousel').flkty;
+        if (!flkty || isCarouselStatic(flkty)) return;
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') flkty.previous();
+        else flkty.next();
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!e.repeat) openNeighbourProject(current, e.key === 'ArrowDown' ? 1 : -1);
+    }
 });
 
 document.addEventListener('keyup', function (e) {
     if (e.key !== 'Escape') return;
     document.getElementById('btnClose').classList.remove('is-pressed');
-});
-
-document.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var current = document.querySelector('#works .project.is-open');
-    if (!current) return;
-
-    e.preventDefault();
-    if (e.repeat) return;
-    var projects = Array.prototype.slice.call(document.querySelectorAll('#works .project'));
-    var target = projects[projects.indexOf(current) + (e.key === 'ArrowDown' ? 1 : -1)];
-    if (target) openProject(target);
 });
 
 
