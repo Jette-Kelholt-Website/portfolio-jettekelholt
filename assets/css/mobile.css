@@ -183,6 +183,13 @@
     .newsletter button {
         margin-top: 2px;
     }
+
+    /* stacked layout: full row, so the placeholder never gets clipped */
+    .newsletter input {
+        align-self: stretch;
+        width: 100%;
+        min-width: 0;
+    }
 }
 
 
@@ -224,5 +231,11 @@
 
     .newsletter {
         flex-direction: column;
+    }
+
+    .newsletter input {
+        align-self: stretch;
+        width: 100%;
+        min-width: 0;
     }
 }

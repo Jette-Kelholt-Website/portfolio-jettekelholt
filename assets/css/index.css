@@ -743,7 +743,9 @@ figcaption {
 .newsletter input {
     field-sizing: content;
     flex: 0 1 auto;
-    min-width: 0;
+    /* --fit-* are measured in index.js (11. NEWSLETTER) */
+    width: var(--fit-width, auto);
+    min-width: var(--fit-min-width, 0);
     -webkit-appearance: none;
     appearance: none;
     color: var(--color-dark);

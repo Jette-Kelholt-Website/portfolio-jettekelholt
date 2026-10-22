@@ -784,10 +784,10 @@ if (newsletterInput) {
 
     var fitNewsletterInput = function () {
         var placeholderWidth = measureText(newsletterInput.placeholder);
-        newsletterInput.style.minWidth = placeholderWidth + 'px';
+        newsletterInput.style.setProperty('--fit-min-width', placeholderWidth + 'px');
         if (supportsFieldSizing) return;
         var valueWidth = newsletterInput.value ? measureText(newsletterInput.value) : 0;
-        newsletterInput.style.width = Math.max(placeholderWidth, valueWidth) + 'px';
+        newsletterInput.style.setProperty('--fit-width', Math.max(placeholderWidth, valueWidth) + 'px');
     };
 
     if (!supportsFieldSizing) newsletterInput.addEventListener('input', fitNewsletterInput);
