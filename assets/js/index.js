@@ -184,6 +184,21 @@ function classifyOrientation(img) {
 
 document.querySelectorAll('.carousel-cell img').forEach(classifyOrientation);
 
+// HIDDEN IMAGES - kept out of the first load by index.css. Desktop loads them
+// once the page is in, so an open project shows them straight away; mobile
+// opens at a bigger size and loads them then (see loadProjectImages)
+if (!isMobile) window.addEventListener('load', function () {
+    document.querySelectorAll('.project').forEach(function (project) {
+        project.classList.add('is-loadable');
+    });
+});
+
+// CELL ARIA - Flickity hides every cell but the selected one from screen
+// readers, but each cover is a focusable button, so cells stay visible
+Flickity.Cell.prototype.unselect = function () {
+    this.element.classList.remove('is-selected');
+};
+
 document.querySelectorAll('.main-carousel').forEach(function (elem) {
     var flickityOptions = {
         cellAlign: 'left',
@@ -207,6 +222,7 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
 
     var flkty = new Flickity(elem, flickityOptions);
     elem.flkty = flkty;
+    flkty.cells.forEach(function (cell) { cell.element.removeAttribute('aria-hidden'); });
 
     // Mobile positions cells in px, so any later change in a cell's width
     // (image decode, svh change, open/close) re-measures the strip
@@ -502,6 +518,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 // PROJECT IMAGES
 function loadProjectImages(project) {
+    project.classList.add('is-loadable');
     project.querySelectorAll('img').forEach(function (img) {
         if (img.dataset.sizesOpen) img.sizes = img.dataset.sizesOpen;
         img.loading = 'eager';
@@ -756,8 +773,11 @@ document.addEventListener('keyup', function (e) {
 var aboutFigure = document.querySelector('#about figure');
 
 if (aboutFigure) {
-    aboutFigure.querySelector('img').addEventListener('click', function () {
+    var aboutImg = aboutFigure.querySelector('img');
+    aboutImg.addEventListener('click', function () {
         if (!isMobile) return;
+        // full width once tapped, so it needs a bigger image (sizes set by tools/images.py)
+        if (aboutImg.dataset.sizesOpen) aboutImg.sizes = aboutImg.dataset.sizesOpen;
         aboutFigure.classList.toggle('is-expanded');
     });
 }
@@ -838,6 +858,7 @@ syncWithUrl(true);
     var LETTERS = 500;
     var STAGGER = 400;
     var PROJECT = 1000;
+    var PROJECT_ALONE = 700;    // when only the first project is on screen: the move overlaps the end of its fade
     var MOVE = 1200;
     var TOP = 0.25;
     var GAP = 0.15;
@@ -876,16 +897,21 @@ syncWithUrl(true);
             for (var i = from; i < projects.length; i++) projects[i].classList.add('is-revealed');
         }
 
+        // The next projects only get their own beat when they're on screen
+        // (mobile); otherwise (desktop) it would be a pause with nothing to see,
+        // so they fade in as everything moves up
+        var nextOnScreen = projects.length > 1 && projects[1].getBoundingClientRect().top < window.innerHeight;
         var projectsAt = NAME;
+        var moveAt = projectsAt + (nextOnScreen ? STAGGER + PROJECT : PROJECT_ALONE);
         root.classList.add('intro-in');
         setTimeout(function () { root.classList.add('intro-letters'); }, NAME);
         setTimeout(function () { projects[0].classList.add('is-revealed'); }, projectsAt);
-        setTimeout(function () { reveal(1); }, projectsAt + STAGGER);
+        setTimeout(function () { reveal(1); }, nextOnScreen ? projectsAt + STAGGER : moveAt);
         setTimeout(function () {
             name.style.transform = 'translate(0, 0)';
             works.style.transform = 'translateY(0)';
             root.classList.add('intro-nav');
-        }, projectsAt + STAGGER + PROJECT);
-        setTimeout(finish, projectsAt + STAGGER + PROJECT + MOVE);
+        }, moveAt);
+        setTimeout(finish, moveAt + MOVE);
     });
 })();

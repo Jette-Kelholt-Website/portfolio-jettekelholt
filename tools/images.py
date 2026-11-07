@@ -6,11 +6,11 @@ in index.html.
     python3 tools/images.py
 
 For each image:
-  - media/sized/<slug>-<width>.webp at 480/960/1440/1920px (never wider than
-    the original), skipped when already there
+  - media/sized/<slug>-<width>.webp at 240/480/960/1440/1920px (never wider
+    than the original), skipped when already there
   - a tiny blurred copy, inlined as the <img> background while it loads
   - the <img> tag rewritten: srcset, sizes, width/height, orientation class,
-    loading (covers eager, the rest lazy)
+    loading (covers of the first projects eager, the rest lazy)
 
 src keeps pointing at the original, so the script can run again after adding
 or replacing images (delete the old media/sized/<slug>-* files when replacing).
@@ -28,9 +28,10 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / 'index.html'
 OUT = ROOT / 'media' / 'sized'
-WIDTHS = [480, 960, 1440, 1920]
+WIDTHS = [240, 480, 960, 1440, 1920]
 QUALITY = 80
 PLACEHOLDER_WIDTH = 24
+EAGER_COVERS = 3            # covers of the first N projects load eager, the rest lazy
 EAGER_PRIORITY = 2          # covers of the first N projects get fetchpriority="high"
 
 # Displayed width of a cover, as CSS sizes (height is --h-project = 35vw, crop
@@ -41,7 +42,8 @@ SIZES = {
     'portrait': ('24vw', '(max-width: 768px) 34vh, 24vw'),
 }
 SIZES_A9 = {'landscape': ('50vw', '(max-width: 768px) 75vh, 50vw')}
-SIZES_ABOUT = '(max-width: 768px) 100vw, 25vw'
+# About image: 5 of 12 columns on mobile, full width once tapped (see ABOUT in index.js)
+SIZES_ABOUT = ('(max-width: 768px) 42vw, 25vw', '(max-width: 768px) 100vw, 25vw')
 
 
 def slug(path):
@@ -115,7 +117,7 @@ def main():
 
         if m.start() > about_at:
             attrs += [f'width="{i["w"]}" height="{i["h"]}" loading="lazy" decoding="async"',
-                      f'sizes="{SIZES_ABOUT}"']
+                      f'sizes="{SIZES_ABOUT[0]}" data-sizes-open="{SIZES_ABOUT[1]}"']
         else:
             pos, pid, cover_n = [p for p in projects if p[0] < m.start()][-1]
             count[pid] = count.get(pid, 0) + 1
@@ -123,8 +125,8 @@ def main():
             rank = [p[1] for p in projects].index(pid)
             closed, opened = (SIZES_A9 if pid == 'a9' else SIZES).get(orientation, SIZES[orientation])
             attrs[0] += f' class="{"" if is_cover else "hidden "}is-{orientation}"'
-            loading = 'loading="eager"' + (' fetchpriority="high"' if is_cover and rank < EAGER_PRIORITY else '') \
-                if is_cover else 'loading="lazy"'
+            loading = 'loading="eager"' + (' fetchpriority="high"' if rank < EAGER_PRIORITY else '') \
+                if is_cover and rank < EAGER_COVERS else 'loading="lazy"'
             attrs += [f'width="{i["w"]}" height="{i["h"]}" {loading} decoding="async"',
                       f'sizes="{closed}" data-sizes-open="{opened}"']
         attrs += [f'srcset="{i["srcset"]}"',

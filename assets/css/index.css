@@ -441,6 +441,13 @@ body.is-project-open .info {
     transition: opacity var(--transition-fast);
 }
 
+/* A closed project shows only its cover: the other images stay out of the
+   first load (display: none keeps lazy images from loading) until index.js
+   adds .is-loadable (see HIDDEN IMAGES and loadProjectImages) */
+.project:not(.is-loadable) .hidden {
+    display: none;
+}
+
 .project.is-open .hidden,
 .project.is-closing .hidden {
     opacity: 1;
@@ -718,6 +725,11 @@ figcaption {
     flex-direction: column;
 }
 
+/* 24px tall tap targets */
+.contact a {
+    padding: 2px 0;
+}
+
 
 /* -------------------------------------------------------------------------
    12. NEWSLETTER - subscribe form in #about
@@ -807,8 +819,10 @@ html.is-intro {
     overflow: hidden;
 }
 
+/* Fades start at 0.01, not 0: Chrome only counts content as painted (FCP/LCP)
+   once it's above 0, so from 0 the whole fade-in would count as load time */
 html.is-intro .intro-name {
-    opacity: 0;
+    opacity: 0.01;
     transition: opacity .6s ease, transform 1s cubic-bezier(0.84, 0, 0.4, 1);
 }
 
@@ -830,7 +844,7 @@ html.is-intro.intro-letters .intro-rest {
 }
 
 html.is-intro .project:not(.is-revealed) {
-    opacity: 0;
+    opacity: 0.01;
 }
 
 html.is-intro nav {
