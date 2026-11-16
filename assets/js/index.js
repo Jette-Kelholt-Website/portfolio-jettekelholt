@@ -1,10 +1,12 @@
 /* =========================================================================
    JETTE KELHOLT - index.js
-   Plain script (no modules), runs at the end of <body>, after Flickity.
+   Plain script (no modules), loaded after Flickity once the page has
+   painted (see the script at the end of index.html), so it can run before
+   or after the window load event: use afterLoad(), not a 'load' listener.
    Sections run top to bottom on load, so state used at load time
    (e.g. scrollBeforeOpen) is declared before URL SYNC opens a shared link.
 
-    1. SETUP                 breakpoint, theme color, --vh
+    1. SETUP                 breakpoint, --vh
     2. COVER & TITLE         each closed project's cover image and its vertical title
     3. CAROUSEL              Flickity setup, image orientation, re-measuring
     4. PINCH ZOOM            two-finger zoom on an open project's image (mobile)
@@ -16,22 +18,23 @@
    10. ABOUT                 studio image (mobile)
    11. NEWSLETTER            email field sizing
    12. URL SYNC              #project in the URL <-> open project
-   13. INTRO                 first-load animation (see INTRO in index.css)
+   13. INTRO                 (moved to the inline script at the end of index.html)
+   14. ANALYTICS             GoatCounter, once the page is in
    ========================================================================= */
 
 
 // -------------------------------------------------------------------------
-// 1. SETUP - breakpoint, theme color, --vh
+// 1. SETUP - breakpoint, --vh
 // -------------------------------------------------------------------------
 
+// (theme-color is set in the HTML and the manifest, same as --color-background)
 var isMobile = window.matchMedia('(max-width: 768px)').matches;
 
-// THEME COLOR
-var themeColorMeta = document.querySelector('meta[name="theme-color"]');
-
-var backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-background').trim();
-
-if (themeColorMeta && backgroundColor) themeColorMeta.setAttribute('content', backgroundColor);
+// Runs fn once the window has loaded, even if that already happened
+function afterLoad(fn) {
+    if (document.readyState === 'complete') setTimeout(fn, 0);
+    else window.addEventListener('load', fn);
+}
 
 // IPHONE HEIGHT
 function setViewportHeightUnit() {
@@ -82,6 +85,8 @@ function moveTitleTo(titleDiv, img) {
 }
 
 // MANUAL LAUNCHER FIGURE
+// The vertical title is placed separately (placeTitle), so that on load all
+// covers are set first and then measured in one go
 function setStartingLauncher(project) {
     var cells = project.querySelectorAll('.carousel-cell');
     if (!cells.length) return;
@@ -101,7 +106,10 @@ function setStartingLauncher(project) {
         img.classList.toggle('launcher', isLauncher);
         img.classList.toggle('hidden', !isLauncher);
         // the cover is the project's button: focusable, named, Enter/Space open it
+        // (alt is the title, from tools/images.py: an img with alt="" is presentational
+        // and can't also be a button)
         if (isLauncher) {
+            if (!img.getAttribute('alt')) img.setAttribute('alt', title);
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', 'Open ' + title);
@@ -113,7 +121,6 @@ function setStartingLauncher(project) {
     });
 
     if (titleDiv && targetImg) moveTitleTo(titleDiv, targetImg);
-    placeTitle(project);
 }
 
 document.querySelectorAll('.project').forEach(setStartingLauncher);
@@ -148,7 +155,7 @@ document.querySelectorAll('.project').forEach(function (project) {
     });
 });
 
-window.addEventListener('load', placeAllTitles);
+afterLoad(placeAllTitles);
 
 var placeTitlesFrame = null;
 
@@ -187,7 +194,7 @@ document.querySelectorAll('.carousel-cell img').forEach(classifyOrientation);
 // HIDDEN IMAGES - kept out of the first load by index.css. Desktop loads them
 // once the page is in, so an open project shows them straight away; mobile
 // opens at a bigger size and loads them then (see loadProjectImages)
-if (!isMobile) window.addEventListener('load', function () {
+if (!isMobile) afterLoad(function () {
     document.querySelectorAll('.project').forEach(function (project) {
         project.classList.add('is-loadable');
     });
@@ -199,7 +206,12 @@ Flickity.Cell.prototype.unselect = function () {
     this.element.classList.remove('is-selected');
 };
 
-document.querySelectorAll('.main-carousel').forEach(function (elem) {
+// Each carousel is set up in its own task (see SETUP ORDER below), so the page
+// never has one long task; one that's needed sooner is set up on the spot
+// (openProject). Before that it's a plain flex row that looks the same.
+function initCarousel(elem) {
+    if (!elem || elem.flkty) return;
+
     var flickityOptions = {
         cellAlign: 'left',
         contain: true,
@@ -261,7 +273,19 @@ document.querySelectorAll('.main-carousel').forEach(function (elem) {
         });
     }
 
-});
+    placeTitle(elem.closest('.project'));
+}
+
+// SETUP ORDER - in page order, one carousel per task
+(function () {
+    var pending = Array.prototype.slice.call(document.querySelectorAll('.main-carousel'));
+    (function next() {
+        var elem = pending.shift();
+        if (!elem) return;
+        initCarousel(elem);
+        setTimeout(next, 0);
+    })();
+})();
 
 // CAROUSEL CELL IMAGE HOVER
 document.querySelectorAll('.carousel-cell img').forEach(function (img) {
@@ -505,6 +529,8 @@ function lockScrollAfterScroll(project) {
         lockPageScroll();
     }
     window.addEventListener('scrollend', onScrollEnd);
+    // already there (an instant jump, e.g. a #project link): no scroll, so no scrollend
+    if (arrived()) lock();
 }
 
 
@@ -514,7 +540,7 @@ function lockScrollAfterScroll(project) {
 
 var scrollBeforeOpen = null;
 
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// (history.scrollRestoration is set to 'manual' by the script in <head>)
 
 // PROJECT IMAGES
 function loadProjectImages(project) {
@@ -525,16 +551,35 @@ function loadProjectImages(project) {
     });
 }
 
+// FOCUS - while a project is open the rest of the page is off screen behind
+// the scroll lock: inert keeps Tab and screen readers inside the open project
+// (and the Back button). Its cover isn't a button while it's open.
+function setRestInert(openProjectEl) {
+    document.querySelectorAll('#works .project, #about, .info, nav').forEach(function (el) {
+        el.inert = !!openProjectEl && el !== openProjectEl;
+    });
+    if (!openProjectEl) return;
+    var cover = openProjectEl.querySelector('.launcher');
+    if (cover) {
+        cover.removeAttribute('tabindex');
+        cover.removeAttribute('role');
+        cover.removeAttribute('aria-label');
+    }
+}
+
 // OPEN PROJECT
 function openProject(project, opts) {
     opts = opts || {};
     if (project.classList.contains('is-open')) return;
+
+    initCarousel(project.querySelector('.main-carousel'));
 
     var switching = !!document.querySelector('.project.is-open');
     if (!switching) scrollBeforeOpen = window.scrollY;
     if (switching) closeProject({ fromHistory: true, instant: true });
 
     project.classList.add('is-open');
+    setRestInert(project);
     document.body.classList.add('is-project-open');
     loadProjectImages(project);
     if (!opts.fromHistory) {
@@ -598,6 +643,7 @@ function closeProject(opts) {
             if (flkty && isMobile) {
                 flkty.select(0, false, true);
                 setStartingLauncher(openProject);
+                placeTitle(openProject);
             } else if (flkty && flkty.selectedIndex !== 0) {
                 openProject.classList.add('is-closing');
                 var closingProject = openProject;
@@ -605,18 +651,21 @@ function closeProject(opts) {
                     clearTimeout(fallback);
                     flkty.off('settle', reset);
                     setStartingLauncher(closingProject);
+                    placeTitle(closingProject);
                     closingProject.classList.remove('is-closing');
                 };
                 var fallback = setTimeout(reset, 400);
                 flkty.select(0);
             } else {
                 setStartingLauncher(openProject);
+                placeTitle(openProject);
             }
         } catch (err) {
             console.error('closeProject: failed to reset carousel', err);
         }
     });
     document.body.classList.remove('is-project-open');
+    setRestInert(null);
     unlockPageScroll();
 }
 
@@ -689,7 +738,10 @@ document.querySelectorAll('.index a').forEach(function (link) {
 
 var introName = document.querySelector('.intro-name');
 
-if (introName) introName.addEventListener('click', function () {
+// the name is a link to the page itself (for keyboards and agents); here it
+// closes everything and goes back to the top without reloading
+if (introName) introName.addEventListener('click', function (e) {
+    e.preventDefault();
     if (!isMobile && infoEl && window.scrollY > 0) infoEl.classList.add('is-name-held');
     setIndexOpen(false);
     closeProject({ instant: true });
@@ -811,8 +863,9 @@ if (newsletterInput) {
     };
 
     if (!supportsFieldSizing) newsletterInput.addEventListener('input', fitNewsletterInput);
-    fitNewsletterInput();
+    // measured once fonts are in, not during load: it's far below the fold
     if (document.fonts) document.fonts.ready.then(fitNewsletterInput);
+    else fitNewsletterInput();
 }
 
 
@@ -838,80 +891,32 @@ window.addEventListener('popstate', function () {
 
 syncWithUrl(true);
 
+// from here on index.js handles cover clicks (see the script at the end of index.html)
+window.jkReady = true;
+
+// a #project link jumped there instantly (script in <head>); smooth from now on
+document.documentElement.style.scrollBehavior = '';
+
 
 // -------------------------------------------------------------------------
-// 13. INTRO - first-load animation (see INTRO in index.css)
+// 13. INTRO - runs from the inline script at the end of index.html, not here:
+// it has to start with the first paint, and this file loads later
 // -------------------------------------------------------------------------
 
-(function () {
-    var root = document.documentElement;
-    if (!root.classList.contains('is-intro')) return;
-    var name = document.querySelector('.intro-name');
-    var works = document.getElementById('works');
-    var firstProject = works && works.querySelector('.project');
-    if (!name || !firstProject) {
-        root.classList.remove('is-intro');
-        return;
-    }
 
-    var NAME = 400;
-    var LETTERS = 500;
-    var STAGGER = 400;
-    var PROJECT = 1000;
-    var PROJECT_ALONE = 700;    // when only the first project is on screen: the move overlaps the end of its fade
-    var MOVE = 1200;
-    var TOP = 0.25;
-    var GAP = 0.15;
+// -------------------------------------------------------------------------
+// 14. ANALYTICS - GoatCounter, once the page is in
+// -------------------------------------------------------------------------
 
-    var projects = works.querySelectorAll('.project');
-
-    window.scrollTo(0, 0);
-
-    function place(el, transform) {
-        el.style.transition = 'none';
-        el.style.transform = transform;
-        el.offsetHeight;
-        el.style.transition = '';
-    }
-
-    function finish() {
-        root.classList.remove('is-intro', 'intro-in', 'intro-letters', 'intro-nav');
-        name.style.transform = '';
-        works.style.transform = '';
-        projects.forEach(function (project) { project.classList.remove('is-revealed'); });
-    }
-
-    var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-    fontsReady.then(function () {
-        var nameBox = name.getBoundingClientRect();
-        var projectTop = firstProject.getBoundingClientRect().top;
-        var dx = window.innerWidth / 2 - (nameBox.left + nameBox.width / 2);
-        var nameY = window.innerHeight * TOP;
-        var dy = nameY - (nameBox.top + nameBox.height / 2);
-        var worksShift = nameY + nameBox.height / 2 + window.innerHeight * GAP - projectTop;
-
-        place(name, 'translate(' + dx + 'px, ' + dy + 'px)');
-        place(works, 'translateY(' + worksShift + 'px)');
-
-        function reveal(from) {
-            for (var i = from; i < projects.length; i++) projects[i].classList.add('is-revealed');
-        }
-
-        // The next projects only get their own beat when they're on screen
-        // (mobile); otherwise (desktop) it would be a pause with nothing to see,
-        // so they fade in as everything moves up
-        var nextOnScreen = projects.length > 1 && projects[1].getBoundingClientRect().top < window.innerHeight;
-        var projectsAt = NAME;
-        var moveAt = projectsAt + (nextOnScreen ? STAGGER + PROJECT : PROJECT_ALONE);
-        root.classList.add('intro-in');
-        setTimeout(function () { root.classList.add('intro-letters'); }, NAME);
-        setTimeout(function () { projects[0].classList.add('is-revealed'); }, projectsAt);
-        setTimeout(function () { reveal(1); }, nextOnScreen ? projectsAt + STAGGER : moveAt);
-        setTimeout(function () {
-            name.style.transform = 'translate(0, 0)';
-            works.style.transform = 'translateY(0)';
-            root.classList.add('intro-nav');
-        }, moveAt);
-        setTimeout(finish, moveAt + MOVE);
-    });
-})();
+// Loaded after the load event so it never competes with the first images
+// (its own origin costs a full connection on a slow phone). Netlify's snippet
+// injection adds the same tag early in the page; while that's still switched
+// on, its tag is already here and this does nothing, so visits count once.
+afterLoad(function () {
+    if (document.querySelector('script[data-goatcounter]')) return;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.setAttribute('data-goatcounter', 'https://jettekelholt.goatcounter.com/count');
+    document.body.appendChild(script);
+});

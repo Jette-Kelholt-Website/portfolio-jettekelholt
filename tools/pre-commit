@@ -1,0 +1,5 @@
+#!/bin/sh
+# Git pre-commit hook: stops a commit whose inline CSS, CSP script hashes or
+# llms.txt don't match their sources (see tools/build.py). Install once with:
+#   ln -s ../../tools/pre-commit .git/hooks/pre-commit
+python3 tools/build.py --check || { echo "Commit stopped: run python3 tools/build.py, then git add."; exit 1; }

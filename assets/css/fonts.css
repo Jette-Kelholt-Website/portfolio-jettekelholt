@@ -1,6 +1,13 @@
+/* Anthony by Sun Young Oh, via Velvetyne - SIL Open Font License 1.1, see
+   ../fonts/anthony-velvetyne/OFL.txt. Anthony-latin.woff2 is Anthony.woff2 cut
+   down to Latin-1 and common punctuation, with the license text moved out of the
+   font into OFL.txt (34% smaller). Remade with fontTools:
+     pyftsubset Anthony.woff2 --flavor=woff2 --layout-features='*' --name-legacy \
+       --unicodes="U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+0178,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC" \
+       --name-IDs='0,1,2,3,4,5,6,14' --output-file=Anthony-latin.woff2 */
 @font-face {
     font-family: 'Anthony';
-    src: url('../fonts/anthony-velvetyne/Anthony.woff2') format('woff2'),
+    src: url('../fonts/anthony-velvetyne/Anthony-latin.woff2') format('woff2'),
         url('../fonts/anthony-velvetyne/Anthony.woff') format('woff');
     font-display: swap;
 }

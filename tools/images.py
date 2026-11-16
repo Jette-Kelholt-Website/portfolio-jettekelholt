@@ -8,9 +8,13 @@ in index.html.
 For each image:
   - media/sized/<slug>-<width>.webp at 240/480/960/1440/1920px (never wider
     than the original), skipped when already there
-  - a tiny blurred copy, inlined as the <img> background while it loads
+  - a placeholder, inlined as the <img> background while it loads: a tiny
+    blurred copy for the covers on the first screen, the average colour for
+    the rest (the blurred copies are ~1 KB each and barely compress; with them
+    all, the HTML no longer arrives in the first round trip)
   - the <img> tag rewritten: srcset, sizes, width/height, orientation class,
-    loading (covers of the first projects eager, the rest lazy)
+    loading (covers of the first projects eager, the rest lazy), alt (a cover
+    with no alt gets its project title: it's the project's button)
 
 src keeps pointing at the original, so the script can run again after adding
 or replacing images (delete the old media/sized/<slug>-* files when replacing).
@@ -31,8 +35,11 @@ OUT = ROOT / 'media' / 'sized'
 WIDTHS = [240, 480, 960, 1440, 1920]
 QUALITY = 80
 PLACEHOLDER_WIDTH = 24
-EAGER_COVERS = 3            # covers of the first N projects load eager, the rest lazy
+EAGER_COVERS = 2            # covers of the first N projects load eager, the rest lazy
+                            # (the 3rd shows only as a sliver on a phone: lazy keeps it from
+                            # competing with the first two)
 EAGER_PRIORITY = 2          # covers of the first N projects get fetchpriority="high"
+BLUR_COVERS = 2             # covers of the first N projects get a blurred placeholder, the rest a colour
 
 # Displayed width of a cover, as CSS sizes (height is --h-project = 35vw, crop
 # is 3:2 or 2:3, so 52.5vw / 23.3vw). Open on mobile the height is 50svh
@@ -64,7 +71,8 @@ def cwebp(src, dst, width, quality, extra=()):
 
 def widths_for(original_width):
     steps = [w for w in WIDTHS if w < original_width]
-    return steps + [min(original_width, WIDTHS[-1])]
+    last = min(original_width, WIDTHS[-1])
+    return steps + ([last] if last not in steps else [])
 
 
 def placeholder(src, w, h, name):
@@ -81,6 +89,15 @@ def placeholder(src, w, h, name):
     return 'data:image/svg+xml,' + quote(svg, safe=" /:=,;+'()")
 
 
+def average_colour(src, name):
+    tmp = OUT / f'.{name}-placeholder.webp'
+    cwebp(src, tmp, 1, 90)
+    ppm = subprocess.run(['dwebp', '-quiet', str(tmp), '-ppm', '-o', '-'],
+                         capture_output=True, check=True).stdout
+    tmp.unlink()
+    return '#' + ppm[-3:].hex()
+
+
 def process(src_rel):
     src = ROOT / src_rel
     w, h = dimensions(src)
@@ -91,7 +108,8 @@ def process(src_rel):
         if not dst.exists():
             cwebp(src, dst, width, QUALITY)
         sources.append(f'media/sized/{dst.name} {width}w')
-    return {'w': w, 'h': h, 'srcset': ', '.join(sources), 'placeholder': placeholder(src, w, h, name)}
+    return {'w': w, 'h': h, 'srcset': ', '.join(sources),
+            'placeholder': placeholder(src, w, h, name), 'colour': average_colour(src, name)}
 
 
 def main():
@@ -103,7 +121,8 @@ def main():
 
     projects = [(m.start(), m['id'], int(m['n'] or 1)) for m in
                 re.finditer(r'<div id="(?P<id>[^"]+)" class="project"(?: data-number-desktop="(?P<n>\d+)")?', page)]
-    about_at = page.index('<div id="about"')
+    titles = {pid: re.search(r'<h3>(.*?)</h3>', page[pos:])[1] for pos, pid, _ in projects}
+    about_at = re.search(r'<\w+ id="about"', page).start()
     count = {}
 
     def rewrite(m):
@@ -113,7 +132,8 @@ def main():
         alt = alt[1] if alt else ''
         orientation = 'portrait' if i['h'] > i['w'] else 'landscape'
         pad = indent + '     '
-        attrs = [f'src="{src}" alt="{alt}"']
+        attrs = [f'src="{src}"']
+        blurred = False
 
         if m.start() > about_at:
             attrs += [f'width="{i["w"]}" height="{i["h"]}" loading="lazy" decoding="async"',
@@ -124,13 +144,27 @@ def main():
             is_cover = count[pid] == cover_n
             rank = [p[1] for p in projects].index(pid)
             closed, opened = (SIZES_A9 if pid == 'a9' else SIZES).get(orientation, SIZES[orientation])
-            attrs[0] += f' class="{"" if is_cover else "hidden "}is-{orientation}"'
-            loading = 'loading="eager"' + (' fetchpriority="high"' if rank < EAGER_PRIORITY else '') \
-                if is_cover and rank < EAGER_COVERS else 'loading="lazy"'
-            attrs += [f'width="{i["w"]}" height="{i["h"]}" {loading} decoding="async"',
+            if is_cover and not alt:
+                alt = titles[pid]
+            blurred = is_cover and rank < BLUR_COVERS
+            # covers are .launcher from the start, so a click lands before index.js
+            # arrives (see the script at the end of index.html)
+            attrs[0] += f' class="{"launcher " if is_cover else "hidden "}is-{orientation}"'
+            # The first covers: fetched first, decoded in step with the page (async decoding
+            # can leave them out of the first frames), and timed (elementtiming) so the
+            # script loader at the end of index.html waits until they're on screen
+            if is_cover and rank < EAGER_PRIORITY:
+                loading = 'loading="eager" fetchpriority="high" elementtiming="cover"'
+            elif is_cover and rank < EAGER_COVERS:
+                loading = 'loading="eager" decoding="async"'
+            else:
+                loading = 'loading="lazy" decoding="async"'
+            attrs += [f'width="{i["w"]}" height="{i["h"]}" {loading}',
                       f'sizes="{closed}" data-sizes-open="{opened}"']
+        attrs[0] += f' alt="{alt}"'
         attrs += [f'srcset="{i["srcset"]}"',
-                  f'style="background-image: url(&quot;{html.escape(i["placeholder"], quote=False)}&quot;)"']
+                  f'style="background-image: url(&quot;{html.escape(i["placeholder"], quote=False)}&quot;)"'
+                  if blurred else f'style="background-color: {i["colour"]}"']
         return indent + '<img ' + ('\n' + pad).join(attrs) + '>'
 
     PAGE.write_text(re.sub(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', rewrite, page))

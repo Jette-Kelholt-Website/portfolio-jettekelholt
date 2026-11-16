@@ -15,7 +15,7 @@
    10. PROJECT TEXT    text under an open project; .col-Left/.col-Right are shared with #about
    11. ABOUT           #about section
    12. NEWSLETTER      subscribe form in #about
-   13. INTRO           first-load animation (see INTRO in index.js)
+   13. INTRO           first-load animation (see the intro script in index.html)
    14. REDUCED MOTION  nav and Back button swap instead of sliding
    ========================================================================= */
 
@@ -30,7 +30,12 @@
 
     --base-space: 6px;
 
-    --color-dark: rgba(0, 0, 0, 0.4);
+    /* secondary text: the lightest grey with 4.5:1 contrast on the background (WCAG AA) */
+    --color-dark: #666666;
+    /* behind an image while it loads */
+    --color-placeholder: rgba(0, 0, 0, 0.4);
+    /* a link inside grey text: 3:1 against --color-dark, so it reads as a link without an underline */
+    --color-link: #000000;
     --color-black: rgba(40, 40, 40, 1);
     --color-grey: rgba(204, 204, 204, 1);
     --color-background: #ececec;
@@ -256,7 +261,15 @@ body.is-project-open .info {
     white-space: nowrap;
     transition: opacity var(--transition-slow);
     width: fit-content;
-    cursor: pointer;
+}
+
+/* the name is a link back to the top (see NAME & INDEX in index.js) */
+.intro-name a {
+    color: inherit;
+}
+
+.intro-name a:hover {
+    background-color: transparent;
 }
 
 .intro-rest {
@@ -408,7 +421,7 @@ body.is-project-open .info {
     width: auto;
     -o-object-fit: cover;
     object-fit: cover;
-    background-color: var(--color-dark);
+    background-color: var(--color-placeholder);
     background-size: cover;
     background-position: center;
 }
@@ -512,6 +525,8 @@ figcaption {
    9. VERTICAL TITLE - project title beside the cover on hover
    ------------------------------------------------------------------------- */
 
+/* aria-hidden in the HTML: it repeats the project's h2 and the cover's label */
+
 .vert-title {
     transform: rotate(180deg);
     writing-mode: vertical-lr;
@@ -521,8 +536,8 @@ figcaption {
     gap: var(--base-space);
     overflow: hidden;
     box-sizing: border-box;
-    height: fit-content;
-    max-height: 100%;
+    /* full height of the cover beside it; the title sits at its bottom */
+    height: 100%;
     flex: none;
     width: auto;
     padding: calc(var(--base-space)*2) calc(var(--base-space)/2);
@@ -668,8 +683,11 @@ figcaption {
 }
 
 .col-right-about p span {
-    opacity: 0.5;
     font-style: italic;
+}
+
+.col-right-about p a {
+    color: var(--color-link);
 }
 
 #about figure {
@@ -704,11 +722,7 @@ figcaption {
 }
 
 .credits a {
-    color: var(--color-dark);
-}
-
-.credits a:hover {
-    color: var(--color-black);
+    color: var(--color-link);
 }
 
 .credits span:hover {
@@ -725,9 +739,9 @@ figcaption {
     flex-direction: column;
 }
 
-/* 24px tall tap targets */
+/* 24px tall tap targets, whatever the line height */
 .contact a {
-    padding: 2px 0;
+    padding: calc((24px - var(--lh-small)) / 2) 0;
 }
 
 
@@ -812,7 +826,7 @@ figcaption {
 
 
 /* -------------------------------------------------------------------------
-   13. INTRO - first-load animation (see INTRO in index.js)
+   13. INTRO - first-load animation (see the intro script at the end of index.html)
    ------------------------------------------------------------------------- */
 
 html.is-intro {

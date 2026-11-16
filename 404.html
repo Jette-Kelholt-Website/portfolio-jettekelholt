@@ -48,14 +48,13 @@ pablo.energy
 
     <!-- Fav Icon -->
     <link rel="icon" type="image/png" href="/assets/favicon/jk-favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon/jk-favicon.svg" />
     <link rel="shortcut icon" href="/assets/favicon/jk-favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/jk-apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Jette Kelholt" />
     <link rel="manifest" href="/assets/favicon/jk-site.webmanifest" />
 
     <!-- Absolute paths on purpose: this page is served at whatever (broken) URL was requested -->
-    <link rel="preload" href="/assets/fonts/anthony-velvetyne/Anthony.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/anthony-velvetyne/Anthony-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/zero.css">
     <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/index.css">
@@ -97,6 +96,19 @@ pablo.energy
         <p>this page doesn't exist, please visit</p>
         <a href="/">jettekelholt.com</a>
     </main>
+
+    <!-- GoatCounter, after load, unless Netlify's snippet injection already added it (as in
+         index.js, 14. ANALYTICS). After editing: python3 tools/build.py (hash in the CSP) -->
+    <script>
+        window.addEventListener('load', function () {
+            if (document.querySelector('script[data-goatcounter]')) return;
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://gc.zgo.at/count.js';
+            script.setAttribute('data-goatcounter', 'https://jettekelholt.goatcounter.com/count');
+            document.body.appendChild(script);
+        });
+    </script>
 
 </body>
 
