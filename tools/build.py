@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-BUILD - run after editing assets/css/*.css, an inline <script> in index.html
-or 404.html, or the projects / about in index.html.
+BUILD - run after editing assets/css/*.css or an inline <script> in index.html
+or 404.html, and last after tools/content.py and tools/images.py (the content).
 
     python3 tools/build.py            write index.html, _headers, llms.txt
     python3 tools/build.py --check    exit 1 if any of them is out of date

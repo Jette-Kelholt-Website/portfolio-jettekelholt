@@ -27,3 +27,7 @@
 
 /tools/*
   X-Robots-Tag: noindex
+
+# the page's source data (tools/content.py), public but not for search results
+/content/*
+  X-Robots-Tag: noindex

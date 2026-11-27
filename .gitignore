@@ -9,3 +9,6 @@ __tmp/
 
 # tools/images.py temp files
 media/sized/.*-placeholder.webp
+
+# python
+__pycache__/

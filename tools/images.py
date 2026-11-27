@@ -16,13 +16,19 @@ For each image:
     loading (covers of the first projects eager, the rest lazy), alt (a cover
     with no alt gets its project title: it's the project's button)
 
-src keeps pointing at the original, so the script can run again after adding
-or replacing images (delete the old media/sized/<slug>-* files when replacing).
-Needs cwebp (brew install webp); sips is built into macOS.
+src keeps pointing at the original, so the script can run again after adding,
+replacing or removing images: media/sized/manifest.json keeps a fingerprint of
+each original, so a replaced one (same name, new picture) gets new copies, and
+the copies of images no longer on the page are deleted.
+Needs cwebp and dwebp (brew install webp / apt install webp); sizes are read
+with sips (built into macOS) or, elsewhere, Pillow (pip install pillow).
 """
 import base64
+import hashlib
 import html
+import json
 import re
+import shutil
 import subprocess
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +38,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / 'index.html'
 OUT = ROOT / 'media' / 'sized'
+MANIFEST = OUT / 'manifest.json'
 WIDTHS = [240, 480, 960, 1440, 1920]
 QUALITY = 80
 PLACEHOLDER_WIDTH = 24
@@ -59,9 +66,17 @@ def slug(path):
 
 
 def dimensions(path):
-    out = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', str(path)],
-                         capture_output=True, text=True, check=True).stdout
-    return int(re.search(r'pixelWidth: (\d+)', out)[1]), int(re.search(r'pixelHeight: (\d+)', out)[1])
+    if shutil.which('sips'):
+        out = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', str(path)],
+                             capture_output=True, text=True, check=True).stdout
+        return int(re.search(r'pixelWidth: (\d+)', out)[1]), int(re.search(r'pixelHeight: (\d+)', out)[1])
+    from PIL import Image
+    with Image.open(path) as image:
+        return image.size
+
+
+def fingerprint(path):
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:16]
 
 
 def cwebp(src, dst, width, quality, extra=()):
@@ -98,26 +113,49 @@ def average_colour(src, name):
     return '#' + ppm[-3:].hex()
 
 
-def process(src_rel):
+def process(src_rel, known):
     src = ROOT / src_rel
+    if not src.exists():
+        raise SystemExit(f'index.html: {src_rel} not found')
     w, h = dimensions(src)
     name = slug(src_rel)
+    fp = fingerprint(src)
+    if known not in (None, fp):     # replaced: same name, new picture
+        for old in OUT.glob(f'{name}-*.webp'):
+            if re.fullmatch(rf'{re.escape(name)}-\d+\.webp', old.name):
+                old.unlink()
     sources = []
     for width in widths_for(w):
         dst = OUT / f'{name}-{width}.webp'
         if not dst.exists():
             cwebp(src, dst, width, QUALITY)
         sources.append(f'media/sized/{dst.name} {width}w')
-    return {'w': w, 'h': h, 'srcset': ', '.join(sources),
+    return {'w': w, 'h': h, 'srcset': ', '.join(sources), 'fingerprint': fp, 'name': name,
             'placeholder': placeholder(src, w, h, name), 'colour': average_colour(src, name)}
+
+
+def clean_up(info):
+    # sized copies of images that are no longer on the page
+    used = {i['name'] for i in info.values()}
+    removed = 0
+    for path in OUT.glob('*.webp'):
+        m = re.fullmatch(r'(.+)-\d+\.webp', path.name)
+        if m and m[1] not in used:
+            path.unlink()
+            removed += 1
+    return removed
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     page = PAGE.read_text()
     tags = list(re.finditer(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', page))
+    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    srcs = list(dict.fromkeys(t['src'] for t in tags))
     with ThreadPoolExecutor(max_workers=8) as pool:
-        info = dict(zip([t['src'] for t in tags], pool.map(process, [t['src'] for t in tags])))
+        info = dict(zip(srcs, pool.map(process, srcs, [manifest.get(s) for s in srcs])))
+    removed = clean_up(info)
+    MANIFEST.write_text(json.dumps({s: info[s]['fingerprint'] for s in sorted(info)}, indent=1) + '\n')
 
     projects = [(m.start(), m['id'], int(m['n'] or 1)) for m in
                 re.finditer(r'<div id="(?P<id>[^"]+)" class="project"(?: data-number-desktop="(?P<n>\d+)")?', page)]
@@ -168,7 +206,8 @@ def main():
         return indent + '<img ' + ('\n' + pad).join(attrs) + '>'
 
     PAGE.write_text(re.sub(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', rewrite, page))
-    print(f'{len(tags)} images, sized copies in {OUT.relative_to(ROOT)}')
+    print(f'{len(tags)} images, sized copies in {OUT.relative_to(ROOT)}'
+          + (f', {removed} unused copies deleted' if removed else ''))
 
 
 if __name__ == '__main__':

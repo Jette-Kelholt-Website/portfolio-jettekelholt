@@ -1,0 +1,7 @@
+# A Pages CMS save (its commit message says "via Pages CMS") changes only
+# content/ or media/: the GitHub Action (.github/workflows/build.yml) builds the
+# page from it and commits that, and Netlify deploys the Action's commit.
+# Skipping the save itself keeps it to one deploy per change.
+# (ignore: exit 0 skips the deploy, exit 1 goes ahead)
+[build]
+  ignore = "git log -1 --pretty=%B | grep -q 'via Pages CMS'"

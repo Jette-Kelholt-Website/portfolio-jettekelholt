@@ -1,0 +1,62 @@
+# Builds the page after a content change (Pages CMS saves, or content/ and
+# media/ edited by hand) and commits the result: index.html, the sized images,
+# _headers and llms.txt. Netlify deploys that commit (netlify.toml skips the
+# Pages CMS saves themselves, so there's one deploy per change, not two).
+name: Build site from content
+
+on:
+  push:
+    branches: [main, pages-cms]
+    paths:
+      - 'content/**'
+      - 'media/**'
+      - '!media/sized/**'
+      - 'tools/**'
+  workflow_dispatch:
+
+# one build at a time per branch; a save made during a build waits for it
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # the branch as it is now, not the commit that started this run: a queued
+      # run then builds on top of the previous run's commit
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install cwebp and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq webp
+          pip install --quiet pillow
+
+      - name: Build
+        run: |
+          python3 tools/content.py
+          python3 tools/images.py
+          python3 tools/build.py
+
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add -A index.html _headers llms.txt media/sized
+          if git diff --cached --quiet; then
+            echo 'Nothing changed'
+            exit 0
+          fi
+          git commit -m 'Build site from content'
+          git pull --rebase
+          git push

@@ -630,10 +630,10 @@ figcaption {
     color: var(--color-dark);
 }
 
+/* a plain block: the text comes from the CMS rich text, with links and italics inside
+   (as flex, each would be laid out as a separate piece) */
 .col-Right p {
     text-indent: calc(var(--base-space)*3);
-    align-items: end;
-    display: flex;
 }
 
 .col-Right p:first-of-type {
