@@ -1,178 +1,6 @@
 {
   "projects": [
     {
-      "title": "Seamless",
-      "anchor": "seamless",
-      "materials": "Aluminium, pipe, multilayer pipe, polycarbonate twin-wall sheet, steel, film roll, cinema roll, foamboard, foam, styrofoam, wood, pop rivets, costume, priest garment, corrugated plastic sheet, plastic, asphalt paint, cloth hangers, bolts and nuts, paverpol, arrow, epoxy, cheesecloth, needles, linofloor",
-      "place": "Teatro di San Luca, Triangolo, Cremona",
-      "year": "2026",
-      "text": "<p>Text by Dafne Gotink</p><p>Every space has a certain structure, with a certain logic. The structure of this space has been altered — what was below the floor, is over our heads; what was one, is now many; what was separate, is now united. Suddenly, everything is alive with possibility. What happens next? What kind of animals, beings, machines, are showing their open bellies? What is the meaning of that space inside them and what could it beget?</p><p>The artist found ten bags of costumes under the floor of an old theatre. Ten groups of costumes, each united in a bag, found an artist from above the ceiling. She undid their stitches and seams, laid the textile on the floor, upside down, inside out. These materials once served the storytellers, mostly by remaining invisible. Seams, film reels and coat hangers live outside of the limelight. That is a necessary part of the magic: not seeing the threads that hold the play together. The audience wants to be fooled for a little while, they paid for the illusion. That is, at least, the story I claim to tell here. Perhaps the costumes below the floor were simply waiting for their true purpose, merging into each other, ascending towards the ceiling. What if no one knows their story, except for them? Perhaps those actors wearing the costumes, impregnating the garment with the special chemical composition of nervous sweat in the darkness of the side wings, waiting for their cue, perhaps they were simply extras in the life of the garment, who would outlast them all. Would the materials still remember their lines?</p><p>Now we are below the fundament ourselves, and look up to these assemblies, these beings. To their insides, the seams, the open bellies of creatures made of found materials. The enablers of other people's storytelling, fertile and endowed with all that narrative potential, lifted to a new height. Ashes to ashes, dust to dust — in the old churches of the Netherlands, only the rich could afford to be buried inside the building, filling the floor with their tombstones. Perhaps they wanted to look up to God forever, and forgot how the poor would walk on them, looking down on them. What unites us is what we are made of: decaying material.</p><p>Grafting is a horticultural technique through which plant tissues can merge and live on as one: a branch of one plant will grow on an entirely different species, their vascular tissues united. Here we see that materials and stories can also graft unto one another, and live on as one — if you allow them to.</p><p>Mother Nature is said to abhor a vacuum. Wherever she senses an empty spot, something new shall grow. A plant, a nest full of young foxes, a network of fungi. Emptiness, in a sense, is full of life.</p><p>As you think of places emerging, you might also think of tunnels. Transitions from one place to another. You might think of the pupa, covering the caterpillar and uncovering the butterfly. The moment in between the one and the other; the unknown between two clearly defined stages. In the tunnel, it's dark. The entire known world falls away and you will come out different. Born anew. If we consider the story as continuous, the cavity becomes a place of options. All the maybe's and imagined futures. In some ways, the cavity is the story, as it holds all possible stories. Creating cavities is creating life.</p>",
-      "images": [
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0091.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0001.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0051.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0086.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0026.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0101.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0121.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0141.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0146.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0151.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0161.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0166.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0176.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0181.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0206.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0216.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0231.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0241.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0266.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0271.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0291.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0311.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0316.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0341.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0366.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0371.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0381.webp",
-          "cover": false,
-          "caption": "Photos by Michela Pedranti.",
-          "alt": ""
-        }
-      ]
-    },
-    {
       "title": "Deklination der Substantiva",
       "anchor": "deklination-der-substantiva",
       "materials": "Cards, Grammar card, JP drum, wood, lino, carpet, notice boards, two small cabinets, insulating fabric and carpet",
@@ -182,51 +10,155 @@
       "images": [
         {
           "image": "/media/1. Deklination der Substantiva/2. Photo, Mels van Zutphen.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         },
         {
           "image": "/media/1. Deklination der Substantiva/4.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/1. Deklination der Substantiva/3. Photo, Mels van Zutphen.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/1. Deklination der Substantiva/1. Photo, Mels van Zutphen.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/1. Deklination der Substantiva/5.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/1. Deklination der Substantiva/6.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/1. Deklination der Substantiva/7. Photo, Mels van Zutphen.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/1. Deklination der Substantiva/8.webp",
           "cover": false,
-          "caption": "Photos by Mels van Zutphen",
-          "alt": ""
+          "caption": "Photos by Mels van Zutphen"
+        }
+      ]
+    },
+    {
+      "title": "Seamless",
+      "anchor": "seamless",
+      "materials": "Aluminium, pipe, multilayer pipe, polycarbonate twin-wall sheet, steel, film roll, cinema roll, foamboard, foam, styrofoam, wood, pop rivets, costume, priest garment, corrugated plastic sheet, plastic, asphalt paint, cloth hangers, bolts and nuts, paverpol, arrow, epoxy, cheesecloth, needles, linofloor",
+      "place": "Teatro di San Luca, Triangolo, Cremona",
+      "year": "2026",
+      "text": "<p>Text by Dafne Gotink</p><p>Every space has a certain structure, with a certain logic. The structure of this space has been altered — what was below the floor, is over our heads; what was one, is now many; what was separate, is now united. Suddenly, everything is alive with possibility. What happens next? What kind of animals, beings, machines, are showing their open bellies? What is the meaning of that space inside them and what could it beget?</p><p>The artist found ten bags of costumes under the floor of an old theatre. Ten groups of costumes, each united in a bag, found an artist from above the ceiling. She undid their stitches and seams, laid the textile on the floor, upside down, inside out. These materials once served the storytellers, mostly by remaining invisible. Seams, film reels and coat hangers live outside of the limelight. That is a necessary part of the magic: not seeing the threads that hold the play together. The audience wants to be fooled for a little while, they paid for the illusion. That is, at least, the story I claim to tell here. Perhaps the costumes below the floor were simply waiting for their true purpose, merging into each other, ascending towards the ceiling. What if no one knows their story, except for them? Perhaps those actors wearing the costumes, impregnating the garment with the special chemical composition of nervous sweat in the darkness of the side wings, waiting for their cue, perhaps they were simply extras in the life of the garment, who would outlast them all. Would the materials still remember their lines?</p><p>Now we are below the fundament ourselves, and look up to these assemblies, these beings. To their insides, the seams, the open bellies of creatures made of found materials. The enablers of other people's storytelling, fertile and endowed with all that narrative potential, lifted to a new height. Ashes to ashes, dust to dust — in the old churches of the Netherlands, only the rich could afford to be buried inside the building, filling the floor with their tombstones. Perhaps they wanted to look up to God forever, and forgot how the poor would walk on them, looking down on them. What unites us is what we are made of: decaying material.</p><p>Grafting is a horticultural technique through which plant tissues can merge and live on as one: a branch of one plant will grow on an entirely different species, their vascular tissues united. Here we see that materials and stories can also graft unto one another, and live on as one — if you allow them to.</p><p>Mother Nature is said to abhor a vacuum. Wherever she senses an empty spot, something new shall grow. A plant, a nest full of young foxes, a network of fungi. Emptiness, in a sense, is full of life.</p><p>As you think of places emerging, you might also think of tunnels. Transitions from one place to another. You might think of the pupa, covering the caterpillar and uncovering the butterfly. The moment in between the one and the other; the unknown between two clearly defined stages. In the tunnel, it's dark. The entire known world falls away and you will come out different. Born anew. If we consider the story as continuous, the cavity becomes a place of options. All the maybe's and imagined futures. In some ways, the cavity is the story, as it holds all possible stories. Creating cavities is creating life.</p>",
+      "images": [
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0091.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0001.webp",
+          "cover": true
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0051.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0086.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0026.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0101.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0121.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0141.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0146.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0151.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0161.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0166.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0176.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0181.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0206.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0216.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0231.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0241.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0266.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0271.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0291.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0311.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0316.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0341.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0366.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0371.webp",
+          "cover": false
+        },
+        {
+          "image": "/media/0. Seamless/Seamless_Triangolo_0381.webp",
+          "cover": false,
+          "caption": "Photos by Michela Pedranti."
         }
       ]
     },
@@ -240,45 +172,32 @@
       "images": [
         {
           "image": "/media/2. graduation Rietveld/6. Untiteld.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/2. graduation Rietveld/7. Untiteld.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/2. graduation Rietveld/1 In case of emergency and A monument for failure.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         },
         {
           "image": "/media/2. graduation Rietveld/5. A monument for failure.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/2. graduation Rietveld/2 In case of emergency.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/2. graduation Rietveld/3. In case of emergency.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/2. graduation Rietveld/4. In case of emergency.webp",
           "cover": false,
-          "caption": "Photos by Franz Mueller Schmidt",
-          "alt": ""
+          "caption": "Photos by Franz Mueller Schmidt"
         }
       ]
     },
@@ -288,19 +207,15 @@
       "materials": "Isolation plat, two stones and two miniatures houses",
       "place": "Corner Inn; act 1",
       "year": "2025",
-      "text": "",
+      "text": "<p></p>",
       "images": [
         {
           "image": "/media/3. two Lovers/1. two lovers.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/3. two Lovers/2. two lovers.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         }
       ]
     },
@@ -314,27 +229,19 @@
       "images": [
         {
           "image": "/media/4. Dictionary of a Basement Condo/1 Dictionary of a basement condo.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/4. Dictionary of a Basement Condo/2. Dictionary of a basement condo.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         },
         {
           "image": "/media/4. Dictionary of a Basement Condo/3.Dictionary of a basement condo.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/4. Dictionary of a Basement Condo/4. Dictionary of a basement condo.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         }
       ]
     },
@@ -348,27 +255,19 @@
       "images": [
         {
           "image": "/media/5. traffic/1. Traffic.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/5. traffic/2. Traffic.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         },
         {
           "image": "/media/5. traffic/3. traffic.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/5. traffic/4. traffic.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         }
       ]
     },
@@ -382,27 +281,19 @@
       "images": [
         {
           "image": "/media/6. Olinda, Marozia Italo/1. Olinda and Marozia.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/6. Olinda, Marozia Italo/2. Olinda.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         },
         {
           "image": "/media/6. Olinda, Marozia Italo/3. Italo.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/6. Olinda, Marozia Italo/4. Italo,.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         }
       ]
     },
@@ -416,15 +307,11 @@
       "images": [
         {
           "image": "/media/7. ze sluipen zo naar binnen/2. Ze sluipen zo naar binnen kopie.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/7. ze sluipen zo naar binnen/1. Ze sluipen zo naar binnen 2.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         }
       ]
     },
@@ -438,21 +325,16 @@
       "images": [
         {
           "image": "/media/8. good day big misstake/ A cat always lands on its feet.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/8. good day big misstake/1.  Model 1.webp",
           "cover": true,
-          "caption": "model 1. 125x25x216",
-          "alt": ""
+          "caption": "model 1. 125x25x216"
         },
         {
           "image": "/media/8. good day big misstake/2  Model 1.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         }
       ]
     },
@@ -460,21 +342,16 @@
       "title": "A9",
       "anchor": "a9",
       "materials": "Plaster, wood, newspapers and motorcycles",
-      "place": "",
       "year": "2022",
       "text": "<p>Amsterdam is changing. Amsterdam has been changing for some time now. It seems as if a gigantic cleaning truck from the municipality is passing over it, leaving the smell of gentrification behind. As if they continue to polish the streets until there are no autonomous bricks left. Together with Cesare Botti and Max Kessel, I organized an exposition in a big space underneath a bridge next to the A9 in the Bijlmer.The Bijlmer was built as a utopia for modern people in the 1960s and was part of the Dutch architectural movement structuralism. The high-rise apartment buildings shared a communal garden and people would meet on the lawns. However, when it was offered, people stayed away, so it was squatted by the Surinamese community who were kept out of homes elsewhere.</p><p>The Bijlmer is a neighborhood that is currently undergoingmajor changes due to gentrification. Under the two rotating elements of the cleaning truck, I drew a fictional map of the Bijlmer with plaster. Which could not be wiped clean by the rapid change of time. In the gaps of the unplanned, a new kind of way of life emerges.</p>",
       "images": [
         {
           "image": "/media/9. A9/1. A9.webp",
-          "cover": true,
-          "caption": "",
-          "alt": ""
+          "cover": true
         },
         {
           "image": "/media/9. A9/2. A9.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         }
       ]
     },
@@ -482,21 +359,17 @@
       "title": "Nieuw Nederland",
       "anchor": "nieuw-nederland",
       "materials": "Podcast and bike tour with Collective Tij",
-      "place": "",
       "year": "2020",
       "text": "<p>With collective 'Tij I work together with Pam Sikkink and Talisa Harjono. In our project 'Nieuw Nederland' we investigated the consequences of climate change. What will the new coastline look like in 75 years? We followed the NAP line (Normal Amsterdam Level), which we saw as a metaphor for how vulnerable our country is if the sea levels continue to rise. To visualize this line we cycled 600 kilometers from Cadzand in Zeeland to Bad-Nieuweschans in Groningen on so called tall bikes along the new coastline of the Netherlands. During our route, we talked to the new residents of the coastline like a survivor of the flood disaster in 1956, the organizer of the Elfsteden tour, and many many farmers. We recorded all these conversations and turned them into a podcast consisting of 6 episodes. We also hoisted 14 flags to mark the new coastline.</p><p><a href=\"https://open.spotify.com/show/3guebAYx8JeQoLkS62sVaQ\">Listen to it on Spotify</a></p>",
       "images": [
         {
           "image": "/media/13. nieuw nederland/1 Nieuw Nederland.webp",
-          "cover": false,
-          "caption": "",
-          "alt": ""
+          "cover": false
         },
         {
           "image": "/media/13. nieuw nederland/2. Nieuw Nederland.webp",
           "cover": true,
-          "caption": "Photos by Nora Hazaz",
-          "alt": ""
+          "caption": "Photos by Nora Hazaz"
         }
       ]
     }
