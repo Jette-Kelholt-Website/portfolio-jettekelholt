@@ -46,7 +46,7 @@ content:
               message: Only lowercase letters, numbers and dashes
           - name: materials
             label: Materials
-            type: string
+            type: text
           - name: place
             label: Place
             type: string
@@ -114,7 +114,7 @@ content:
         label: Statement
         type: text
       - name: on_view
-        label: On view
+        label: false
         type: object
         fields:
           - name: heading
@@ -145,7 +145,7 @@ content:
                   regex: "^(https?://\\S+)?$"
                   message: A full web address, starting with https://
       - name: upcoming
-        label: Upcoming
+        label: false
         type: object
         fields:
           - name: heading
@@ -176,7 +176,7 @@ content:
                   regex: "^(https?://\\S+)?$"
                   message: A full web address, starting with https://
       - name: studies
-        label: Studies and Residencies
+        label: false
         type: object
         fields:
           - name: heading
@@ -207,7 +207,7 @@ content:
                   regex: "^(https?://\\S+)?$"
                   message: A full web address, starting with https://
       - name: exhibitions
-        label: Group Exhibitions
+        label: false
         type: object
         fields:
           - name: heading

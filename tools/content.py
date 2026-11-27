@@ -171,7 +171,9 @@ def render_project(p):
                      f'    </figure>\n'
                      f'</div>')
 
-    details = [p.get(k) for k in ('materials', 'place', 'year') if str(p.get(k) or '').strip()]
+    # one line each on the page, even if typed over several lines in the text box
+    details = [' '.join(str(p.get(k) or '').split()) for k in ('materials', 'place', 'year')]
+    details = [d for d in details if d]
     left = '\n'.join([f'<h2>{title}</h2>'] + [f'<p>{esc(d)}</p>' for d in details])
 
     right = '\n'.join(f'<p>{t}</p>' for t in rich_paragraphs(p.get('text')))
