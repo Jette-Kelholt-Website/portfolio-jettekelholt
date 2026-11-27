@@ -114,14 +114,14 @@ content:
         label: Statement
         type: text
       - name: on_view
-        label: List 1
+        label: On view
         type: object
         fields:
           - name: heading
-            label: Heading
+            label: false
             type: string
           - name: items
-            label: Items
+            label: false
             type: object
             list:
               collapsible:
@@ -132,27 +132,27 @@ content:
                 label: Title
                 type: string
                 required: true
+              - name: date
+                label: Date
+                type: string
+              - name: place
+                label: Place
+                type: string
               - name: link
                 label: Link
                 type: string
                 pattern:
                   regex: "^(https?://\\S+)?$"
                   message: A full web address, starting with https://
-              - name: place
-                label: Place
-                type: string
-              - name: date
-                label: Date
-                type: string
       - name: upcoming
-        label: List 2
+        label: Upcoming
         type: object
         fields:
           - name: heading
-            label: Heading
+            label: false
             type: string
           - name: items
-            label: Items
+            label: false
             type: object
             list:
               collapsible:
@@ -163,27 +163,27 @@ content:
                 label: Title
                 type: string
                 required: true
+              - name: date
+                label: Date
+                type: string
+              - name: place
+                label: Place
+                type: string
               - name: link
                 label: Link
                 type: string
                 pattern:
                   regex: "^(https?://\\S+)?$"
                   message: A full web address, starting with https://
-              - name: place
-                label: Place
-                type: string
-              - name: date
-                label: Date
-                type: string
       - name: studies
-        label: List 3
+        label: Studies and Residencies
         type: object
         fields:
           - name: heading
-            label: Heading
+            label: false
             type: string
           - name: items
-            label: Items
+            label: false
             type: object
             list:
               collapsible:
@@ -194,27 +194,27 @@ content:
                 label: Title
                 type: string
                 required: true
+              - name: date
+                label: Date
+                type: string
+              - name: place
+                label: Place
+                type: string
               - name: link
                 label: Link
                 type: string
                 pattern:
                   regex: "^(https?://\\S+)?$"
                   message: A full web address, starting with https://
-              - name: place
-                label: Place
-                type: string
-              - name: date
-                label: Date
-                type: string
       - name: exhibitions
-        label: List 4
+        label: Group Exhibitions
         type: object
         fields:
           - name: heading
-            label: Heading
+            label: false
             type: string
           - name: items
-            label: Items
+            label: false
             type: object
             list:
               collapsible:
@@ -225,15 +225,15 @@ content:
                 label: Title
                 type: string
                 required: true
+              - name: date
+                label: Date
+                type: string
+              - name: place
+                label: Place
+                type: string
               - name: link
                 label: Link
                 type: string
                 pattern:
                   regex: "^(https?://\\S+)?$"
                   message: A full web address, starting with https://
-              - name: place
-                label: Place
-                type: string
-              - name: date
-                label: Date
-                type: string

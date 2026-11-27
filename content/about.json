@@ -11,9 +11,9 @@
     "items": [
       {
         "title": "Seamless",
-        "link": "https://iltriangoloartgallery.com/exhibitions/jette-kelholt-seamless",
+        "date": "18 September to 19 December 2026",
         "place": "Triangolo, at Theater of San Luca",
-        "date": "18 September to 19 December 2026"
+        "link": "https://iltriangoloartgallery.com/exhibitions/jette-kelholt-seamless"
       }
     ]
   },
@@ -22,9 +22,9 @@
     "items": [
       {
         "title": "Amsterdam Art Week",
-        "link": "https://www.instagram.com/p/DfEa-FQCMI1/?xtok=MzRlODBiNWFlZA%3D%3D&srtk=MzRlODBiNWFlZA%3D%3D",
+        "date": "18 November 2026",
         "place": "with Triangolo at INDEBT",
-        "date": "18 November 2026"
+        "link": "https://www.instagram.com/p/DfEa-FQCMI1/?xtok=MzRlODBiNWFlZA%3D%3D&srtk=MzRlODBiNWFlZA%3D%3D"
       }
     ]
   },
@@ -33,27 +33,27 @@
     "items": [
       {
         "title": "De Ateliers",
-        "link": "",
+        "date": "2025-2027",
         "place": "Amsterdam",
-        "date": "2025-2027"
+        "link": ""
       },
       {
         "title": "Sense of urgency",
-        "link": "",
+        "date": "2024",
         "place": "Glasgow",
-        "date": "2024"
+        "link": ""
       },
       {
         "title": "IPIHAN",
-        "link": "",
+        "date": "2024",
         "place": "Wartenburg",
-        "date": "2024"
+        "link": ""
       },
       {
         "title": "Gerrit Rietveld Academie",
-        "link": "",
+        "date": "2018-2023",
         "place": "Amsterdam",
-        "date": "2018-2023"
+        "link": ""
       }
     ]
   },
@@ -62,111 +62,111 @@
     "items": [
       {
         "title": "cud series",
-        "link": "",
+        "date": "2026",
         "place": "Quatair",
-        "date": "2026"
+        "link": ""
       },
       {
         "title": "House of Day, House of Night",
-        "link": "",
+        "date": "2026",
         "place": "Woonhuis",
-        "date": "2026"
+        "link": ""
       },
       {
         "title": "Field Jacket",
-        "link": "",
+        "date": "2026",
         "place": "Tramhuis",
-        "date": "2026"
+        "link": ""
       },
       {
         "title": "Corner Inn; act 1",
-        "link": "",
+        "date": "2025",
         "place": "Tramhuis",
-        "date": "2025"
+        "link": ""
       },
       {
         "title": "De Nieuweling",
-        "link": "",
+        "date": "2024",
         "place": "Van Esteren museum",
-        "date": "2024"
+        "link": ""
       },
       {
         "title": "Kunstcorso",
-        "link": "",
+        "date": "2024",
         "place": "Parade door Amsterdam",
-        "date": "2024"
+        "link": ""
       },
       {
         "title": "What can I say, I miss my friend",
-        "link": "",
+        "date": "2024",
         "place": "Osdorp",
-        "date": "2024"
+        "link": ""
       },
       {
         "title": "Big Miss Steak",
-        "link": "",
+        "date": "2023",
         "place": "Kate",
-        "date": "2023"
+        "link": ""
       },
       {
         "title": "Big Art Rotterdam",
-        "link": "",
+        "date": "2023",
         "place": "",
-        "date": "2023"
+        "link": ""
       },
       {
         "title": "Graduation Show Gerrit Rietveld Academie",
-        "link": "",
+        "date": "2023",
         "place": "",
-        "date": "2023"
+        "link": ""
       },
       {
         "title": "Netjes",
-        "link": "",
+        "date": "2023",
         "place": "Tetterode",
-        "date": "2023"
+        "link": ""
       },
       {
         "title": "Tracking Traces",
-        "link": "",
+        "date": "2023",
         "place": "Tetterode",
-        "date": "2023"
+        "link": ""
       },
       {
         "title": "Missinglinks",
-        "link": "",
+        "date": "2022",
         "place": "When Site Lost the Plot",
-        "date": "2022"
+        "link": ""
       },
       {
         "title": "A9",
-        "link": "",
+        "date": "2022",
         "place": "Bijlmer",
-        "date": "2022"
+        "link": ""
       },
       {
         "title": "House Peace",
-        "link": "",
+        "date": "2021",
         "place": "Hotel Mokum",
-        "date": "2021"
+        "link": ""
       },
       {
         "title": "We are Warming Up",
-        "link": "",
+        "date": "2021",
         "place": "Tolhuistuin",
-        "date": "2021"
+        "link": ""
       },
       {
         "title": "Deep Storage",
-        "link": "",
+        "date": "2019",
         "place": "Bijlmer",
-        "date": "2019"
+        "link": ""
       },
       {
         "title": "All you can art",
-        "link": "",
+        "date": "2017",
         "place": "Kunsthall Rotterdam",
-        "date": "2017"
+        "link": ""
       }
     ]
   }
