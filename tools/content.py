@@ -16,7 +16,10 @@ all three after every content change.
 Only what's between the <!-- content:... --> comments in index.html is
 written: edit the content files, not those parts of the page.
 
-Rich text (project texts, list items) arrives as HTML from the CMS editor; only
+List items are plain fields (title, link, place, date) so the CMS can show
+their titles in the collapsed list.
+
+Rich text (project texts) arrives as HTML from the CMS editor; only
 paragraphs, links, bold, italic and underline are kept (headings and list
 items become paragraphs, images and tables are dropped), so a paste from
 elsewhere can't bring its styling or scripts into the page.
@@ -218,10 +221,14 @@ def render_about_left(about):
 
 
 def render_item(item, dates):
-    text = ' '.join(rich_paragraphs(item.get('text')))
-    date = esc(item.get('date'))
-    if not text:
+    # "title, place": the title is the link when there is one
+    title, link, place = esc(item.get('title')), str(item.get('link') or '').strip(), esc(item.get('place'))
+    if not title:
         return None
+    if re.match(r'^(https?:|mailto:)', link):
+        title = f'<a href="{attr(link)}">{title}</a>'
+    text = f'{title}, {place}' if place else title
+    date = esc(item.get('date'))
     if not date:
         return f'<p>{text}</p>'
     return f'<p><span>{date}</span> {text}</p>' if dates == 'before' else f'<p>{text} <span>{date}</span></p>'

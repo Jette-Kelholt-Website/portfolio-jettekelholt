@@ -28,7 +28,6 @@ content:
     fields:
       - name: projects
         label: Projects
-        description: In the order they appear on the site. Drag a project to move it.
         type: object
         list:
           collapsible:
@@ -40,34 +39,28 @@ content:
             type: string
             required: true
           - name: anchor
-            label: Web address
-            description: "The project's own link, jettekelholt.com/#this-name. Leave empty to make it from the title. Changing it breaks links people already have."
+            label: Web address (#name)
             type: string
             pattern:
               regex: "^[a-z0-9-]*$"
               message: Only lowercase letters, numbers and dashes
           - name: materials
             label: Materials
-            description: Optional. An empty line is left out.
             type: string
           - name: place
             label: Place
-            description: Optional.
             type: string
           - name: year
             label: Year
-            description: Optional.
             type: string
           - name: text
             label: Text
-            description: Optional. Shown when the project is open. Paragraphs, links, bold and italic; other formatting is left out.
             type: rich-text
             options:
               format: html
               media: false
           - name: images
             label: Images
-            description: "In the order of the slideshow. Drag an image to move it. JPG, PNG or WebP, about 2500 px on the long side."
             type: object
             list:
               collapsible:
@@ -81,16 +74,13 @@ content:
                 options:
                   path: media
               - name: cover
-                label: Cover
-                description: The image shown on the home page. Tick one per project; if none is ticked, the first image is the cover.
+                label: Cover (home page)
                 type: boolean
               - name: caption
                 label: Caption
-                description: Optional. Shown under the image when the project is open.
                 type: string
               - name: alt
-                label: Description (alt text)
-                description: "Optional, not shown: what's in the picture, for screen readers and search engines. The cover uses the title when this is empty."
+                label: Alt text
                 type: string
 
   - name: about
@@ -105,8 +95,7 @@ content:
         options:
           path: media
       - name: portrait_alt
-        label: Portrait description (alt text)
-        description: "Optional, not shown: what's in the picture."
+        label: Portrait alt text
         type: string
       - name: name
         label: Name
@@ -120,14 +109,12 @@ content:
         type: string
       - name: instagram
         label: Instagram
-        description: The account name, without the @.
         type: string
       - name: statement
         label: Statement
         type: text
       - name: on_view
         label: List 1
-        description: The first list (now "On view"). Dates go after the text.
         type: object
         fields:
           - name: heading
@@ -135,26 +122,30 @@ content:
             type: string
           - name: items
             label: Items
-            description: Drag an item to move it. A list with no items is left out.
             type: object
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.date}"
+                summary: "{fields.title}"
             fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: link
+                label: Link
+                type: string
+                pattern:
+                  regex: "^(https?://\\S+)?$"
+                  message: A full web address, starting with https://
+              - name: place
+                label: Place
+                type: string
               - name: date
                 label: Date
                 type: string
-              - name: text
-                label: Text
-                description: One line; select words to add a link.
-                type: rich-text
-                options:
-                  format: html
-                  media: false
       - name: upcoming
         label: List 2
-        description: The second list (now "Upcoming"). Dates go after the text.
         type: object
         fields:
           - name: heading
@@ -162,26 +153,30 @@ content:
             type: string
           - name: items
             label: Items
-            description: Drag an item to move it. A list with no items is left out.
             type: object
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.date}"
+                summary: "{fields.title}"
             fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: link
+                label: Link
+                type: string
+                pattern:
+                  regex: "^(https?://\\S+)?$"
+                  message: A full web address, starting with https://
+              - name: place
+                label: Place
+                type: string
               - name: date
                 label: Date
                 type: string
-              - name: text
-                label: Text
-                description: One line; select words to add a link.
-                type: rich-text
-                options:
-                  format: html
-                  media: false
       - name: studies
         label: List 3
-        description: The third list (now "Studies and Residencies"). Dates go before the text.
         type: object
         fields:
           - name: heading
@@ -189,26 +184,30 @@ content:
             type: string
           - name: items
             label: Items
-            description: Drag an item to move it. A list with no items is left out.
             type: object
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.date}"
+                summary: "{fields.title}"
             fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: link
+                label: Link
+                type: string
+                pattern:
+                  regex: "^(https?://\\S+)?$"
+                  message: A full web address, starting with https://
+              - name: place
+                label: Place
+                type: string
               - name: date
                 label: Date
                 type: string
-              - name: text
-                label: Text
-                description: One line; select words to add a link.
-                type: rich-text
-                options:
-                  format: html
-                  media: false
       - name: exhibitions
         label: List 4
-        description: The fourth list (now "Group Exhibitions"). Dates go before the text.
         type: object
         fields:
           - name: heading
@@ -216,20 +215,25 @@ content:
             type: string
           - name: items
             label: Items
-            description: Drag an item to move it. A list with no items is left out.
             type: object
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.date}"
+                summary: "{fields.title}"
             fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: link
+                label: Link
+                type: string
+                pattern:
+                  regex: "^(https?://\\S+)?$"
+                  message: A full web address, starting with https://
+              - name: place
+                label: Place
+                type: string
               - name: date
                 label: Date
                 type: string
-              - name: text
-                label: Text
-                description: One line; select words to add a link.
-                type: rich-text
-                options:
-                  format: html
-                  media: false

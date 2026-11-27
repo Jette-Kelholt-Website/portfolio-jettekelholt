@@ -10,8 +10,10 @@
     "heading": "On view",
     "items": [
       {
-        "date": "18 September to 19 December 2026",
-        "text": "<p><a href=\"https://iltriangoloartgallery.com/exhibitions/jette-kelholt-seamless\">Seamless</a>, Triangolo, at Theater of San Luca</p>"
+        "title": "Seamless",
+        "link": "https://iltriangoloartgallery.com/exhibitions/jette-kelholt-seamless",
+        "place": "Triangolo, at Theater of San Luca",
+        "date": "18 September to 19 December 2026"
       }
     ]
   },
@@ -19,8 +21,10 @@
     "heading": "Upcoming",
     "items": [
       {
-        "date": "18 November 2026",
-        "text": "<p><a href=\"https://www.instagram.com/p/DfEa-FQCMI1/?xtok=MzRlODBiNWFlZA%3D%3D&amp;srtk=MzRlODBiNWFlZA%3D%3D\">Amsterdam Art Week</a>, with Triangolo at INDEBT</p>"
+        "title": "Amsterdam Art Week",
+        "link": "https://www.instagram.com/p/DfEa-FQCMI1/?xtok=MzRlODBiNWFlZA%3D%3D&srtk=MzRlODBiNWFlZA%3D%3D",
+        "place": "with Triangolo at INDEBT",
+        "date": "18 November 2026"
       }
     ]
   },
@@ -28,20 +32,28 @@
     "heading": "Studies and Residencies",
     "items": [
       {
-        "date": "2025-2027",
-        "text": "<p>De Ateliers, Amsterdam</p>"
+        "title": "De Ateliers",
+        "link": "",
+        "place": "Amsterdam",
+        "date": "2025-2027"
       },
       {
-        "date": "2024",
-        "text": "<p>Sense of urgency, Glasgow</p>"
+        "title": "Sense of urgency",
+        "link": "",
+        "place": "Glasgow",
+        "date": "2024"
       },
       {
-        "date": "2024",
-        "text": "<p>IPIHAN, Wartenburg</p>"
+        "title": "IPIHAN",
+        "link": "",
+        "place": "Wartenburg",
+        "date": "2024"
       },
       {
-        "date": "2018-2023",
-        "text": "<p>Gerrit Rietveld Academie, Amsterdam</p>"
+        "title": "Gerrit Rietveld Academie",
+        "link": "",
+        "place": "Amsterdam",
+        "date": "2018-2023"
       }
     ]
   },
@@ -49,76 +61,112 @@
     "heading": "Group Exhibitions",
     "items": [
       {
-        "date": "2026",
-        "text": "<p>cud series, Quatair</p>"
+        "title": "cud series",
+        "link": "",
+        "place": "Quatair",
+        "date": "2026"
       },
       {
-        "date": "2026",
-        "text": "<p>House of Day, House of Night, Woonhuis</p>"
+        "title": "House of Day, House of Night",
+        "link": "",
+        "place": "Woonhuis",
+        "date": "2026"
       },
       {
-        "date": "2026",
-        "text": "<p>Field Jacket, Tramhuis</p>"
+        "title": "Field Jacket",
+        "link": "",
+        "place": "Tramhuis",
+        "date": "2026"
       },
       {
-        "date": "2025",
-        "text": "<p>Corner Inn; act 1, Tramhuis</p>"
+        "title": "Corner Inn; act 1",
+        "link": "",
+        "place": "Tramhuis",
+        "date": "2025"
       },
       {
-        "date": "2024",
-        "text": "<p>De Nieuweling, Van Esteren museum</p>"
+        "title": "De Nieuweling",
+        "link": "",
+        "place": "Van Esteren museum",
+        "date": "2024"
       },
       {
-        "date": "2024",
-        "text": "<p>Kunstcorso, Parade door Amsterdam</p>"
+        "title": "Kunstcorso",
+        "link": "",
+        "place": "Parade door Amsterdam",
+        "date": "2024"
       },
       {
-        "date": "2024",
-        "text": "<p>What can I say, I miss my friend, Osdorp</p>"
+        "title": "What can I say, I miss my friend",
+        "link": "",
+        "place": "Osdorp",
+        "date": "2024"
       },
       {
-        "date": "2023",
-        "text": "<p>Big Miss Steak, Kate</p>"
+        "title": "Big Miss Steak",
+        "link": "",
+        "place": "Kate",
+        "date": "2023"
       },
       {
-        "date": "2023",
-        "text": "<p>Big Art Rotterdam</p>"
+        "title": "Big Art Rotterdam",
+        "link": "",
+        "place": "",
+        "date": "2023"
       },
       {
-        "date": "2023",
-        "text": "<p>Graduation Show Gerrit Rietveld Academie</p>"
+        "title": "Graduation Show Gerrit Rietveld Academie",
+        "link": "",
+        "place": "",
+        "date": "2023"
       },
       {
-        "date": "2023",
-        "text": "<p>Netjes, Tetterode</p>"
+        "title": "Netjes",
+        "link": "",
+        "place": "Tetterode",
+        "date": "2023"
       },
       {
-        "date": "2023",
-        "text": "<p>Tracking Traces, Tetterode</p>"
+        "title": "Tracking Traces",
+        "link": "",
+        "place": "Tetterode",
+        "date": "2023"
       },
       {
-        "date": "2022",
-        "text": "<p>Missinglinks, When Site Lost the Plot</p>"
+        "title": "Missinglinks",
+        "link": "",
+        "place": "When Site Lost the Plot",
+        "date": "2022"
       },
       {
-        "date": "2022",
-        "text": "<p>A9, Bijlmer</p>"
+        "title": "A9",
+        "link": "",
+        "place": "Bijlmer",
+        "date": "2022"
       },
       {
-        "date": "2021",
-        "text": "<p>House Peace, Hotel Mokum</p>"
+        "title": "House Peace",
+        "link": "",
+        "place": "Hotel Mokum",
+        "date": "2021"
       },
       {
-        "date": "2021",
-        "text": "<p>We are Warming Up, Tolhuistuin</p>"
+        "title": "We are Warming Up",
+        "link": "",
+        "place": "Tolhuistuin",
+        "date": "2021"
       },
       {
-        "date": "2019",
-        "text": "<p>Deep Storage, Bijlmer</p>"
+        "title": "Deep Storage",
+        "link": "",
+        "place": "Bijlmer",
+        "date": "2019"
       },
       {
-        "date": "2017",
-        "text": "<p>All you can art, Kunsthall Rotterdam</p>"
+        "title": "All you can art",
+        "link": "",
+        "place": "Kunsthall Rotterdam",
+        "date": "2017"
       }
     ]
   }
