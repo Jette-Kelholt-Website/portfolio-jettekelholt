@@ -55,7 +55,8 @@ SIZES = {
     'landscape': ('53vw', '(max-width: 768px) 75vh, 53vw'),
     'portrait': ('24vw', '(max-width: 768px) 34vh, 24vw'),
 }
-SIZES_A9 = {'landscape': ('50vw', '(max-width: 768px) 75vh, 50vw')}
+# a project of exactly two landscape images is set to fit the screen (index.css), so ~50vw each
+SIZES_PAIR = {'landscape': ('50vw', '(max-width: 768px) 75vh, 50vw')}
 # About image: 5 of 12 columns on mobile, full width once tapped (see ABOUT in index.js)
 SIZES_ABOUT = ('(max-width: 768px) 42vw, 25vw', '(max-width: 768px) 100vw, 25vw')
 
@@ -163,6 +164,17 @@ def main():
     about_at = re.search(r'<\w+ id="about"', page).start()
     count = {}
 
+    def project_at(pos):
+        return [p for p in projects if p[0] < pos][-1]
+
+    # the projects of exactly two images, both landscape (see SIZES_PAIR)
+    orientations = {}
+    for t in tags:
+        if t.start() < about_at:
+            i = info[t['src']]
+            orientations.setdefault(project_at(t.start())[1], []).append(i['h'] > i['w'])
+    pairs = {pid for pid, portrait in orientations.items() if len(portrait) == 2 and not any(portrait)}
+
     def rewrite(m):
         src, indent = m['src'], m['indent']
         i = info[src]
@@ -177,11 +189,11 @@ def main():
             attrs += [f'width="{i["w"]}" height="{i["h"]}" loading="lazy" decoding="async"',
                       f'sizes="{SIZES_ABOUT[0]}" data-sizes-open="{SIZES_ABOUT[1]}"']
         else:
-            pos, pid, cover_n = [p for p in projects if p[0] < m.start()][-1]
+            pos, pid, cover_n = project_at(m.start())
             count[pid] = count.get(pid, 0) + 1
             is_cover = count[pid] == cover_n
             rank = [p[1] for p in projects].index(pid)
-            closed, opened = (SIZES_A9 if pid == 'a9' else SIZES).get(orientation, SIZES[orientation])
+            closed, opened = (SIZES_PAIR if pid in pairs else SIZES).get(orientation, SIZES[orientation])
             if is_cover and not alt:
                 alt = titles[pid]
             blurred = is_cover and rank < BLUR_COVERS
