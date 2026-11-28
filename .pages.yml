@@ -121,7 +121,7 @@ content:
             label: false
             type: string
           - name: items
-            label: false
+            label: Items
             type: object
             list:
               collapsible:
@@ -152,7 +152,7 @@ content:
             label: false
             type: string
           - name: items
-            label: false
+            label: Items
             type: object
             list:
               collapsible:
@@ -183,7 +183,7 @@ content:
             label: false
             type: string
           - name: items
-            label: false
+            label: Items
             type: object
             list:
               collapsible:
@@ -214,7 +214,7 @@ content:
             label: false
             type: string
           - name: items
-            label: false
+            label: Items
             type: object
             list:
               collapsible:
