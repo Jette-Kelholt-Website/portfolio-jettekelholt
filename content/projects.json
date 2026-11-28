@@ -1,16 +1,6 @@
 {
   "projects": [
     {
-      "title": "Test proe",
-      "place": "2",
-      "year": "1990",
-      "text": "<p></p>",
-      "images": [
-        "/media/Test 223/376fa1e3.webp"
-      ],
-      "cover": 1
-    },
-    {
       "title": "Seamless",
       "anchor": "seamless",
       "materials": "Aluminium, pipe, multilayer pipe, polycarbonate twin-wall sheet, steel, film roll, cinema roll, foamboard, foam, styrofoam, wood, pop rivets, costume, priest garment, corrugated plastic sheet, plastic, asphalt paint, cloth hangers, bolts and nuts, paverpol, arrow, epoxy, cheesecloth, needles, linofloor",
