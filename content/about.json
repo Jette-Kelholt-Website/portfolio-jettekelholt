@@ -18,15 +18,7 @@
     ]
   },
   "upcoming": {
-    "heading": "Upcoming",
-    "items": [
-      {
-        "title": "Amsterdam Art Week",
-        "date": "18 November 2026",
-        "place": "with Triangolo at INDEBT",
-        "link": "https://www.instagram.com/p/DfEa-FQCMI1/?xtok=MzRlODBiNWFlZA%3D%3D&srtk=MzRlODBiNWFlZA%3D%3D"
-      }
-    ]
+    "heading": "Upcoming"
   },
   "studies": {
     "heading": "Studies and Residencies",
@@ -50,7 +42,8 @@
         "title": "Gerrit Rietveld Academie",
         "date": "2018-2023",
         "place": "Amsterdam"
-      }
+      },
+      {}
     ]
   },
   "exhibitions": {
@@ -143,7 +136,13 @@
         "title": "All you can art",
         "date": "2017",
         "place": "Kunsthall Rotterdam"
-      }
+      },
+      {
+        "title": "Indebt x diez invites",
+        "date": "18 November 2026",
+        "place": "Amsterdam Art Week"
+      },
+      {}
     ]
   }
 }
