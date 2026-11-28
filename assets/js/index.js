@@ -56,9 +56,10 @@ if (window.visualViewport) {
 
 // IPHONE FIXED ELEMENTS - after the body scroll lock, iOS Safari can leave fixed
 // elements at a stale offset when the toolbar resizes (seen on the name after
-// closing the first project); toggling position makes it place them again
+// closing the first project, when it was fixed too; it's sticky now);
+// toggling position makes it place them again
 function refreshFixedElements() {
-    document.querySelectorAll('.info, nav, .nav-close').forEach(function (el) {
+    document.querySelectorAll('nav, .nav-close').forEach(function (el) {
         el.style.position = 'absolute';
         el.offsetHeight;
         el.style.position = '';
@@ -705,7 +706,7 @@ var btnWorksEl = document.getElementById('btnWorks');
 if (btnWorksEl) btnWorksEl.addEventListener('click', function (e) {
     if (!infoEl) return;
     e.preventDefault();
-    if (isAboutCoveringIndex()) {
+    if (isIndexScrolledAway()) {
         setIndexOpen(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
@@ -713,11 +714,10 @@ if (btnWorksEl) btnWorksEl.addEventListener('click', function (e) {
     setIndexOpen(!infoEl.classList.contains('is-index-open'));
 });
 
-function isAboutCoveringIndex() {
-    var about = document.getElementById('about');
-    var index = document.getElementById('index');
-    if (!about || !index) return false;
-    return about.getBoundingClientRect().top < index.getBoundingClientRect().bottom;
+// the name and index are sticky over the works and leave with the last project
+// (.works-wrap in index.css): once they've moved up, Works goes back to the top
+function isIndexScrolledAway() {
+    return !!infoEl && infoEl.getBoundingClientRect().top < 0;
 }
 
 // INDEX

@@ -7,7 +7,7 @@
     2. BASE            page, headings, links, scroll lock
     3. NAV             About / Works, vertical, bottom right
     4. BACK BUTTON     #btnClose, shown while a project is open
-    5. NAME            .info + .intro-name, fixed top left
+    5. NAME            .info + .intro-name, sticky top left over the works
     6. INDEX           list of projects under the name
     7. WORKS           #works and each .project, open/closed
     8. CAROUSEL        Flickity strip of images
@@ -229,13 +229,26 @@ body.is-project-open .nav-close {
 
 
 /* -------------------------------------------------------------------------
-   5. NAME - .info + .intro-name, fixed top left
+   5. NAME - .info + .intro-name, sticky top left over the works
    ------------------------------------------------------------------------- */
 
+/* The name and index share one grid cell with #works: they stay at the top
+   while the works scroll under them and leave with the last project, so the
+   about section comes in on its own (no background needed to cover them) */
+.works-wrap {
+    display: grid;
+}
+
+.works-wrap > .info,
+.works-wrap > #works {
+    grid-area: 1 / 1;
+}
+
 .info {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
+    align-self: start;
+    width: fit-content;
     z-index: 0;
     transition: opacity var(--transition-fast), visibility var(--transition-fast);
     gap: var(--base-space);
@@ -656,7 +669,6 @@ figcaption {
     position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    background-color: var(--color-background);
 }
 
 #about .col-Left {

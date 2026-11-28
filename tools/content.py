@@ -272,8 +272,8 @@ def render(page):
     if not projects:
         raise SystemExit('content/projects.json: no project with a title and images')
     about = json.loads(ABOUT.read_text())
-    page = fill(page, 'index', render_index(projects), 12)
-    page = fill(page, 'works', '\n\n'.join(render_project(p) for p in projects), 12)
+    page = fill(page, 'index', render_index(projects), 20)
+    page = fill(page, 'works', '\n\n'.join(render_project(p) for p in projects), 16)
     page = fill(page, 'portrait', render_portrait(about), 20)
     page = fill(page, 'about', render_about_left(about), 16)
     page = fill(page, 'shows', render_about_right(about), 16)
