@@ -1,6 +1,6 @@
 {
   "portrait": "/media/studio.webp",
-  "portrait_alt": "This is the caption fo the image above",
+  "portrait_alt": "JK in her studio at De Ateliers. 2025",
   "name": "Jette Kelholt",
   "born": "Amsterdam, 1999",
   "email": "jettekelholt@live.nl",
@@ -34,26 +34,22 @@
       {
         "title": "De Ateliers",
         "date": "2025-2027",
-        "place": "Amsterdam",
-        "link": ""
+        "place": "Amsterdam"
       },
       {
         "title": "Sense of urgency",
         "date": "2024",
-        "place": "Glasgow",
-        "link": ""
+        "place": "Glasgow"
       },
       {
         "title": "IPIHAN",
         "date": "2024",
-        "place": "Wartenburg",
-        "link": ""
+        "place": "Wartenburg"
       },
       {
         "title": "Gerrit Rietveld Academie",
         "date": "2018-2023",
-        "place": "Amsterdam",
-        "link": ""
+        "place": "Amsterdam"
       }
     ]
   },
@@ -63,110 +59,90 @@
       {
         "title": "cud series",
         "date": "2026",
-        "place": "Quatair",
-        "link": ""
+        "place": "Quatair"
       },
       {
         "title": "House of Day, House of Night",
         "date": "2026",
-        "place": "Woonhuis",
-        "link": ""
+        "place": "Woonhuis"
       },
       {
         "title": "Field Jacket",
         "date": "2026",
-        "place": "Tramhuis",
-        "link": ""
+        "place": "Tramhuis"
       },
       {
         "title": "Corner Inn; act 1",
         "date": "2025",
-        "place": "Tramhuis",
-        "link": ""
+        "place": "Tramhuis"
       },
       {
         "title": "De Nieuweling",
         "date": "2024",
-        "place": "Van Esteren museum",
-        "link": ""
+        "place": "Van Esteren museum"
       },
       {
         "title": "Kunstcorso",
         "date": "2024",
-        "place": "Parade door Amsterdam",
-        "link": ""
+        "place": "Parade door Amsterdam"
       },
       {
         "title": "What can I say, I miss my friend",
         "date": "2024",
-        "place": "Osdorp",
-        "link": ""
+        "place": "Osdorp"
       },
       {
         "title": "Big Miss Steak",
         "date": "2023",
-        "place": "Kate",
-        "link": ""
+        "place": "Kate"
       },
       {
         "title": "Big Art Rotterdam",
-        "date": "2023",
-        "place": "",
-        "link": ""
+        "date": "2023"
       },
       {
         "title": "Graduation Show Gerrit Rietveld Academie",
-        "date": "2023",
-        "place": "",
-        "link": ""
+        "date": "2023"
       },
       {
         "title": "Netjes",
         "date": "2023",
-        "place": "Tetterode",
-        "link": ""
+        "place": "Tetterode"
       },
       {
         "title": "Tracking Traces",
         "date": "2023",
-        "place": "Tetterode",
-        "link": ""
+        "place": "Tetterode"
       },
       {
         "title": "Missinglinks",
         "date": "2022",
-        "place": "When Site Lost the Plot",
-        "link": ""
+        "place": "When Site Lost the Plot"
       },
       {
         "title": "A9",
         "date": "2022",
-        "place": "Bijlmer",
-        "link": ""
+        "place": "Bijlmer"
       },
       {
         "title": "House Peace",
         "date": "2021",
-        "place": "Hotel Mokum",
-        "link": ""
+        "place": "Hotel Mokum"
       },
       {
         "title": "We are Warming Up",
         "date": "2021",
-        "place": "Tolhuistuin",
-        "link": ""
+        "place": "Tolhuistuin"
       },
       {
         "title": "Deep Storage",
         "date": "2019",
-        "place": "Bijlmer",
-        "link": ""
+        "place": "Bijlmer"
       },
       {
         "title": "All you can art",
         "date": "2017",
-        "place": "Kunsthall Rotterdam",
-        "link": ""
+        "place": "Kunsthall Rotterdam"
       }
     ]
   }
