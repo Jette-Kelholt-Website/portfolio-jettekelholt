@@ -6,7 +6,7 @@ name: Build site from content
 
 on:
   push:
-    branches: [main, pages-cms]
+    branches: [main]
     paths:
       - 'content/**'
       - 'media/**'
