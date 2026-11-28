@@ -42,13 +42,17 @@
         "title": "Gerrit Rietveld Academie",
         "date": "2018-2023",
         "place": "Amsterdam"
-      },
-      {}
+      }
     ]
   },
   "exhibitions": {
     "heading": "Group Exhibitions",
     "items": [
+      {
+        "title": "Indebt x diez invites",
+        "date": "18 November 2026",
+        "place": "Amsterdam Art Week"
+      },
       {
         "title": "cud series",
         "date": "2026",
@@ -136,13 +140,7 @@
         "title": "All you can art",
         "date": "2017",
         "place": "Kunsthall Rotterdam"
-      },
-      {
-        "title": "Indebt x diez invites",
-        "date": "18 November 2026",
-        "place": "Amsterdam Art Week"
-      },
-      {}
+      }
     ]
   }
 }
