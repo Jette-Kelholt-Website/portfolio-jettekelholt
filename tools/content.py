@@ -16,6 +16,10 @@ all three after every content change.
 Only what's between the <!-- content:... --> comments in index.html is
 written: edit the content files, not those parts of the page.
 
+A project's images are a plain list of paths (the CMS shows them as a grid of
+thumbnails); 'cover' is the number of the home-page image and 'credits' the
+caption under the last image.
+
 List items are plain fields (title, link, place, date) so the CMS can show
 their titles in the collapsed list.
 
@@ -136,7 +140,7 @@ def load_projects():
     projects, seen = [], set()
     for n, p in enumerate(json.loads(PROJECTS.read_text()).get('projects') or [], 1):
         title = str(p.get('title') or '').strip()
-        images = [i for i in p.get('images') or [] if media_path(i.get('image'))]
+        images = [media_path(i) for i in p.get('images') or [] if media_path(i)]
         if not title or not images:
             print(f'content/projects.json: project {n} ({title or "no title"}) has no '
                   f'{"images" if title else "title"}, left out')
@@ -150,24 +154,28 @@ def load_projects():
 
 
 def cover_index(project):
-    for n, image in enumerate(project['images']):
-        if image.get('cover'):
-            return n
-    return 0
+    # 'cover' counts from 1; a missing or out-of-range number means the first image
+    try:
+        n = int(float(project.get('cover'))) - 1
+    except (TypeError, ValueError):
+        return 0
+    return n if 0 <= n < len(project['images']) else 0
 
 
 def render_project(p):
     title = esc(p['title'])
     cover = cover_index(p)
     cells = []
+    last = len(p['images']) - 1
     for n, image in enumerate(p['images']):
+        caption = esc(p.get('credits')) if n == last else ''
         vert = (f'    <div class="vert-title" aria-hidden="true">\n'
                 f'        <h3>{title}</h3>\n'
                 f'    </div>\n') if n == cover else ''
         cells.append(f'<div class="carousel-cell">\n{vert}'
                      f'    <figure>\n'
-                     f'        <img src="{attr(media_path(image["image"]))}" alt="{attr(image.get("alt"))}">\n'
-                     f'        <figcaption>{esc(image.get("caption"))}</figcaption>\n'
+                     f'        <img src="{attr(image)}" alt="">\n'
+                     f'        <figcaption>{caption}</figcaption>\n'
                      f'    </figure>\n'
                      f'</div>')
 

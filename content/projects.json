@@ -8,40 +8,17 @@
       "year": "2024",
       "text": "<p>During a residency with IPIHAN in Wartenburg this summer, I worked in an old school that had been abandoned for more than 20 years. In the school, I found old school maps, almost impossible to unfold, along with German-Russian grammar cards and an old drum of the Young Communists. This raised the question: what does a building reveal or hide about its history? On the back of these cards, a kind of timeline began to emerge. I wondered if the whole building could become a rolled-up time card, all rolled up around an axis, with the different materials representing different layers of time, like the annual rings of a tree.</p>",
       "images": [
-        {
-          "image": "/media/1. Deklination der Substantiva/2. Photo, Mels van Zutphen.webp",
-          "cover": true
-        },
-        {
-          "image": "/media/1. Deklination der Substantiva/4.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/1. Deklination der Substantiva/3. Photo, Mels van Zutphen.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/1. Deklination der Substantiva/1. Photo, Mels van Zutphen.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/1. Deklination der Substantiva/5.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/1. Deklination der Substantiva/6.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/1. Deklination der Substantiva/7. Photo, Mels van Zutphen.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/1. Deklination der Substantiva/8.webp",
-          "cover": false,
-          "caption": "Photos by Mels van Zutphen"
-        }
-      ]
+        "/media/1. Deklination der Substantiva/2. Photo, Mels van Zutphen.webp",
+        "/media/1. Deklination der Substantiva/4.webp",
+        "/media/1. Deklination der Substantiva/3. Photo, Mels van Zutphen.webp",
+        "/media/1. Deklination der Substantiva/1. Photo, Mels van Zutphen.webp",
+        "/media/1. Deklination der Substantiva/5.webp",
+        "/media/1. Deklination der Substantiva/6.webp",
+        "/media/1. Deklination der Substantiva/7. Photo, Mels van Zutphen.webp",
+        "/media/1. Deklination der Substantiva/8.webp"
+      ],
+      "cover": 1,
+      "credits": "Photos by Mels van Zutphen"
     },
     {
       "title": "Seamless",
@@ -51,116 +28,36 @@
       "year": "2026",
       "text": "<p>Text by Dafne Gotink</p><p>Every space has a certain structure, with a certain logic. The structure of this space has been altered — what was below the floor, is over our heads; what was one, is now many; what was separate, is now united. Suddenly, everything is alive with possibility. What happens next? What kind of animals, beings, machines, are showing their open bellies? What is the meaning of that space inside them and what could it beget?</p><p>The artist found ten bags of costumes under the floor of an old theatre. Ten groups of costumes, each united in a bag, found an artist from above the ceiling. She undid their stitches and seams, laid the textile on the floor, upside down, inside out. These materials once served the storytellers, mostly by remaining invisible. Seams, film reels and coat hangers live outside of the limelight. That is a necessary part of the magic: not seeing the threads that hold the play together. The audience wants to be fooled for a little while, they paid for the illusion. That is, at least, the story I claim to tell here. Perhaps the costumes below the floor were simply waiting for their true purpose, merging into each other, ascending towards the ceiling. What if no one knows their story, except for them? Perhaps those actors wearing the costumes, impregnating the garment with the special chemical composition of nervous sweat in the darkness of the side wings, waiting for their cue, perhaps they were simply extras in the life of the garment, who would outlast them all. Would the materials still remember their lines?</p><p>Now we are below the fundament ourselves, and look up to these assemblies, these beings. To their insides, the seams, the open bellies of creatures made of found materials. The enablers of other people's storytelling, fertile and endowed with all that narrative potential, lifted to a new height. Ashes to ashes, dust to dust — in the old churches of the Netherlands, only the rich could afford to be buried inside the building, filling the floor with their tombstones. Perhaps they wanted to look up to God forever, and forgot how the poor would walk on them, looking down on them. What unites us is what we are made of: decaying material.</p><p>Grafting is a horticultural technique through which plant tissues can merge and live on as one: a branch of one plant will grow on an entirely different species, their vascular tissues united. Here we see that materials and stories can also graft unto one another, and live on as one — if you allow them to.</p><p>Mother Nature is said to abhor a vacuum. Wherever she senses an empty spot, something new shall grow. A plant, a nest full of young foxes, a network of fungi. Emptiness, in a sense, is full of life.</p><p>As you think of places emerging, you might also think of tunnels. Transitions from one place to another. You might think of the pupa, covering the caterpillar and uncovering the butterfly. The moment in between the one and the other; the unknown between two clearly defined stages. In the tunnel, it's dark. The entire known world falls away and you will come out different. Born anew. If we consider the story as continuous, the cavity becomes a place of options. All the maybe's and imagined futures. In some ways, the cavity is the story, as it holds all possible stories. Creating cavities is creating life.</p>",
       "images": [
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0091.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0001.webp",
-          "cover": true
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0051.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0086.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0026.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0101.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0121.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0141.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0146.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0151.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0161.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0166.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0176.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0181.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0206.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0216.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0231.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0241.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0266.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0271.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0291.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0311.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0316.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0341.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0366.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0371.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/0. Seamless/Seamless_Triangolo_0381.webp",
-          "cover": false,
-          "caption": "Photos by Michela Pedranti."
-        }
-      ]
+        "/media/0. Seamless/Seamless_Triangolo_0091.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0001.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0051.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0086.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0026.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0101.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0121.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0141.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0146.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0151.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0161.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0166.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0176.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0181.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0206.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0216.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0231.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0241.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0266.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0271.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0291.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0311.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0316.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0341.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0366.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0371.webp",
+        "/media/0. Seamless/Seamless_Triangolo_0381.webp"
+      ],
+      "cover": 2,
+      "credits": "Photos by Michela Pedranti."
     },
     {
       "title": "A monument for failure / In case of emergency / Untitled",
@@ -170,36 +67,16 @@
       "year": "2023",
       "text": "<p>A monument is typically made to praise or remember something or someone. However, this monument is made for failure, in a factory chimney, a deliberate collapse unfolds within its fractions. Towers are traditionally seen as power structures, as they are placed outside of our reach. In this piece, I wanted to create a kind of movement through repetition. The rhythmic motion is disrupted by the falling of the internal components. As if the excess was too much for the tower to hold itself. While the structure itself hasn't collapsed yet, it raises the question if the structure will remain stable. This work raises questions about industrialism, excess, and the fragility of a system. The factory chimney, typically a symbol of industrial progress becomes a metaphor for the balance between stability and a potential downfall.</p><p>The recurring question within this sculpture revolves around the concept of safety. Can something be overly protected? Elements like a first aid kit and a fire extinguisher act as signal generators, signaling potential errors. They exist in all spaces, symbolizing a stable state when not in use and a state of chaos when put in use. The inclusion of a technical drawing refers back to an original plan, emphasizing the intended use of an object. Engraved into the wall, it shows the functionality of a space. The subway line or harmonica, despite its stationary nature, embodies a sense of movement. An important part of this piece is the consideration of the front and back, the visible and the hidden spaces in between. In this designed world, where it becomes harder to repair things ourselves, who is in charge of the back? Who can see beyond the concealed parts?</p><p>A factory blows out smoke, and heat makes everything move. If you want something to move endlessly, it has to stand still. The movement is created in our heads.</p>",
       "images": [
-        {
-          "image": "/media/2. graduation Rietveld/6. Untiteld.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/2. graduation Rietveld/7. Untiteld.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/2. graduation Rietveld/1 In case of emergency and A monument for failure.webp",
-          "cover": true
-        },
-        {
-          "image": "/media/2. graduation Rietveld/5. A monument for failure.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/2. graduation Rietveld/2 In case of emergency.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/2. graduation Rietveld/3. In case of emergency.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/2. graduation Rietveld/4. In case of emergency.webp",
-          "cover": false,
-          "caption": "Photos by Franz Mueller Schmidt"
-        }
-      ]
+        "/media/2. graduation Rietveld/6. Untiteld.webp",
+        "/media/2. graduation Rietveld/7. Untiteld.webp",
+        "/media/2. graduation Rietveld/1 In case of emergency and A monument for failure.webp",
+        "/media/2. graduation Rietveld/5. A monument for failure.webp",
+        "/media/2. graduation Rietveld/2 In case of emergency.webp",
+        "/media/2. graduation Rietveld/3. In case of emergency.webp",
+        "/media/2. graduation Rietveld/4. In case of emergency.webp"
+      ],
+      "cover": 3,
+      "credits": "Photos by Franz Mueller Schmidt"
     },
     {
       "title": "Two Lovers",
@@ -209,15 +86,10 @@
       "year": "2025",
       "text": "<p></p>",
       "images": [
-        {
-          "image": "/media/3. two Lovers/1. two lovers.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/3. two Lovers/2. two lovers.webp",
-          "cover": true
-        }
-      ]
+        "/media/3. two Lovers/1. two lovers.webp",
+        "/media/3. two Lovers/2. two lovers.webp"
+      ],
+      "cover": 2
     },
     {
       "title": "Dictionary of a Basement Condo",
@@ -227,23 +99,12 @@
       "year": "2025",
       "text": "<p>Part of group show Corner Inn; act 1. Building a dictionary out of different kind of found floor pieces.</p>",
       "images": [
-        {
-          "image": "/media/4. Dictionary of a Basement Condo/1 Dictionary of a basement condo.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/4. Dictionary of a Basement Condo/2. Dictionary of a basement condo.webp",
-          "cover": true
-        },
-        {
-          "image": "/media/4. Dictionary of a Basement Condo/3.Dictionary of a basement condo.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/4. Dictionary of a Basement Condo/4. Dictionary of a basement condo.webp",
-          "cover": false
-        }
-      ]
+        "/media/4. Dictionary of a Basement Condo/1 Dictionary of a basement condo.webp",
+        "/media/4. Dictionary of a Basement Condo/2. Dictionary of a basement condo.webp",
+        "/media/4. Dictionary of a Basement Condo/3.Dictionary of a basement condo.webp",
+        "/media/4. Dictionary of a Basement Condo/4. Dictionary of a basement condo.webp"
+      ],
+      "cover": 2
     },
     {
       "title": "Traffic",
@@ -253,23 +114,12 @@
       "year": "2023",
       "text": "<p>Traffic was a study of traffic sign poles, which are often filled with cameras, signs, measuring equipment, and clocks. Road signs direct our movements and count our speed. From the back, it's just circles and squares that don't tell anyone anything. Vertical lines have always been interesting to me because they are a type of measurement, with the road signs they make also a kind of grid. I wondered whether sculptures could also be used as signs, signal givers, or direction indicators. From a large collection of materials and sculptures, I tried to make them communicate together. It became a kind of poem that could be understood as a kind of broken machine that would only show the individual components. Traffic signs themselves also belong to a large machine in which they function as switches.</p>",
       "images": [
-        {
-          "image": "/media/5. traffic/1. Traffic.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/5. traffic/2. Traffic.webp",
-          "cover": true
-        },
-        {
-          "image": "/media/5. traffic/3. traffic.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/5. traffic/4. traffic.webp",
-          "cover": false
-        }
-      ]
+        "/media/5. traffic/1. Traffic.webp",
+        "/media/5. traffic/2. Traffic.webp",
+        "/media/5. traffic/3. traffic.webp",
+        "/media/5. traffic/4. traffic.webp"
+      ],
+      "cover": 2
     },
     {
       "title": "Italo, Olinda, Marozia",
@@ -279,23 +129,12 @@
       "year": "2024",
       "text": "<p>Somewhere on the outskirts of Glasgow, there is an old weaving factory that now functions as a studio and presentation space for artists. I spent a week in the building, in the other side of the building were construction workers, who I could follow through a keyhole. I started fictionizing that one of them was the secret writer of the place, crossing out and rewriting with his broom, the things to come. Across the street; wasteland, which was filled with unwanted objects. By weaving them through the structures, they got back a place in the story. On the yellow platform; a brick and a pawn, created out of the soil of the wasteland.</p>",
       "images": [
-        {
-          "image": "/media/6. Olinda, Marozia Italo/1. Olinda and Marozia.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/6. Olinda, Marozia Italo/2. Olinda.webp",
-          "cover": true
-        },
-        {
-          "image": "/media/6. Olinda, Marozia Italo/3. Italo.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/6. Olinda, Marozia Italo/4. Italo,.webp",
-          "cover": false
-        }
-      ]
+        "/media/6. Olinda, Marozia Italo/1. Olinda and Marozia.webp",
+        "/media/6. Olinda, Marozia Italo/2. Olinda.webp",
+        "/media/6. Olinda, Marozia Italo/3. Italo.webp",
+        "/media/6. Olinda, Marozia Italo/4. Italo,.webp"
+      ],
+      "cover": 2
     },
     {
       "title": "Ze sluipen zo naar binnen",
@@ -305,15 +144,10 @@
       "year": "2024",
       "text": "<p>They are shouting, screaming for your attention. Catching your eyes from both sides. They attract your attention and lure you inside.</p>",
       "images": [
-        {
-          "image": "/media/7. ze sluipen zo naar binnen/2. Ze sluipen zo naar binnen kopie.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/7. ze sluipen zo naar binnen/1. Ze sluipen zo naar binnen 2.webp",
-          "cover": true
-        }
-      ]
+        "/media/7. ze sluipen zo naar binnen/2. Ze sluipen zo naar binnen kopie.webp",
+        "/media/7. ze sluipen zo naar binnen/1. Ze sluipen zo naar binnen 2.webp"
+      ],
+      "cover": 2
     },
     {
       "title": "A cat always lands on its feet",
@@ -323,20 +157,12 @@
       "year": "2023",
       "text": "<p>I want to peek over the wall hanging on my fingers tipping on my toes, peek at what's coming. Sometimes I think that the wall secretly wants that too, but that I am too heavy. In the moment we fell it froze. This work was part of the show Good Day, Big Miss Steak in Kate. The wall is also a service for the pieces by Luca Fedele and Bert Mclean</p><p>The model serves as a representation of a place that never needs to come into physical existence. Its scale exists in a unique realm, positioned between a test and a finalized outcome. The model, in a sense, foretells what is to come, offering a glimpse into a future that is already here. I had some conversations with Constant Nieuwenhuys and Thomas Shutte.</p>",
       "images": [
-        {
-          "image": "/media/8. good day big misstake/ A cat always lands on its feet.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/8. good day big misstake/1.  Model 1.webp",
-          "cover": true,
-          "caption": "model 1. 125x25x216"
-        },
-        {
-          "image": "/media/8. good day big misstake/2  Model 1.webp",
-          "cover": false
-        }
-      ]
+        "/media/8. good day big misstake/ A cat always lands on its feet.webp",
+        "/media/8. good day big misstake/1.  Model 1.webp",
+        "/media/8. good day big misstake/2  Model 1.webp"
+      ],
+      "cover": 2,
+      "credits": "model 1. 125x25x216"
     },
     {
       "title": "A9",
@@ -345,15 +171,10 @@
       "year": "2022",
       "text": "<p>Amsterdam is changing. Amsterdam has been changing for some time now. It seems as if a gigantic cleaning truck from the municipality is passing over it, leaving the smell of gentrification behind. As if they continue to polish the streets until there are no autonomous bricks left. Together with Cesare Botti and Max Kessel, I organized an exposition in a big space underneath a bridge next to the A9 in the Bijlmer.The Bijlmer was built as a utopia for modern people in the 1960s and was part of the Dutch architectural movement structuralism. The high-rise apartment buildings shared a communal garden and people would meet on the lawns. However, when it was offered, people stayed away, so it was squatted by the Surinamese community who were kept out of homes elsewhere.</p><p>The Bijlmer is a neighborhood that is currently undergoingmajor changes due to gentrification. Under the two rotating elements of the cleaning truck, I drew a fictional map of the Bijlmer with plaster. Which could not be wiped clean by the rapid change of time. In the gaps of the unplanned, a new kind of way of life emerges.</p>",
       "images": [
-        {
-          "image": "/media/9. A9/1. A9.webp",
-          "cover": true
-        },
-        {
-          "image": "/media/9. A9/2. A9.webp",
-          "cover": false
-        }
-      ]
+        "/media/9. A9/1. A9.webp",
+        "/media/9. A9/2. A9.webp"
+      ],
+      "cover": 1
     },
     {
       "title": "Nieuw Nederland",
@@ -362,16 +183,11 @@
       "year": "2020",
       "text": "<p>With collective 'Tij I work together with Pam Sikkink and Talisa Harjono. In our project 'Nieuw Nederland' we investigated the consequences of climate change. What will the new coastline look like in 75 years? We followed the NAP line (Normal Amsterdam Level), which we saw as a metaphor for how vulnerable our country is if the sea levels continue to rise. To visualize this line we cycled 600 kilometers from Cadzand in Zeeland to Bad-Nieuweschans in Groningen on so called tall bikes along the new coastline of the Netherlands. During our route, we talked to the new residents of the coastline like a survivor of the flood disaster in 1956, the organizer of the Elfsteden tour, and many many farmers. We recorded all these conversations and turned them into a podcast consisting of 6 episodes. We also hoisted 14 flags to mark the new coastline.</p><p><a href=\"https://open.spotify.com/show/3guebAYx8JeQoLkS62sVaQ\">Listen to it on Spotify</a></p>",
       "images": [
-        {
-          "image": "/media/13. nieuw nederland/1 Nieuw Nederland.webp",
-          "cover": false
-        },
-        {
-          "image": "/media/13. nieuw nederland/2. Nieuw Nederland.webp",
-          "cover": true,
-          "caption": "Photos by Nora Hazaz"
-        }
-      ]
+        "/media/13. nieuw nederland/1 Nieuw Nederland.webp",
+        "/media/13. nieuw nederland/2. Nieuw Nederland.webp"
+      ],
+      "cover": 2,
+      "credits": "Photos by Nora Hazaz"
     }
   ]
 }

@@ -61,27 +61,16 @@ content:
               media: false
           - name: images
             label: Images
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{index}. {fields.image}"
-            fields:
-              - name: image
-                label: Image
-                type: image
-                required: true
-                options:
-                  path: media
-              - name: cover
-                label: Cover (home page)
-                type: boolean
-              - name: caption
-                label: Caption
-                type: string
-              - name: alt
-                label: Alt text
-                type: string
+            type: image
+            options:
+              path: media
+              multiple: true
+          - name: cover
+            label: Cover (image number)
+            type: number
+          - name: credits
+            label: Photo credits
+            type: string
 
   - name: about
     label: About
