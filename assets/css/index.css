@@ -237,6 +237,9 @@ body.is-project-open .nav-close {
    about section comes in on its own (no background needed to cover them) */
 .works-wrap {
     display: grid;
+    /* one column the width of the page: an auto column would grow to the
+       carousels' full row of images and push the covers off screen */
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .works-wrap > .info,
