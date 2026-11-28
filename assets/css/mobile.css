@@ -60,6 +60,7 @@
     #works {
         gap: 20svh;
         padding-top: 20svh;
+        padding-bottom: 20svh;
     }
 
     .project.is-open {
@@ -120,7 +121,6 @@
     /* 11. ABOUT */
 
     #about {
-        margin-top: 20svh;
         height: fit-content;
     }
 
