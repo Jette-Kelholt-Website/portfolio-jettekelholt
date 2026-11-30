@@ -40,6 +40,20 @@
       "credits": "Photos by Michela Pedranti"
     },
     {
+      "title": "Axil",
+      "anchor": "axil",
+      "materials": "Coated XPS foam, Acrow prop, foam, acrylic one, steal, wood, zip ties, rubber",
+      "place": "Woonhuis",
+      "year": "2026",
+      "text": "<p>Curated by Rezi Rezi van Lankveld<br>Groupshow with Anthony Chiou, Blair Lam Hiu Suet, Luīze Nežberte, Matthew Cosslett, Pauline Schey, Salar Marri, Taiyo Shimizu Larenas, Victoria Hvass and Zainab Aldehaimy</p><p></p>",
+      "images": [
+        "/media/web-deateliers-houseofdayhouseofnight-2026-photo-by-sander-van-wettum-9.jpg",
+        "/media/web-deateliers-houseofdayhouseofnight-2026-photo-by-sander-van-wettum-8-kopie.jpg"
+      ],
+      "cover": 2,
+      "credits": "Sander van Wettum"
+    },
+    {
       "title": "Deklination der Substantiva",
       "anchor": "deklination-der-substantiva",
       "materials": "Cards, Grammar card, JP drum, wood, lino, carpet, notice boards, two small cabinets, insulating fabric and carpet",
@@ -58,20 +72,6 @@
       ],
       "cover": 1,
       "credits": "Photos by Mels van Zutphen"
-    },
-    {
-      "title": "Axil",
-      "anchor": "axil",
-      "materials": "Coated XPS foam, Acrow prop, foam, acrylic one, steal, wood, zip ties, rubber",
-      "place": "Woonhuis",
-      "year": "2026",
-      "text": "<p>Curated by Rezi Rezi van Lankveld<br>Groupshow with Anthony Chiou, Blair Lam Hiu Suet, Luīze Nežberte, Matthew Cosslett, Pauline Schey, Salar Marri, Taiyo Shimizu Larenas, Victoria Hvass and Zainab Aldehaimy</p><p></p>",
-      "images": [
-        "/media/web-deateliers-houseofdayhouseofnight-2026-photo-by-sander-van-wettum-9.jpg",
-        "/media/web-deateliers-houseofdayhouseofnight-2026-photo-by-sander-van-wettum-8-kopie.jpg"
-      ],
-      "cover": 2,
-      "credits": "Sander van Wettum"
     },
     {
       "title": "A monument for failure / In case of emergency / Untitled",
