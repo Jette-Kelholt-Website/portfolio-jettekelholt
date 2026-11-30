@@ -74,6 +74,32 @@
       "credits": "Photos by Mels van Zutphen"
     },
     {
+      "title": "Dear constant 1, Dear constant 2, Beneath Chronos",
+      "anchor": "indebtxdiezinvites",
+      "materials": "Dear constant 1\n110x 37x 20 cm\nCarpet, self drying clay, acrylic one, rebar, steel, laminate floor\n\nDear constant 2\n84x 35 x 47\nclay, mdf, isolation wood, isolation foam, acrylic one, rebar, steel, paint\n\nBeneath Chronos\n160x 40 x 34\nMdf, Moisture-resistant MDF acrylic one, clay, foam board, wood, cardboard, found photo",
+      "place": "Indebt x Diez invites",
+      "year": "2026",
+      "text": "<p>Presentation Triangolo with Francesco João at Indebt</p>",
+      "images": [
+        "/media/indebt-install-web-res-jdewaart-18-11-26-32.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-33.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-34.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-44.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-46.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-45.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-36.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-37.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-38.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-39.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-35.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-25.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-24.jpg",
+        "/media/indebt-install-web-res-jdewaart-18-11-26-28.jpg"
+      ],
+      "cover": 2,
+      "credits": "Jonathan de Waart"
+    },
+    {
       "title": "A monument for failure / In case of emergency / Untitled",
       "anchor": "a-monument-for-failure",
       "materials": "Fabric, wood, aluminum, epoxy, dropcloth, cardboard, drywall, foam, rubber, wood, clamps, concrete, bitumen, felt, insulation material, metal, fabric and elastic",
@@ -201,32 +227,6 @@
       ],
       "cover": 2,
       "credits": "Photos by Nora Hazaz"
-    },
-    {
-      "title": "Dear constant 1, Dear constant 2, Beneath Chronos",
-      "anchor": "indebtxdiezinvites",
-      "materials": "Dear constant 1\n110x 37x 20 cm\nCarpet, self drying clay, acrylic one, rebar, steel, laminate floor\n\nDear constant 2\n84x 35 x 47\nclay, mdf, isolation wood, isolation foam, acrylic one, rebar, steel, paint\n\nBeneath Chronos\n160x 40 x 34\nMdf, Moisture-resistant MDF acrylic one, clay, foam board, wood, cardboard, found photo",
-      "place": "Indebt x Diez invites",
-      "year": "2026",
-      "text": "<p>Presentation Triangolo with Francesco João at Indebt</p>",
-      "images": [
-        "/media/indebt-install-web-res-jdewaart-18-11-26-32.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-33.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-34.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-44.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-46.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-45.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-36.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-37.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-38.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-39.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-35.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-25.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-24.jpg",
-        "/media/indebt-install-web-res-jdewaart-18-11-26-28.jpg"
-      ],
-      "cover": 2,
-      "credits": "Jonathan de Waart"
     }
   ]
 }
