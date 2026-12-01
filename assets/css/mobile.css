@@ -98,7 +98,7 @@
     /* 10. PROJECT TEXT */
 
     .project-text {
-        height: calc(100% - var(--h-project-open) - var(--base-space));
+        height: calc(100% - var(--h-project-open));
     }
 
     .project.is-open .project-text {
@@ -115,6 +115,9 @@
         grid-column: 1/13;
         height: fit-content;
         max-height: inherit;
+        /* stacked under .col-Left: the whole .project-text scrolls, so no bottom alignment
+           (with align-self: end, long text overflowed upward over .col-Left) */
+        align-self: start;
     }
 
 

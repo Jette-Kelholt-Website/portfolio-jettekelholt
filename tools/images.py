@@ -16,6 +16,11 @@ For each image:
     loading (covers of the first projects eager, the rest lazy), alt (a cover
     with no alt gets its project title: it's the project's button)
 
+Also the share image of content/site.json (og:image, the picture in link
+previews): a JPEG of at most 1200px wide at media/sized/share-<slug>-<hash>.jpg
+(the hash changes with the picture, so apps that cache previews fetch the new
+one), with its og:image tags written between the content:share-image comments.
+
 src keeps pointing at the original, so the script can run again after adding,
 replacing or removing images: media/sized/manifest.json keeps a fingerprint of
 each original, so a replaced one (same name, new picture) gets new copies, and
@@ -39,6 +44,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / 'index.html'
 OUT = ROOT / 'media' / 'sized'
 MANIFEST = OUT / 'manifest.json'
+SITE_JSON = ROOT / 'content' / 'site.json'
+SITE_URL = 'https://jettekelholt.com/'
+SHARE_WIDTH = 1200          # what Facebook, WhatsApp, LinkedIn... ask for
 WIDTHS = [240, 480, 960, 1440, 1920]
 QUALITY = 80
 PLACEHOLDER_WIDTH = 24
@@ -147,6 +155,48 @@ def clean_up(info):
     return removed
 
 
+def share_jpeg(src, dst, width):
+    if shutil.which('sips'):
+        subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '85',
+                        '--resampleWidth', str(width), str(src), '--out', str(dst)],
+                       capture_output=True, check=True)
+        return
+    from PIL import Image
+    with Image.open(src) as image:
+        image = image.convert('RGB')
+        image = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
+        image.save(dst, 'JPEG', quality=85, optimize=True, progressive=True)
+
+
+def share_image(page):
+    site = json.loads(SITE_JSON.read_text()) if SITE_JSON.exists() else {}
+    src_rel = str(site.get('share_image') or '').strip().lstrip('/')
+    lines = []
+    keep = None
+    if src_rel:
+        src = ROOT / src_rel
+        if not src.exists():
+            raise SystemExit(f'content/site.json: share image {src_rel} not found')
+        w, h = dimensions(src)
+        width = min(w, SHARE_WIDTH)
+        keep = OUT / f'share-{slug(src_rel)}-{fingerprint(src)[:8]}.jpg'
+        if not keep.exists():
+            share_jpeg(src, keep, width)
+        width, height = dimensions(keep)
+        lines = [f'<meta property="og:image" content="{SITE_URL}media/sized/{quote(keep.name)}">',
+                 '<meta property="og:image:type" content="image/jpeg">',
+                 f'<meta property="og:image:width" content="{width}">',
+                 f'<meta property="og:image:height" content="{height}">']
+    for old in OUT.glob('share-*.jpg'):
+        if old != keep:
+            old.unlink()
+    marker = re.compile(r'(<!-- content:share-image [^>]*-->\n).*?(\n[ \t]*<!-- /content:share-image -->)', re.S)
+    if not marker.search(page):
+        raise SystemExit('index.html: no <!-- content:share-image --> block')
+    block = '\n'.join('    ' + line for line in lines) or '    '
+    return marker.sub(lambda m: m[1] + block + m[2], page, count=1)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     page = PAGE.read_text()
@@ -217,7 +267,8 @@ def main():
                   if blurred else f'style="background-color: {i["colour"]}"']
         return indent + '<img ' + ('\n' + pad).join(attrs) + '>'
 
-    PAGE.write_text(re.sub(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', rewrite, page))
+    page = re.sub(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', rewrite, page)
+    PAGE.write_text(share_image(page))
     print(f'{len(tags)} images, sized copies in {OUT.relative_to(ROOT)}'
           + (f', {removed} unused copies deleted' if removed else ''))
 

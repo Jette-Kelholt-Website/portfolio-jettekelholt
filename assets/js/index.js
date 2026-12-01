@@ -728,7 +728,7 @@ document.querySelectorAll('.index a').forEach(function (link) {
         if (!project || !project.classList.contains('project')) return;
 
         e.preventDefault();
-        setIndexOpen(false);
+        // the index stays open: only Works closes it
         var box = project.getBoundingClientRect();
         var returnTo = Math.max(0, box.top + window.scrollY - (window.innerHeight - box.height) / 2);
         openProject(project);
@@ -743,7 +743,6 @@ var introName = document.querySelector('.intro-name');
 if (introName) introName.addEventListener('click', function (e) {
     e.preventDefault();
     if (!isMobile && infoEl && window.scrollY > 0) infoEl.classList.add('is-name-held');
-    setIndexOpen(false);
     closeProject({ instant: true });
     history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -759,6 +758,17 @@ document.addEventListener('touchstart', function () { }, { passive: true });
 document.getElementById('btnClose').addEventListener('click', function (e) {
     e.preventDefault();
     requestClose();
+});
+
+// Click the empty area under an open project (not on text or links) to close it
+document.querySelectorAll('.project-text').forEach(function (text) {
+    text.addEventListener('click', function (e) {
+        if (!text.closest('.project.is-open')) return;
+        if (e.target.closest('h2, p, a')) return;
+        var selection = window.getSelection();
+        if (selection && !selection.isCollapsed) return;
+        requestClose();
+    });
 });
 
 var btnAboutEl = document.getElementById('btnAbout');

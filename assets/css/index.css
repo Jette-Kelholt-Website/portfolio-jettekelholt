@@ -647,6 +647,17 @@ figcaption {
     overflow-y: auto;
     padding-top: 10vh;
     margin-top: var(--base-space);
+    /* short text sits at the bottom, like .col-Left; long text fills the height and scrolls */
+    align-self: end;
+}
+
+/* clicking the empty part of an open project closes it (see index.js) */
+.project.is-open .project-text {
+    cursor: crosshair;
+}
+
+.project.is-open .project-text :is(h2, p) {
+    cursor: auto;
 }
 
 .project-text p {
@@ -676,7 +687,7 @@ figcaption {
 }
 
 #about .col-Left {
-    gap: calc(var(--base-space)*6);
+    gap: calc(var(--base-space) * 4);
 }
 
 #about .col-Left p {
