@@ -26,7 +26,6 @@
 
 :root {
     --vh: 1vh;
-    --vw: 1vw;
 
     --base-space: 6px;
 
@@ -355,6 +354,8 @@ body.is-project-open .info {
    ------------------------------------------------------------------------- */
 
 #works {
+    /* cqw below = this width, the page without its scrollbar gutter */
+    container-type: inline-size;
     position: relative;
     z-index: 1;
     pointer-events: none;
@@ -370,9 +371,11 @@ body.is-project-open .info {
 /* Exactly two images, both landscape: at the usual height they'd be wider than
    the screen (2 x 52.5vw), so the row is set to fit and there's nothing to slide
    (index.js: isCarouselStatic). One image, or two with a portrait, fit already.
-   tools/images.py gives these images matching sizes (SIZES_PAIR). */
+   tools/images.py gives these images matching sizes (SIZES_PAIR).
+   100cqw (#works), not vw: vw counts the scrollbar gutter, and this is right
+   from the first paint, with no script. */
 .project:has(.carousel-cell:nth-child(2):last-child):not(:has(img.is-portrait)) {
-    --h-project: calc((var(--vw) * 100 - 2 * var(--base-space) - 1px) / 3);
+    --h-project: calc((100cqw - 2 * var(--base-space) - 1px) / 3);
 }
 
 .project {

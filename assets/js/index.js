@@ -40,8 +40,6 @@ function afterLoad(fn) {
 function setViewportHeightUnit() {
     var vh = window.innerHeight * 0.01;
     document.documentElement.style.setProperty('--vh', vh + 'px');
-    // 100vw counts a classic (Windows) scrollbar; clientWidth does not
-    document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth * 0.01 + 'px');
 }
 
 setViewportHeightUnit();
