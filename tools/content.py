@@ -20,8 +20,8 @@ all three after every content change.
 Only what's between the <!-- content:... --> comments in index.html is
 written: edit the content files, not those parts of the page.
 
-A project's images are a plain list of paths (the CMS shows them as a grid of
-thumbnails); 'image_descriptions' pairs some of them with their alt text; 'cover' is the number of the home-page image and 'credits' the
+A project's images are a list of {image, alt} (in the CMS, a row per image
+with its thumbnail and alt text); 'cover' is the number of the home-page image and 'credits' the
 caption under the last image.
 
 List items are plain fields (title, link, place, date) so the CMS can show
@@ -149,7 +149,12 @@ def load_projects():
     projects, seen = [], set()
     for n, p in enumerate(json.loads(PROJECTS.read_text()).get('projects') or [], 1):
         title = str(p.get('title') or '').strip()
-        images = [media_path(i) for i in p.get('images') or [] if media_path(i)]
+        # each image is {image, alt} (an older plain path still works)
+        entries = [i if isinstance(i, dict) else {'image': i} for i in p.get('images') or []]
+        entries = [(media_path(e.get('image')), ' '.join(str(e.get('alt') or '').split()))
+                   for e in entries]
+        images = [path for path, _ in entries if path]
+        alts = {path: alt for path, alt in entries if path and alt}
         if not title or not images:
             print(f'content/projects.json: project {n} ({title or "no title"}) has no '
                   f'{"images" if title else "title"}, left out')
@@ -158,7 +163,7 @@ def load_projects():
         while anchor in seen:
             anchor += '-2'
         seen.add(anchor)
-        projects.append({**p, 'title': title, 'images': images, 'id': anchor})
+        projects.append({**p, 'title': title, 'images': images, 'alts': alts, 'id': anchor})
     return projects
 
 
@@ -171,26 +176,10 @@ def cover_index(project):
     return n if 0 <= n < len(project['images']) else 0
 
 
-def image_alts(p):
-    # 'image_descriptions': an image picked from the project's own and its text
-    # (a cover with none gets the project title, in tools/images.py)
-    alts = {}
-    for d in p.get('image_descriptions') or []:
-        image, text = media_path(d.get('image')), ' '.join(str(d.get('text') or '').split())
-        if not image or not text:
-            continue
-        if image not in p['images']:
-            print(f'content/projects.json: {p["title"]}: the description of {image} '
-                  f'is for an image that is not in the project, left out')
-            continue
-        alts[image] = text
-    return alts
-
-
 def render_project(p):
     title = esc(p['title'])
     cover = cover_index(p)
-    alts = image_alts(p)
+    alts = p['alts']
     cells = []
     last = len(p['images']) - 1
     for n, image in enumerate(p['images']):

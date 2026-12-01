@@ -1,5 +1,5 @@
 # Pages CMS (app.pagescms.org): the forms for content/site.json,
-# content/projects.json and content/about.json. A save commits the file; the GitHub Action builds the page
+# content/projects.json ("Works") and content/about.json. A save commits the file; the GitHub Action builds the page
 # from it (tools/content.py, images.py, build.py) and Netlify deploys the result.
 # Field names here are the keys tools/content.py reads: rename both together.
 
@@ -46,6 +46,13 @@ content:
         label: Share image description
         description: What the share image shows, for people who can't see it.
         type: string
+      - name: favicon
+        label: Favicon
+        description: The small icon in the browser tab, bookmarks and phone home screens. A square PNG of at least 512 pixels, with a background colour (a transparent one turns black on iPhones). Empty keeps the current icon.
+        type: image
+        options:
+          path: media
+          extensions: [png, jpg, jpeg]
       # for Google's knowledge of Jette (structured data); name, born, e-mail and
       # Instagram come from About, the works from Projects
       - name: job_title
@@ -76,13 +83,13 @@ content:
         list: true
 
   - name: projects
-    label: Projects
+    label: Works
     type: file
     path: content/projects.json
     format: json
     fields:
       - name: projects
-        label: Projects
+        label: Works
         type: object
         list:
           collapsible:
@@ -116,26 +123,17 @@ content:
               media: false
           - name: images
             label: Images
-            type: image
-            options:
-              path: media
-              multiple: true
-          - name: image_descriptions
-            label: Image descriptions
-            description: Pick one of the images above and say what it shows (for search engines and people who can't see it). Optional, one entry per image.
+            description: In page order; drag to reorder. Alt text says what the image shows, for search engines and people who can't see it.
             type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.text}"
+            list: true
             fields:
               - name: image
                 label: Image
                 type: image
                 options:
                   path: media
-              - name: text
-                label: Description
+              - name: alt
+                label: Alt text
                 type: string
           - name: cover
             label: Cover (image number)

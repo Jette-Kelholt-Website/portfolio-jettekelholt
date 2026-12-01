@@ -20,6 +20,9 @@ Also the share image of content/site.json (og:image, the picture in link
 previews): a JPEG of at most 1200px wide at media/sized/share-<slug>-<hash>.jpg
 (the hash changes with the picture, so apps that cache previews fetch the new
 one), with its og:image tags written between the content:share-image comments.
+And its favicon: square PNGs at media/sized/favicon-<hash>-<size>.png and a
+web manifest, linked between the content:favicon comments (empty: the icons
+in assets/favicon).
 
 src keeps pointing at the original, so the script can run again after adding,
 replacing or removing images: media/sized/manifest.json keeps a fingerprint of
@@ -168,8 +171,7 @@ def share_jpeg(src, dst, width):
         image.save(dst, 'JPEG', quality=85, optimize=True, progressive=True)
 
 
-def share_image(page):
-    site = json.loads(SITE_JSON.read_text()) if SITE_JSON.exists() else {}
+def share_image(page, site):
     src_rel = str(site.get('share_image') or '').strip().lstrip('/')
     lines = []
     keep = None
@@ -190,9 +192,70 @@ def share_image(page):
     for old in OUT.glob('share-*.jpg'):
         if old != keep:
             old.unlink()
-    marker = re.compile(r'(<!-- content:share-image [^>]*-->\n).*?(\n[ \t]*<!-- /content:share-image -->)', re.S)
+    return fill_head(page, 'share-image', lines)
+
+
+# the icons in assets/favicon, while the CMS has no favicon
+DEFAULT_FAVICON = [
+    '<link rel="icon" type="image/png" href="/assets/favicon/jk-favicon-96x96.png" sizes="96x96">',
+    '<link rel="shortcut icon" href="/assets/favicon/jk-favicon.ico">',
+    '<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/jk-apple-touch-icon.png">',
+    '<link rel="manifest" href="/assets/favicon/jk-site.webmanifest">',
+]
+FAVICON_SIZES = [96, 180, 192, 512]     # tab, iPhone home screen, Android/manifest
+
+
+def square_png(src, dst, size):
+    # centre crop to a square, then resize
+    if shutil.which('sips'):
+        w, h = dimensions(src)
+        side = min(w, h)
+        tmp = OUT / f'.{dst.stem}-square.png'
+        subprocess.run(['sips', '-s', 'format', 'png', '--cropToHeightWidth', str(side), str(side),
+                        str(src), '--out', str(tmp)], capture_output=True, check=True)
+        subprocess.run(['sips', '-z', str(size), str(size), str(tmp), '--out', str(dst)],
+                       capture_output=True, check=True)
+        tmp.unlink()
+        return
+    from PIL import Image, ImageOps
+    with Image.open(src) as image:
+        ImageOps.fit(image.convert('RGBA'), (size, size), Image.LANCZOS).save(dst, 'PNG', optimize=True)
+
+
+def favicon(page, site):
+    src_rel = str(site.get('favicon') or '').strip().lstrip('/')
+    keep = set()
+    if not src_rel:
+        lines = DEFAULT_FAVICON
+    else:
+        src = ROOT / src_rel
+        if not src.exists():
+            raise SystemExit(f'content/site.json: favicon {src_rel} not found')
+        name = f'favicon-{fingerprint(src)[:8]}'
+        for size in FAVICON_SIZES:
+            dst = OUT / f'{name}-{size}.png'
+            if not dst.exists():
+                square_png(src, dst, size)
+            keep.add(dst)
+        manifest = json.loads((ROOT / 'assets' / 'favicon' / 'jk-site.webmanifest').read_text())
+        manifest['icons'] = [{'src': f'/media/sized/{name}-{s}.png', 'sizes': f'{s}x{s}', 'type': 'image/png'}
+                             for s in (192, 512)]
+        webmanifest = OUT / f'{name}.webmanifest'
+        webmanifest.write_text(json.dumps(manifest, indent=2) + '\n')
+        keep.add(webmanifest)
+        lines = [f'<link rel="icon" type="image/png" href="/media/sized/{name}-96.png" sizes="96x96">',
+                 f'<link rel="apple-touch-icon" sizes="180x180" href="/media/sized/{name}-180.png">',
+                 f'<link rel="manifest" href="/media/sized/{name}.webmanifest">']
+    for old in list(OUT.glob('favicon-*.png')) + list(OUT.glob('favicon-*.webmanifest')):
+        if old not in keep:
+            old.unlink()
+    return fill_head(page, 'favicon', lines)
+
+
+def fill_head(page, name, lines):
+    marker = re.compile(rf'(<!-- content:{name} [^>]*-->\n).*?(\n[ \t]*<!-- /content:{name} -->)', re.S)
     if not marker.search(page):
-        raise SystemExit('index.html: no <!-- content:share-image --> block')
+        raise SystemExit(f'index.html: no <!-- content:{name} --> block')
     block = '\n'.join('    ' + line for line in lines) or '    '
     return marker.sub(lambda m: m[1] + block + m[2], page, count=1)
 
@@ -268,7 +331,8 @@ def main():
         return indent + '<img ' + ('\n' + pad).join(attrs) + '>'
 
     page = re.sub(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', rewrite, page)
-    PAGE.write_text(share_image(page))
+    site = json.loads(SITE_JSON.read_text()) if SITE_JSON.exists() else {}
+    PAGE.write_text(favicon(share_image(page, site), site))
     print(f'{len(tags)} images, sized copies in {OUT.relative_to(ROOT)}'
           + (f', {removed} unused copies deleted' if removed else ''))
 
