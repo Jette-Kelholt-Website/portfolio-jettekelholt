@@ -5,6 +5,15 @@ in index.html.
 
     python3 tools/images.py
 
+First, each original that needs it is rewritten in place (same name, same
+format): turned upright (phone photos are often stored sideways with a 'rotate'
+tag the converters ignore), converted to sRGB (Adobe RGB / Display P3 look dull
+or off once the profile is dropped) and shrunk to MAX_ORIGINAL px on its long
+side, so uploads straight from a camera don't weigh down the repository. An
+original that is already upright, sRGB and small enough is left untouched (no
+re-compression on every run). Needs Pillow; without it (on a Mac with only
+sips) this step is skipped and the GitHub Action does it.
+
 For each image:
   - media/sized/<slug>-<width>.webp at 240/480/960/1440/1920px (never wider
     than the original), skipped when already there
@@ -49,6 +58,7 @@ OUT = ROOT / 'media' / 'sized'
 MANIFEST = OUT / 'manifest.json'
 SITE_JSON = ROOT / 'content' / 'site.json'
 SITE_URL = 'https://jettekelholt.com/'
+MAX_ORIGINAL = 2560        # long side of an original after an upload, in px
 SHARE_WIDTH = 1200          # what Facebook, WhatsApp, LinkedIn... ask for
 WIDTHS = [240, 480, 960, 1440, 1920]
 QUALITY = 80
@@ -156,6 +166,51 @@ def clean_up(info):
             path.unlink()
             removed += 1
     return removed
+
+
+def normalize_original(path):
+    """Upright, sRGB, at most MAX_ORIGINAL px. True if the file was rewritten."""
+    import io
+    from PIL import Image, ImageCms, ImageOps
+    with Image.open(path) as image:
+        image.load()
+        orientation = image.getexif().get(0x0112, 1)
+        icc = image.info.get('icc_profile')
+        profile = None
+        if icc:
+            profile = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+            if 'srgb' in ImageCms.getProfileDescription(profile).lower().replace(' ', ''):
+                profile = None
+        needs_rgb = image.mode not in ('RGB', 'RGBA', 'L', 'LA', 'P')
+        too_big = max(image.size) > MAX_ORIGINAL
+        if orientation in (None, 1) and not profile and not needs_rgb and not too_big:
+            return False
+        fmt = image.format
+        image = ImageOps.exif_transpose(image)
+        if profile:
+            mode = 'RGBA' if 'A' in image.mode else 'RGB'
+            image = ImageCms.profileToProfile(image, profile, ImageCms.createProfile('sRGB'),
+                                              outputMode=mode)
+        elif needs_rgb:
+            image = image.convert('RGB')
+        image.thumbnail((MAX_ORIGINAL, MAX_ORIGINAL), Image.LANCZOS)
+    # camera metadata (and its GPS position) is dropped with the rest
+    if fmt == 'JPEG':
+        image.convert('RGB').save(path, 'JPEG', quality=90, optimize=True, progressive=True)
+    elif fmt == 'WEBP':
+        image.save(path, 'WEBP', quality=90, method=6)
+    else:
+        image.save(path, fmt or 'PNG', optimize=True)
+    return True
+
+
+def normalize_originals(paths):
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        print('Pillow not installed: originals left as they are (the GitHub Action shrinks them)')
+        return 0
+    return sum(normalize_original(ROOT / p) for p in paths if (ROOT / p).exists())
 
 
 def share_jpeg(src, dst, width):
@@ -266,6 +321,9 @@ def main():
     tags = list(re.finditer(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', page))
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     srcs = list(dict.fromkeys(t['src'] for t in tags))
+    site = json.loads(SITE_JSON.read_text()) if SITE_JSON.exists() else {}
+    site_images = [str(site.get(k) or '').strip().lstrip('/') for k in ('share_image', 'favicon')]
+    shrunk = normalize_originals(srcs + [p for p in site_images if p])
     with ThreadPoolExecutor(max_workers=8) as pool:
         info = dict(zip(srcs, pool.map(process, srcs, [manifest.get(s) for s in srcs])))
     removed = clean_up(info)
@@ -331,9 +389,9 @@ def main():
         return indent + '<img ' + ('\n' + pad).join(attrs) + '>'
 
     page = re.sub(r'(?P<indent>[ \t]*)<img\s[^>]*?src="(?P<src>media/[^"]+)"[^>]*>', rewrite, page)
-    site = json.loads(SITE_JSON.read_text()) if SITE_JSON.exists() else {}
     PAGE.write_text(favicon(share_image(page, site), site))
     print(f'{len(tags)} images, sized copies in {OUT.relative_to(ROOT)}'
+          + (f', {shrunk} originals made upright/sRGB/smaller' if shrunk else '')
           + (f', {removed} unused copies deleted' if removed else ''))
 
 

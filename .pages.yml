@@ -123,18 +123,10 @@ content:
               media: false
           - name: images
             label: Images
-            description: In page order; drag to reorder. Alt text says what the image shows, for search engines and people who can't see it.
-            type: object
-            list: true
-            fields:
-              - name: image
-                label: Image
-                type: image
-                options:
-                  path: media
-              - name: alt
-                label: Alt text
-                type: string
+            type: image
+            options:
+              path: media
+              multiple: true
           - name: cover
             label: Cover (image number)
             type: number
