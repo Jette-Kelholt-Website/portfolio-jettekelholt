@@ -18,7 +18,12 @@
     ]
   },
   "upcoming": {
-    "heading": "Upcoming"
+    "heading": "Curatorial",
+    "items": [
+      {
+        "title": "I think, I don't, I do"
+      }
+    ]
   },
   "studies": {
     "heading": "Studies and Residencies",
