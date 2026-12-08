@@ -3,13 +3,15 @@
   "description": "Jette Kelholt is a visual artist (b. Amsterdam 1999) who uses found materials to form large-scale assemblages.",
   "share_image": "/media/og-image.jpg",
   "share_image_alt": "From the show 'Seamless', at Teatro di San Luca, Triangolo, Cremona.",
-  "favicon": "",
   "job_title": "Visual artist",
   "studied_at": [
     {
       "name": "Gerrit Rietveld Academie",
       "link": "https://rietveldacademie.nl/"
+    },
+    {
+      "name": "De Ateliers",
+      "link": "https://de-ateliers.nl/people/jette-kelholt"
     }
-  ],
-  "other_profiles": []
+  ]
 }
