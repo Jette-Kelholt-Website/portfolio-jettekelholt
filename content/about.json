@@ -21,7 +21,16 @@
     "heading": "Curatorial",
     "items": [
       {
-        "title": "I think, I don't, I do"
+        "title": "I think, I don't, I do",
+        "date": "2026",
+        "place": "Woonhuis",
+        "link": "https://woonhuis.de-ateliers.nl/nl/programma/i-think-i-dont-i-do"
+      },
+      {
+        "title": "Kate",
+        "date": "2026",
+        "place": "Nieuw en Meer ",
+        "link": "https://katekatekate.nl/"
       }
     ]
   },
