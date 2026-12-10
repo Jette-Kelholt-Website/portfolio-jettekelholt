@@ -22,6 +22,7 @@ settings:
 content:
   - name: site
     label: Site
+    icon: Globe02
     type: file
     path: content/site.json
     format: json
@@ -84,6 +85,7 @@ content:
 
   - name: projects
     label: Works
+    icon: Image01
     type: file
     path: content/projects.json
     format: json
@@ -136,6 +138,7 @@ content:
 
   - name: about
     label: About
+    icon: UserCircle
     type: file
     path: content/about.json
     format: json
