@@ -6,155 +6,161 @@
   "email": "jettekelholt@live.nl",
   "instagram": "jettekelholt",
   "statement": "I am a visual artist who uses found materials to form large-scale assemblages. Curious about what lies underneath or in between the surface, I open up objects or spaces. The cavity that arises contains the imagined pasts and futures. In some ways, the cavity is the story, as it holds all possible stories. Quite recently the cavity also made space for a new way of working, grafting. The dynamics between the neat and the clumsy, the temporary and the eternal, and the stable and unstable are important parts of my work.",
-  "on_view": {
-    "heading": "On view",
-    "items": [
-      {
-        "title": "Seamless",
-        "date": "18 September to 19 December 2026",
-        "place": "Triangolo, at Theater of San Luca",
-        "link": "https://iltriangoloartgallery.com/exhibitions/jette-kelholt-seamless"
-      }
-    ]
-  },
-  "upcoming": {
-    "heading": "Curatorial",
-    "items": [
-      {
-        "title": "I think, I don't, I do",
-        "date": "2026",
-        "place": "Woonhuis",
-        "link": "https://woonhuis.de-ateliers.nl/nl/programma/i-think-i-dont-i-do"
-      },
-      {
-        "title": "Kate",
-        "date": "2026",
-        "place": "Nieuw en Meer ",
-        "link": "https://katekatekate.nl/"
-      }
-    ]
-  },
-  "studies": {
-    "heading": "Studies and Residencies",
-    "items": [
-      {
-        "title": "De Ateliers",
-        "date": "2025-2027",
-        "place": "Amsterdam"
-      },
-      {
-        "title": "Sense of urgency",
-        "date": "2024",
-        "place": "Glasgow"
-      },
-      {
-        "title": "IPIHAN",
-        "date": "2024",
-        "place": "Wartenburg"
-      },
-      {
-        "title": "Gerrit Rietveld Academie",
-        "date": "2018-2023",
-        "place": "Amsterdam"
-      }
-    ]
-  },
-  "exhibitions": {
-    "heading": "Group Exhibitions",
-    "items": [
-      {
-        "title": "Diez invites",
-        "date": "2026",
-        "place": "Indebt"
-      },
-      {
-        "title": "Cud series",
-        "date": "2026",
-        "place": "Quatair, Den Haag"
-      },
-      {
-        "title": "House of Day, House of Night",
-        "date": "2026",
-        "place": "Woonhuis"
-      },
-      {
-        "title": "Field Jacket",
-        "date": "2026",
-        "place": "Tramhuis"
-      },
-      {
-        "title": "Corner Inn; act 1",
-        "date": "2025",
-        "place": "Tramhuis"
-      },
-      {
-        "title": "De Nieuweling",
-        "date": "2024",
-        "place": "Van Esteren museum"
-      },
-      {
-        "title": "Kunstcorso",
-        "date": "2024",
-        "place": "Parade door Amsterdam"
-      },
-      {
-        "title": "What can I say, I miss my friend",
-        "date": "2024",
-        "place": "Osdorp"
-      },
-      {
-        "title": "Big Miss Steak",
-        "date": "2023",
-        "place": "Kate"
-      },
-      {
-        "title": "Big Art",
-        "date": "2023"
-      },
-      {
-        "title": "Graduation Show Gerrit Rietveld Academie",
-        "date": "2023"
-      },
-      {
-        "title": "Netjes",
-        "date": "2023",
-        "place": "Tetterode"
-      },
-      {
-        "title": "Tracking Traces",
-        "date": "2023",
-        "place": "Tetterode"
-      },
-      {
-        "title": "Missinglinks",
-        "date": "2022",
-        "place": "When Site Lost the Plot"
-      },
-      {
-        "title": "A9",
-        "date": "2022",
-        "place": "Bijlmer"
-      },
-      {
-        "title": "House Peace",
-        "date": "2021",
-        "place": "Hotel Mokum"
-      },
-      {
-        "title": "We are Warming Up",
-        "date": "2021",
-        "place": "Tolhuistuin"
-      },
-      {
-        "title": "Deep Storage",
-        "date": "2019",
-        "place": "Bijlmer"
-      },
-      {
-        "title": "All you can art",
-        "date": "2017",
-        "place": "Kunsthall Rotterdam"
-      }
-    ]
-  }
+  "sections": [
+    {
+      "heading": "On view",
+      "dates": "after",
+      "items": [
+        {
+          "title": "Seamless",
+          "date": "18 September to 19 December 2026",
+          "place": "Triangolo, at Theater of San Luca",
+          "link": "https://iltriangoloartgallery.com/exhibitions/jette-kelholt-seamless"
+        }
+      ]
+    },
+    {
+      "heading": "Studies and Residencies",
+      "dates": "before",
+      "items": [
+        {
+          "title": "De Ateliers",
+          "date": "2025-2027",
+          "place": "Amsterdam"
+        },
+        {
+          "title": "Sense of urgency",
+          "date": "2024",
+          "place": "Glasgow"
+        },
+        {
+          "title": "IPIHAN",
+          "date": "2024",
+          "place": "Wartenburg"
+        },
+        {
+          "title": "Gerrit Rietveld Academie",
+          "date": "2018-2023",
+          "place": "Amsterdam"
+        }
+      ]
+    },
+    {
+      "heading": "Group Exhibitions",
+      "dates": "before",
+      "items": [
+        {
+          "title": "Diez invites",
+          "date": "2026",
+          "place": "Indebt"
+        },
+        {
+          "title": "Cud series",
+          "date": "2026",
+          "place": "Quatair, Den Haag"
+        },
+        {
+          "title": "House of Day, House of Night",
+          "date": "2026",
+          "place": "Woonhuis"
+        },
+        {
+          "title": "Field Jacket",
+          "date": "2026",
+          "place": "Tramhuis"
+        },
+        {
+          "title": "Corner Inn; act 1",
+          "date": "2025",
+          "place": "Tramhuis"
+        },
+        {
+          "title": "De Nieuweling",
+          "date": "2024",
+          "place": "Van Esteren museum"
+        },
+        {
+          "title": "Kunstcorso",
+          "date": "2024",
+          "place": "Parade door Amsterdam"
+        },
+        {
+          "title": "What can I say, I miss my friend",
+          "date": "2024",
+          "place": "Osdorp"
+        },
+        {
+          "title": "Big Miss Steak",
+          "date": "2023",
+          "place": "Kate"
+        },
+        {
+          "title": "Big Art",
+          "date": "2023"
+        },
+        {
+          "title": "Graduation Show Gerrit Rietveld Academie",
+          "date": "2023"
+        },
+        {
+          "title": "Netjes",
+          "date": "2023",
+          "place": "Tetterode"
+        },
+        {
+          "title": "Tracking Traces",
+          "date": "2023",
+          "place": "Tetterode"
+        },
+        {
+          "title": "Missinglinks",
+          "date": "2022",
+          "place": "When Site Lost the Plot"
+        },
+        {
+          "title": "A9",
+          "date": "2022",
+          "place": "Bijlmer"
+        },
+        {
+          "title": "House Peace",
+          "date": "2021",
+          "place": "Hotel Mokum"
+        },
+        {
+          "title": "We are Warming Up",
+          "date": "2021",
+          "place": "Tolhuistuin"
+        },
+        {
+          "title": "Deep Storage",
+          "date": "2019",
+          "place": "Bijlmer"
+        },
+        {
+          "title": "All you can art",
+          "date": "2017",
+          "place": "Kunsthall Rotterdam"
+        }
+      ]
+    },
+    {
+      "heading": "Curatorial",
+      "dates": "after",
+      "items": [
+        {
+          "title": "I think, I don't, I do",
+          "date": "2026",
+          "place": "Woonhuis",
+          "link": "https://woonhuis.de-ateliers.nl/nl/programma/i-think-i-dont-i-do"
+        },
+        {
+          "title": "Kate",
+          "date": "2026",
+          "place": "Nieuw en Meer ",
+          "link": "https://katekatekate.nl/"
+        }
+      ]
+    }
+  ]
 }

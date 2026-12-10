@@ -164,106 +164,29 @@ content:
       - name: statement
         label: Statement
         type: text
-      - name: on_view
-        label: false
+      - name: sections
+        label: Lists
+        description: Drag to reorder. Add or remove lists with the buttons below.
         type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.heading}"
         fields:
           - name: heading
-            label: false
+            label: Heading
             type: string
-          - name: items
-            label: Items
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.title}"
-            fields:
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: date
-                label: Date
-                type: string
-              - name: place
-                label: Place
-                type: string
-              - name: link
-                label: Link
-                type: string
-                pattern:
-                  regex: "^(https?://\\S+)?$"
-                  message: A full web address, starting with https://
-      - name: upcoming
-        label: false
-        type: object
-        fields:
-          - name: heading
-            label: false
-            type: string
-          - name: items
-            label: Items
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.title}"
-            fields:
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: date
-                label: Date
-                type: string
-              - name: place
-                label: Place
-                type: string
-              - name: link
-                label: Link
-                type: string
-                pattern:
-                  regex: "^(https?://\\S+)?$"
-                  message: A full web address, starting with https://
-      - name: studies
-        label: false
-        type: object
-        fields:
-          - name: heading
-            label: false
-            type: string
-          - name: items
-            label: Items
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.title}"
-            fields:
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: date
-                label: Date
-                type: string
-              - name: place
-                label: Place
-                type: string
-              - name: link
-                label: Link
-                type: string
-                pattern:
-                  regex: "^(https?://\\S+)?$"
-                  message: A full web address, starting with https://
-      - name: exhibitions
-        label: false
-        type: object
-        fields:
-          - name: heading
-            label: false
-            type: string
+            required: true
+          - name: dates
+            label: Dates
+            type: select
+            default: before
+            options:
+              values:
+                - value: before
+                  label: Before the title (2024 Title, Place)
+                - value: after
+                  label: After the title (Title, Place 2024)
           - name: items
             label: Items
             type: object

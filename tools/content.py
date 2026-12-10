@@ -15,7 +15,8 @@ all three after every content change.
                           structured data for search engines (the
                           share image itself is resized by tools/images.py)
   content/projects.json   the projects, in page order
-  content/about.json      portrait, name, contact, statement and the four lists
+  content/about.json      portrait, name, contact, statement and the lists
+                          (sections: any number, in page order)
 
 Only what's between the <!-- content:... --> comments in index.html is
 written: edit the content files, not those parts of the page.
@@ -49,8 +50,8 @@ SITE = ROOT / 'content' / 'site.json'
 SITEMAP = ROOT / 'sitemap.xml'
 URL = 'https://jettekelholt.com/'
 
-# the four lists of the about section, top to bottom, and where their dates go
-LISTS = [('on_view', 'after'), ('upcoming', 'after'), ('studies', 'before'), ('exhibitions', 'before')]
+# where a list's dates go when its 'dates' field is empty
+DATES = ('before', 'after')
 
 
 def esc(s):
@@ -255,8 +256,9 @@ def render_item(item, dates):
 
 def render_about_right(about):
     blocks = []
-    for key, dates in LISTS:
-        section = about.get(key) or {}
+    # the sections in their CMS order; each says whether its dates go before or after
+    for section in about.get('sections') or []:
+        dates = section.get('dates') if section.get('dates') in DATES else 'before'
         items = [i for i in (render_item(item, dates) for item in section.get('items') or []) if i]
         if not items:
             continue
