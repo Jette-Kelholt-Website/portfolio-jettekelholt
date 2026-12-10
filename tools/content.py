@@ -11,11 +11,12 @@ here) and tools/build.py. The GitHub Action (.github/workflows/build.yml) runs
 all three after every content change.
 
   sitemap.xml             its date is set to today whenever the page changes
-  content/site.json       page title, description, share-image text and the
+  content/site.json       page title, description, share-image text, contact
+                          (e-mail, Instagram) and the
                           structured data for search engines (the
                           share image itself is resized by tools/images.py)
   content/projects.json   the projects, in page order
-  content/about.json      portrait, name, contact, statement and the lists
+  content/about.json      portrait, name, statement and the lists
                           (sections: any number, in page order)
 
 Only what's between the <!-- content:... --> comments in index.html is
@@ -216,11 +217,12 @@ def render_portrait(about):
     return f'<img src="{attr(media_path(about.get("portrait")))}" alt="{attr(about.get("portrait_alt"))}">'
 
 
-def render_about_left(about):
+def render_about_left(site, about):
+    # the contact links (e-mail, Instagram) come from Site
     contact = []
-    if str(about.get('email') or '').strip():
-        contact.append(f'<a href="mailto:{attr(about["email"])}">{esc(about["email"])}</a>')
-    handle = str(about.get('instagram') or '').strip().lstrip('@')
+    if str(site.get('email') or '').strip():
+        contact.append(f'<a href="mailto:{attr(site["email"])}">{esc(site["email"])}</a>')
+    handle = str(site.get('instagram') or '').strip().lstrip('@')
     if handle:
         contact.append(f'<a href="https://www.instagram.com/{attr(handle)}/">@{esc(handle)}</a>')
     statement = '\n'.join(esc(line) for line in str(about.get('statement') or '').splitlines() if line.strip())
@@ -302,16 +304,16 @@ def render_schema(site, about, projects):
     place = re.sub(r'[,\s]*\b\d{4}\b[,\s]*', ' ', born).strip(' ,')
     if place:
         person['birthPlace'] = {'@type': 'Place', 'name': place}
-    if about.get('email'):
-        person['email'] = 'mailto:' + plain(about['email'])
+    if site.get('email'):
+        person['email'] = 'mailto:' + plain(site['email'])
     schools = [{'@type': 'CollegeOrUniversity', 'name': plain(s['name']),
                 **({'url': s['link'].strip()} if (s.get('link') or '').strip() else {})}
                for s in site.get('studied_at') or [] if (s.get('name') or '').strip()]
     if schools:
         person['alumniOf'] = schools[0] if len(schools) == 1 else schools
     same = []
-    if about.get('instagram'):
-        same.append('https://www.instagram.com/' + plain(about['instagram']).lstrip('@').strip('/') + '/')
+    if site.get('instagram'):
+        same.append('https://www.instagram.com/' + plain(site['instagram']).lstrip('@').strip('/') + '/')
     same += [u.strip() for u in site.get('other_profiles') or [] if (u or '').strip()]
     if same:
         person['sameAs'] = same
@@ -357,7 +359,7 @@ def render(page):
     page = fill(page, 'index', render_index(projects), 20)
     page = fill(page, 'works', '\n\n'.join(render_project(p) for p in projects), 16)
     page = fill(page, 'portrait', render_portrait(about), 20)
-    page = fill(page, 'about', render_about_left(about), 16)
+    page = fill(page, 'about', render_about_left(site, about), 16)
     page = fill(page, 'shows', render_about_right(about), 16)
     return page, len(projects)
 

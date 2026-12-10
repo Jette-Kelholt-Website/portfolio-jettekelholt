@@ -28,33 +28,34 @@ content:
     fields:
       - name: title
         label: Page title
-        description: In the browser tab, search results and link previews. Best under 60 characters.
         type: string
         required: true
       - name: description
         label: Description
-        description: Under the title in search results and link previews. Best 120 to 160 characters.
         type: text
         required: true
       - name: share_image
         label: Share image
-        description: The picture shown when the site is shared (WhatsApp, Instagram, Facebook...). Landscape, at least 1200 pixels wide.
         type: image
         options:
           path: media
       - name: share_image_alt
         label: Share image description
-        description: What the share image shows, for people who can't see it.
         type: string
       - name: favicon
         label: Favicon
-        description: The small icon in the browser tab, bookmarks and phone home screens. A square PNG of at least 512 pixels, with a background colour (a transparent one turns black on iPhones). Empty keeps the current icon.
         type: image
         options:
           path: media
           extensions: [png, jpg, jpeg]
-      # for Google's knowledge of Jette (structured data); name, born, e-mail and
-      # Instagram come from About, the works from Projects
+      - name: email
+        label: E-mail
+        type: string
+      - name: instagram
+        label: Instagram
+        type: string
+      # for Google's knowledge of Jette (structured data); name and born come
+      # from About, e-mail and Instagram from above, the works from Projects
       - name: job_title
         label: Profession (for Google)
         type: string
@@ -78,7 +79,6 @@ content:
               message: A full web address, starting with https://
       - name: other_profiles
         label: Other profiles (for Google)
-        description: Full web addresses of other pages about Jette (gallery, Wikipedia...). Instagram is added from About.
         type: string
         list: true
 
@@ -154,12 +154,6 @@ content:
         required: true
       - name: born
         label: Born
-        type: string
-      - name: email
-        label: E-mail
-        type: string
-      - name: instagram
-        label: Instagram
         type: string
       - name: statement
         label: Statement
