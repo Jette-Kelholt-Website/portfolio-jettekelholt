@@ -50,9 +50,6 @@ SITE = ROOT / 'content' / 'site.json'
 SITEMAP = ROOT / 'sitemap.xml'
 URL = 'https://jettekelholt.com/'
 
-# where a list's dates go when its 'dates' field is empty
-DATES = ('before', 'after')
-
 
 def esc(s):
     return html.escape(str(s or '').strip(), quote=False)
@@ -240,26 +237,26 @@ def render_about_left(about):
             f'</p>')
 
 
-def render_item(item, dates):
-    # "title, place": the title is the link when there is one
+def render_item(item):
+    # "Title, Place Date": black title (the link when there is one), grey place,
+    # lighter date (colours in index.css, 11. ABOUT)
     title, link, place = esc(item.get('title')), str(item.get('link') or '').strip(), esc(item.get('place'))
     if not title:
         return None
     if re.match(r'^(https?:|mailto:)', link):
         title = f'<a href="{attr(link)}">{title}</a>'
+    else:
+        title = f'<span class="item-title">{title}</span>'
     text = f'{title}, {place}' if place else title
     date = esc(item.get('date'))
-    if not date:
-        return f'<p>{text}</p>'
-    return f'<p><span>{date}</span> {text}</p>' if dates == 'before' else f'<p>{text} <span>{date}</span></p>'
+    return f'<p>{text} <span class="item-date">{date}</span></p>' if date else f'<p>{text}</p>'
 
 
 def render_about_right(about):
     blocks = []
-    # the sections in their CMS order; each says whether its dates go before or after
+    # the sections in their CMS order
     for section in about.get('sections') or []:
-        dates = section.get('dates') if section.get('dates') in DATES else 'before'
-        items = [i for i in (render_item(item, dates) for item in section.get('items') or []) if i]
+        items = [i for i in (render_item(item) for item in section.get('items') or []) if i]
         if not items:
             continue
         blocks.append(f'<div>\n'

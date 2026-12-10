@@ -177,16 +177,6 @@ content:
             label: Heading
             type: string
             required: true
-          - name: dates
-            label: Dates
-            type: select
-            default: before
-            options:
-              values:
-                - value: before
-                  label: Before the title (2024 Title, Place)
-                - value: after
-                  label: After the title (Title, Place 2024)
           - name: items
             label: Items
             type: object

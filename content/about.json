@@ -9,7 +9,6 @@
   "sections": [
     {
       "heading": "On view",
-      "dates": "after",
       "items": [
         {
           "title": "Seamless",
@@ -21,7 +20,6 @@
     },
     {
       "heading": "Studies and Residencies",
-      "dates": "before",
       "items": [
         {
           "title": "De Ateliers",
@@ -47,7 +45,6 @@
     },
     {
       "heading": "Group Exhibitions",
-      "dates": "before",
       "items": [
         {
           "title": "Diez invites",
@@ -146,7 +143,6 @@
     },
     {
       "heading": "Curatorial",
-      "dates": "after",
       "items": [
         {
           "title": "I think, I don't, I do",

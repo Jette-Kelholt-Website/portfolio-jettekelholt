@@ -31,6 +31,7 @@
 
     /* secondary text: the lightest grey with 4.5:1 contrast on the background (WCAG AA) */
     --color-dark: #666666;
+    --color-date: #9a9a9a;
     /* behind an image while it loads */
     --color-placeholder: rgba(0, 0, 0, 0.4);
     /* a link inside grey text: 3:1 against --color-dark, so it reads as a link without an underline */
@@ -716,13 +717,15 @@ figcaption {
     display: grid;
 }
 
-.col-right-about p span {
-    font-style: italic;
-    color: #000;
+/* list items: "Title, Place Date", from strong to faint */
+.col-right-about p a,
+.col-right-about .item-title {
+    color: var(--color-link);
 }
 
-.col-right-about p a {
-    color: var(--color-link);
+.col-right-about .item-date {
+    font-style: italic;
+    color: var(--color-date);
 }
 
 #about figure {

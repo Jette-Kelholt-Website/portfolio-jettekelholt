@@ -87,11 +87,9 @@ def text(fragment):
 
 
 def item_text(p):
-    # a <span> date at the end reads 'Seamless, Triangolo (18 September to ...)';
-    # at the start, '2024: Sense of urgency, Glasgow'
+    # the date at the end reads 'Seamless, Triangolo (18 September to ...)'
     p = p.strip()
-    p = re.sub(r'^<span>(.*?)</span>\s*', lambda m: text(m[1]) + ': ', p, flags=re.S)
-    p = re.sub(r'\s*<span>(.*?)</span>$', lambda m: ' (' + text(m[1]) + ')', p, flags=re.S)
+    p = re.sub(r'\s*<span class="item-date">(.*?)</span>$', lambda m: ' (' + text(m[1]) + ')', p, flags=re.S)
     return text(p)
 
 
