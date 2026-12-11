@@ -163,7 +163,6 @@ content:
         type: text
       - name: sections
         label: Lists
-        description: Drag to reorder. Add or remove lists with the buttons below.
         type: object
         list:
           collapsible:
